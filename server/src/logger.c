@@ -169,7 +169,7 @@ void logMessage(LogLevel_t level, const char *module, const char *format, ...)
 
     pthread_mutex_lock(&log_mutex);
 
-#ifdef USE_PTHREAD_ID
+#ifndef USE_LWP_ID
     pthread_t thread_id = pthread_self();
     fprintf(log_fp, "[%s] [%s] [Thread-%lu] [%s] ", timestamp, level_str, (unsigned long)thread_id, module);
 #else

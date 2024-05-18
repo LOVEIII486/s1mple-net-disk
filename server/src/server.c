@@ -1,51 +1,44 @@
-#define DEBUG
-#define MAX_LOG_FILES 10
-
+#include "utils.h"
 #include "config.h"
 #include "logger.h"
 #include "thread_pool.h"
-//#include "network.h"
-#include "utils.h"
+#include "network.h"
+#include "handle.h"
 
 #define CONFIG_FILE_PATH "./config/server.conf"
 
-// 示例任务函数
-void task_function(void *arg)
-{
-    int *num = (int *)arg;
-    PRINT_DEBUG("Task executed with argument: %d", *num);
-    LOG_DEBUG("task function", "Task executed with argument: %d",*num);
-    sleep(1);
-}
-
-
 int main(int argc, char *argv[])
 {
-    // 加载服务器配置文件
-    ServerConfig_t config;
+
+    ServerConfig_t config; // 加载服务器配置文件
     loadServerConfig(CONFIG_FILE_PATH, &config);
-    // 初始化日志系统
-    initLog(config.log_path);
+    initLog(config.log_path); // 初始化日志系统
+
     // 创建线程池
     ThreadPool_t *pool = createThreadPool(config.thread_pool_size);
+    Server_t server; // 初始化服务器参数结构体
+    initServer(&server, &config);
+    initTcpSocket(&server); // 初始化TCP连接
 
-    
+    Client_t client[5];
+    memset(client, 0, sizeof(client));
 
-    // 提交示例任务
-    for (int i = 0; i < 10; i++)
+    while (1)
     {
-        int *arg = (int *)malloc(sizeof(int)); // 这里没有free
-        *arg = i;
-        submitTask(pool, task_function, (void *)arg);
-        LOG_DEBUG("Server", "submit task %s with arg %d", "task_function", *arg);
+        for (int i = 0; i < 5; i++)
+        {
+            if (!client[i].socket_fd)
+            {
+                acceptConnection(&server, &client[i]);
+                submitTask(pool, handle_command, (void *)&client[i].socket_fd);
+                LOG_DEBUG("Sever", "submit task from %s", client[i].ip);
+            }
+        }
     }
 
-    sleep(1);
+    destroyThreadPool(pool); // 销毁线程池
 
-    // 销毁线程池
-    destroyThreadPool(pool);
-    // 关闭日志对象
-    closeLog();
-
+    closeLog(); // 关闭日志对象
     return 0;
 }
+

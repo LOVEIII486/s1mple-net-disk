@@ -1,6 +1,8 @@
 #ifndef __LOGGER_H
 #define __LOGGER_H
 
+#include "config.h"
+
 #ifndef MAX_LOG_FILES
 #define MAX_LOG_FILES 5
 #endif
