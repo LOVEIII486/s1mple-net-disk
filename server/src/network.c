@@ -1,54 +1,91 @@
 #include "network.h"
 #include "logger.h"
 
-int initTcpSocket(int *server_socket_fd, const char *ip, const char *port, int max_connections)
+int initServer(Server_t *server, const ServerConfig_t *config)
 {
-    *server_socket_fd = socket(AF_INET, SOCK_STREAM, 0);
-    if (*server_socket_fd == -1)
+    if (server == NULL)
+    {
+        PRINT_ERROR("failed to init server");
+        LOG_ERROR("initServer", "failed to init server");
+        return -1;
+    }
+    strcpy(server->ip, config->ip);
+    strcpy(server->port, config->port);
+
+    server->addr.sin_family = AF_INET;
+    server->addr.sin_addr.s_addr = inet_addr(config->ip);
+    server->addr.sin_port = htons(atoi(config->port));
+    server->addr_len = sizeof(server->addr);
+
+    server->socket_fd = -1;
+    server->max_connections = config->max_connections;
+
+    server->if_reuse = 1;
+
+    return 0;
+}
+
+int initTcpSocket(Server_t *server)
+{
+    server->socket_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (server->socket_fd == -1)
     {
         LOG_ERROR("Network", "Failed to create new socket");
         return -1;
     }
 
-    int reuse = 1;
-    setsockopt(*server_socket_fd, SOL_SOCKET, SO_REUSEADDR, &reuse, sizeof(reuse));
-
-    struct sockaddr_in addr;
-    memset(&addr, 0, sizeof(addr));
-    addr.sin_family = AF_INET;
-    addr.sin_port = htons(atoi(port));
-    addr.sin_addr.s_addr = inet_addr(ip);
-
-    if (bind(*server_socket_fd, (struct sockaddr *)&addr, sizeof(addr)) == -1)
+    if (server->if_reuse)
     {
-        LOG_ERROR("Network", "Failed to bind to %s on %s: %s", ip, port, strerror(errno));
+        setsockopt(server->socket_fd, SOL_SOCKET, SO_REUSEADDR, &server->if_reuse, sizeof(server->if_reuse));
+    }
+
+    if (bind(server->socket_fd, (struct sockaddr *)&server->addr, sizeof(server->addr)) == -1)
+    {
+        LOG_ERROR("Network", "Failed to bind to %s on %s: %s",
+                  server->ip, server->port, strerror(errno));
         return -1;
     }
 
-    if (listen(*server_socket_fd, max_connections) == -1)
-    {
-        LOG_ERROR("Network", "Failed to listen on port %s: %s", port, strerror(errno));
-        return -1;
-    }
-
-    printf("Server %s listening to %d connectios on port %s\n", ip, max_connections, port);
-    LOG_INFO("Network", "Server %s listening to %d connectios on port %s", ip, max_connections, port);
+    listen(server->socket_fd, server->max_connections);
+    printf("Server %s listening to %d connectios on port %s\n",
+           server->ip, server->max_connections, server->port);
+    LOG_INFO("Network", "Server %s listening to %d connectios on port %s",
+             server->ip, server->max_connections, server->port);
 
     return 0;
 }
 
-int acceptConnection(int server_socket_fd, Client_t *client)
+int acceptConnection(Server_t *server, Client_t *client)
 {
     client->addr_len = sizeof(client->addr);
-    client->socket_fd = accept(server_socket_fd, (struct sockaddr *)&client->addr, &client->addr_len);
-    if(client->socket_fd==-1)
+    client->socket_fd = accept(server->socket_fd, (struct sockaddr *)&client->addr, &client->addr_len);
+    if (client->socket_fd == -1)
     {
+        PRINT_ERROR("accept failed");
         LOG_ERROR("acceptConnection", "accept failed");
+        return -1;
     }
+
+    strcpy(client->ip, inet_ntoa(client->addr.sin_addr));
+    snprintf(client->port, sizeof(client->port), "%d", ntohs(client->addr.sin_port));
+
+    client->last_active_time = time(NULL);
+
+    PRINT_DEBUG("Client connected: %s:%s", client->ip, client->port);
+    LOG_INFO("acceptConnection", "Client connected: %s:%s", client->ip, client->port);
+
+    return 0;
+}
+
+void closeConnection(Client_t *client)
+{
+    close(client->socket_fd);
+    client->socket_fd = -1;
+    PRINT_DEBUG("close connection to %s:%s", client->ip, client->port);
+    LOG_INFO("closeConnection", "close connection to %s:%s", client->ip, client->port);
 }
 
 void updateActiveTime(Client_t *client)
 {
-
     client->last_active_time = time(NULL);
 }
