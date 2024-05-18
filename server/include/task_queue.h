@@ -1,6 +1,9 @@
 #ifndef __TASK_QUEUE_H
 #define __TASK_QUEUE_H
 
+#include <stdlib.h>
+#include <ctype.h>
+
 typedef struct task_s
 {
     void (*function)(void *);
@@ -13,11 +16,11 @@ typedef struct task_queue_s
     Task_t *front;
     Task_t *rear;
     int size;
-} Task_Queue_t;
+} TaskQueue_t;
 
-void createTaskQueue(Task_Queue_t *queue);
-void destroyTaskQueue(Task_Queue_t *queue);
-int enqueue(Task_Queue_t *queue, Task_t*task);
-Task_t *dequeue(Task_Queue_t *queue);
+TaskQueue_t *createTaskQueue();
+void destroyTaskQueue(TaskQueue_t *queue);
+int enqueue(TaskQueue_t *queue, Task_t *task);
+Task_t *dequeue(TaskQueue_t *queue);
 
 #endif /* __TASK_QUEUE_H */

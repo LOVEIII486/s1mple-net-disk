@@ -1,12 +1,11 @@
 #include "task_queue.h"
-#include "utils.h"
 
-void createTaskQueue(Task_Queue_t *queue)
+TaskQueue_t *createTaskQueue()
 {
-    queue = (Task_Queue_t *)calloc(1, sizeof(Task_Queue_t));
+    return (TaskQueue_t *)calloc(1, sizeof(TaskQueue_t));
 }
 
-void destroyTaskQueue(Task_Queue_t *queue)
+void destroyTaskQueue(TaskQueue_t *queue)
 {
     Task_t *curr = queue->front;
     while (curr != NULL)
@@ -19,7 +18,7 @@ void destroyTaskQueue(Task_Queue_t *queue)
 }
 
 // TODO:阻塞队列
-int enqueue(Task_Queue_t *queue, Task_t *task)
+int enqueue(TaskQueue_t *queue, Task_t *task)
 {
     // 判断队列为空或非空
     if (queue->size == 0)
@@ -35,10 +34,10 @@ int enqueue(Task_Queue_t *queue, Task_t *task)
 
     queue->size++;
 
-    return true;
+    return 0;
 }
 
-Task_t *dequeue(Task_Queue_t *queue)
+Task_t *dequeue(TaskQueue_t *queue)
 {
     if (queue->front == NULL)
     {

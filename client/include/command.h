@@ -3,7 +3,8 @@
 
 #include <string.h>
 
-typedef enum command_s{
+typedef enum command_s
+{
     ILLEGAL,
     CD,
     LS,
@@ -17,4 +18,4 @@ typedef enum command_s{
 
 command_t command_recognition(char *command);
 
-#endif 
+#endif

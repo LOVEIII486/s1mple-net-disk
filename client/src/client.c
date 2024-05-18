@@ -24,7 +24,7 @@ int downloadFile(int netFd)
     {
         char buf[1000] = {0};
         ssize_t res = recv(netFd, buf, sizeof(buf), MSG_DONTWAIT);
- 
+
         if (res == -1)
         {
             printf("file over \n");
@@ -47,8 +47,6 @@ int downloadFile(int netFd)
     return 0;
 }
 
-
-
 int main(int argc, char *argv[])
 {
     char *ip = "127.0.0.1";
@@ -68,34 +66,35 @@ int main(int argc, char *argv[])
     {
         printf("Enter command: ");
         fgets(buffer, BUFFER_SIZE, stdin);
-        buffer[strcspn(buffer, "\n")] = '\0'; // 移除输入字符串中的换行符
-        char *command_head = strtok(buffer, " ");//取命令头部
-        switch(command_recognition(command_head)){
-                case DOWNLOAD:
-                    if (send(socketfd, buffer, strlen(buffer), 0) < 0)
-                    {
-                        perror("Error in send");
-                        exit(EXIT_FAILURE);
-                    }
-                    downloadFile(socketfd);
-                    break;    
-                case CD:
-                case LS:
-                case PUTS:
-                case GETS:
-                case REMOVE:
-                case PWD:
-                case MKDIR:
-                case ILLEGAL:
-                    if (send(socketfd, buffer, strlen(buffer), 0) < 0)
-                    {
-                        perror("Error in send");
-                        exit(EXIT_FAILURE);
-                    }
-                    recv(socketfd, buffer, BUFFER_SIZE, 0);
-                    printf("recv = %s\n", buffer);
-                    break;  
+        buffer[strcspn(buffer, "\n")] = '\0';     // 移除输入字符串中的换行符
+        char *command_head = strtok(buffer, " "); // 取命令头部
+        switch (command_recognition(command_head))
+        {
+        case DOWNLOAD:
+            if (send(socketfd, buffer, strlen(buffer), 0) < 0)
+            {
+                perror("Error in send");
+                exit(EXIT_FAILURE);
             }
+            downloadFile(socketfd);
+            break;
+        case CD:
+        case LS:
+        case PUTS:
+        case GETS:
+        case REMOVE:
+        case PWD:
+        case MKDIR:
+        case ILLEGAL:
+            if (send(socketfd, buffer, strlen(buffer), 0) < 0)
+            {
+                perror("Error in send");
+                exit(EXIT_FAILURE);
+            }
+            recv(socketfd, buffer, BUFFER_SIZE, 0);
+            printf("recv = %s\n", buffer);
+            break;
+        }
     }
     close(socketfd);
     return 0;
