@@ -1,3 +1,8 @@
+# Log files
+logs*
+*.log
+*.log.*
+
 # Prerequisites
 *.d
 
