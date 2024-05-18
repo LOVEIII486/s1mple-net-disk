@@ -5,7 +5,6 @@
 #include <string.h>
 #include <time.h>
 #include <stdarg.h>
-
 #include <unistd.h>
 #include <pthread.h>
 #include <sys/syscall.h>
@@ -170,12 +169,12 @@ void logMessage(LogLevel_t level, const char *module, const char *format, ...)
 
     pthread_mutex_lock(&log_mutex);
 
-#ifndef USE_PTHREAD_ID
-    pid_t thread_pid = getThreadId();
-    fprintf(log_fp, "[%s] [%s] [Thread-%d] [%s] ", timestamp, level_str, thread_pid, module);
-#else
+#ifdef USE_PTHREAD_ID
     pthread_t thread_id = pthread_self();
     fprintf(log_fp, "[%s] [%s] [Thread-%lu] [%s] ", timestamp, level_str, (unsigned long)thread_id, module);
+#else
+    pid_t thread_pid = getThreadId();
+    fprintf(log_fp, "[%s] [%s] [Thread-%d] [%s] ", timestamp, level_str, thread_pid, module);
 #endif
 
     va_list args;

@@ -6,39 +6,28 @@
 #include <stdbool.h>
 #include <string.h>
 #include <ctype.h>
+#include <errno.h>
+#include <time.h>
+#include <unistd.h>
 
 // 求数组长度
 #define ARR_LEN(arr) (sizeof(arr) / sizeof((arr)[0]))
 
-// 检查命令行参数数量是否符合预期，错误退出
-#define ARGS_CHECK(argc, expected)                                 \
-    do                                                             \
-    {                                                              \
-        if ((argc) != (expected))                                  \
-        {                                                          \
-            fprintf(stderr, "Expected %d arguments.\n", expected); \
-            exit(EXIT_FAILURE);                                    \
-        }                                                          \
-    } while (0)
+// malloc宏函数
+#define MALLOC(type, count) ((type *)malloc(sizeof(type) * (count)))
+// calloc宏函数
+#define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))
+// realloc宏函数
+#define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count)))
 
-// 检查返回值是否是错误标记，若是则打印func_name和错误信息，不退出
-#define ERROR_CHECK(ret, error_flag, func_name) \
-    do                                          \
-    {                                           \
-        if ((ret) == (error_flag))              \
-        {                                       \
-            perror(func_name);                  \
-        }                                       \
-    } while (0)
+#ifdef DEBUG
+// 打印DEBUG信息到终端，末尾自动加换行
+#define PRINT_DEBUG(fmt, ...) fprintf(stderr, "DEBUG: %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, __VA_ARGS__)
+#else
+#define PRINT_DEBUG(fmt, ...)
+#endif
 
-// 线程函数错误处理
-#define THREAD_ERROR_CHECK(ret, msg)                         \
-    do                                                       \
-    {                                                        \
-        if (ret != 0)                                        \
-        {                                                    \
-            fprintf(stderr, "%s:%s \n", msg, strerror(ret)); \
-        }                                                    \
-    } while (0)
+// 打印错误信息到终端，末尾自动加换行
+#define PRINT_ERROR(msg) fprintf(stderr, "%s: %s\n", msg, strerror(errno))
 
 #endif /* __UTILS_H */

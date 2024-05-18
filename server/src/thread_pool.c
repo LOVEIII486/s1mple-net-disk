@@ -1,30 +1,35 @@
 #include "thread_pool.h"
 #include "logger.h"
+#include "utils.h"
 
 ThreadPool_t *createThreadPool(int thread_count)
 {
     ThreadPool_t *pool = (ThreadPool_t *)calloc(1, sizeof(ThreadPool_t));
     if (pool == NULL)
     {
+        PRINT_ERROR("calloc pool");
         return NULL;
     }
 
-    pool->thread_ids = (pthread_t *)calloc(thread_count, sizeof(pthread_t));
+    pool->thread_ids = ((pthread_t *)calloc(thread_count, sizeof(pthread_t)));
     if (pool->thread_ids == NULL)
     {
+        PRINT_ERROR("calloc thread_ids");
         free(pool);
         return NULL;
     }
 
     pool->task_queue = createTaskQueue();
+
+    // 初始化锁和条件变量必须在创建子线程前
     pthread_mutex_init(&pool->lock, NULL);
     pthread_cond_init(&pool->cond, NULL);
 
-    // 创建线程
     for (int i = 0; i < thread_count; i++)
     {
         if (pthread_create(&pool->thread_ids[i], NULL, threadWorker, (void *)pool) != 0)
         {
+            PRINT_ERROR("pthread_create failed");
             free(pool->thread_ids);
             free(pool);
             return NULL;
@@ -32,7 +37,6 @@ ThreadPool_t *createThreadPool(int thread_count)
         pool->active_threads++;
     }
 
-    // 记录子线程个数
     pool->threads_num = thread_count;
 
     LOG_INFO("ThreadPool", "ThreadPool created! %d threads active", pool->active_threads);
@@ -43,7 +47,7 @@ ThreadPool_t *createThreadPool(int thread_count)
 void destroyThreadPool(ThreadPool_t *pool)
 {
     pthread_mutex_lock(&(pool->lock));
-    pool->shutdown = 1;
+    pool->shutdown = 1; // 修改线程池关闭标记位
     pthread_cond_broadcast(&(pool->cond));
     pthread_mutex_unlock(&(pool->lock));
 
@@ -51,20 +55,21 @@ void destroyThreadPool(ThreadPool_t *pool)
     for (int i = 0; i < pool->threads_num; ++i)
     {
         LOG_DEBUG("ThreadPool", "Waiting for thread-%ld to exit...", pool->thread_ids[i]);
+        PRINT_DEBUG("Waiting for thread-%ld to exit...", pool->thread_ids[i]);
         pthread_join(pool->thread_ids[i], NULL);
     }
 
-    int size = pool->task_queue->size;
-    if (size != 0)
+    if (pool->task_queue->size != 0)
     {
-        LOG_WARNING("ThreadPool", "%d tasks unfinished!", size);
+        LOG_WARNING("ThreadPool", "%d tasks unfinished!", pool->task_queue->size);
     }
     destroyTaskQueue(pool->task_queue);
 
-    free(pool->thread_ids);
     pthread_mutex_destroy(&(pool->lock));
     pthread_cond_destroy(&(pool->cond));
+    free(pool->thread_ids);
     free(pool);
+
     LOG_INFO("ThreadPool", "ThreadPool destroyed!");
 }
 
@@ -94,16 +99,19 @@ void *threadWorker(void *arg)
         {
             pthread_cond_wait(&pool->cond, &pool->lock);
         }
+
         // 如果线程池已经关闭，则子线程退出
         if (pool->shutdown)
         {
             LOG_DEBUG("ThreadPool", "son thread-%lu exit", pthread_self());
+            PRINT_DEBUG("son thread-%lu exit", pthread_self());
             pthread_mutex_unlock(&pool->lock);
             pthread_exit(NULL);
         }
 
         Task_t *task = dequeue(pool->task_queue);
         pthread_mutex_unlock(&pool->lock);
+
         (*(task->function))(task->arg);
         free(task);
     }
