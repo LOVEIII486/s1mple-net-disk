@@ -13,7 +13,7 @@ static void removeSpaces(char *str)
         }
         src++;
     }
-    *dst = '\0'; // 添加字符串结束符
+    *dst = '\0';
 }
 
 void loadServerConfig(const char *file_path, ServerConfig_t *config)
@@ -21,7 +21,7 @@ void loadServerConfig(const char *file_path, ServerConfig_t *config)
     FILE *fp = fopen(file_path, "r");
     if (fp == NULL)
     {
-        fprintf(stderr, "Can't find config file at: %s\n", file_path);
+        PRINT_ERROR("Can't find config file");
         exit(EXIT_FAILURE);
     }
 
@@ -39,7 +39,8 @@ void loadServerConfig(const char *file_path, ServerConfig_t *config)
             }
             else if (strcmp(token, "port") == 0)
             {
-                config->port = atoi(strtok(NULL, "\n"));
+                //config->port = atoi(strtok(NULL, "\n"));
+                strcpy(config->port, strtok(NULL, "\n"));
             }
             else if (strcmp(token, "max_connections") == 0)
             {
@@ -47,11 +48,11 @@ void loadServerConfig(const char *file_path, ServerConfig_t *config)
             }
             else if (strcmp(token, "task_queue_size") == 0)
             {
-                strcpy(config->task_queue_size, strtok(NULL, "\n"));
+                config->task_queue_size = atoi(strtok(NULL, "\n"));
             }
             else if (strcmp(token, "thread_pool_size") == 0)
             {
-                strcpy(config->thread_pool_size, strtok(NULL, "\n"));
+                config->thread_pool_size = atoi(strtok(NULL, "\n"));
             }
             else if (strcmp(token, "storage_path") == 0)
             {

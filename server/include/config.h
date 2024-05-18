@@ -10,7 +10,7 @@
 typedef struct
 {
     char ip[16];                        /**< 服务器绑定的IP */
-    int port;                           /**< 服务器监听的端口号 */
+    char port[5];                           /**< 服务器监听的端口号 */
     int max_connections;                /**< 服务器允许的最大连接数 */
     int thread_pool_size;               /**< 服务器线程池大小 */
     int task_queue_size;               /**< 服务器任务队列上限 */
