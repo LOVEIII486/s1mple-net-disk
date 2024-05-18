@@ -15,6 +15,13 @@ Thread_Pool_t *createThreadPool(int thread_count)
         return NULL;
     }
 
+    // 初始化任务队列
+    createTaskQueue(&pool->task_queue);
+    // 初始化锁
+    pthread_mutex_init(&pool->lock, NULL);
+    // 初始化条件变量
+    pthread_cond_init(&pool->cond, NULL);
+
     // 创建线程
     for (int i = 0; i < thread_count; i++)
     {
@@ -28,12 +35,6 @@ Thread_Pool_t *createThreadPool(int thread_count)
     }
     // 记录子线程个数
     pool->threads_num = thread_count;
-    // 初始化任务队列
-    createTaskQueue(&pool->task_queue);
-    // 初始化锁
-    pthread_mutex_init(&pool->lock, NULL);
-    // 初始化条件变量
-    pthread_cond_init(&pool->cond, NULL);
 
     return pool;
 }
