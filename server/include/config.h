@@ -1,7 +1,11 @@
 #ifndef __CONFIG_H
 #define __CONFIG_H
 
-#define MAX_PATH_LENGTH 256
+// 在这里定义全局宏变量
+#define DEBUG // 显示DEBUG信息
+#define MAX_PATH_LENGTH 256 // 最大文件路径长度
+#define MAX_LOG_FILES 10 // 最大日志文件数
+#define USE_LWP_ID // 日志中使用轻量级线程ID
 
 /**
  * @brief 服务器配置信息结构体，用于存储服务器的配置信息。

@@ -1,6 +1,8 @@
 #ifndef __UTILS_H
 #define __UTILS_H
 
+#include "config.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -21,10 +23,13 @@
 #define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count)))
 
 #ifdef DEBUG
-// 打印DEBUG信息到终端，末尾自动加换行
-#define PRINT_DEBUG(fmt, ...) fprintf(stderr, "DEBUG: %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, __VA_ARGS__)
+// 打印函数名及DEBUG信息到终端，末尾自动加换行
+#define PRINT_DEBUG(fmt, ...) fprintf(stderr, "[DEBUG] %s(): " fmt "\n", __func__, __VA_ARGS__)
+// 打印完整DEBUG信息到终端，包括文件名，运行行数，函数名
+#define PRINT_DEBUG_ALL(fmt, ...) fprintf(stderr, "DEBUG: %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, __VA_ARGS__)
 #else
-#define PRINT_DEBUG(fmt, ...)
+#define PRINT_DEBUG_ALL(fmt, ...)
+#define PRINT_DEBUG_ALL(fmt, ...)
 #endif
 
 // 打印错误信息到终端，末尾自动加换行

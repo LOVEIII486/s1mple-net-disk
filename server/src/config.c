@@ -39,7 +39,6 @@ void loadServerConfig(const char *file_path, ServerConfig_t *config)
             }
             else if (strcmp(token, "port") == 0)
             {
-                //config->port = atoi(strtok(NULL, "\n"));
                 strcpy(config->port, strtok(NULL, "\n"));
             }
             else if (strcmp(token, "max_connections") == 0)
