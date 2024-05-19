@@ -1,37 +1,52 @@
 # S1mpleNetDisk
 
-#### 介绍
+## 介绍
 一个简单的网盘项目
 
-#### 软件架构
-软件架构说明
+## 项目模块划分
+
+### 服务端模块
+
+- [x] 网络通信
+  - [x] 建立TCP/IP连接
+  - [ ] 单文件传输
+  - [ ] 断线重连
+  - [ ] 文件夹下载？递归添加
+- [x] 线程池管理
+  - [x] 线程池的创建、销毁
+  - [x] 提交任务
+  - [ ] 动态扩容策略？
+
+- [x] 任务队列
+  - [ ] 阻塞队列？
 
 
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 使用说明
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+- [ ] 文件管理
+  - [ ] 按用户分配不同的存储路径
+  - [ ] 限制用户访问权限
+- [x] 日志记录
+  - [x] 日志接口函数定义
+  - [x] 使用线程锁保证线程安全问题
+  - [x] 日志文件切割与归档
+  - [ ] 异步日志记录
+- [ ] ...
 
 
-#### 特技
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+### 客户端模块
+
+- [x] 命令解析
+  - [ ] help辅助命令
+  - [ ] 判断命令合法性
+
+- [ ] 终端界面
+  - [ ] 文件下载进度条（参考apt install）
+  - [ ] 可以下载文件的同时输入新的指令？
+
+- [x] 网络通信
+  - [x] 与服务端建立TCP连接
+
+- [ ] 文件管理
+  - [ ] 设置下载路径？
+
+- [ ] ...
