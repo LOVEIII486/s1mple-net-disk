@@ -11,6 +11,9 @@
         "compare": "c",
         "functional": "c",
         "tuple": "c",
-        "type_traits": "c"
+        "type_traits": "c",
+        "cli_network.h": "c",
+        "cli_utils.h": "c",
+        "io_context": "c"
     }
 }
