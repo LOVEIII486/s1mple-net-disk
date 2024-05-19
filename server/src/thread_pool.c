@@ -11,7 +11,7 @@ ThreadPool_t *createThreadPool(int thread_count)
         return NULL;
     }
 
-    pool->thread_ids = ((pthread_t *)calloc(thread_count, sizeof(pthread_t)));
+    pool->thread_ids = (pthread_t *)calloc(thread_count, sizeof(pthread_t));
     if (pool->thread_ids == NULL)
     {
         PRINT_ERROR("calloc thread_ids");
