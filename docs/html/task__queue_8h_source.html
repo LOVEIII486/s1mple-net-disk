@@ -1,0 +1,117 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/include/task_queue.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">task_queue.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="task__queue_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="preprocessor">#ifndef __TASK_QUEUE_H</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __TASK_QUEUE_H</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &lt;stdlib.h&gt;</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &lt;ctype.h&gt;</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160; </div>
+<div class="line"><a name="l00011"></a><span class="lineno"><a class="line" href="structtask__s.html">   11</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structtask__s.html">task_s</a></div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;{</div>
+<div class="line"><a name="l00013"></a><span class="lineno"><a class="line" href="structtask__s.html#acd166ac4c13626eb12bd99853b1a7bbf">   13</a></span>&#160;    void (*<span class="keyword">function</span>)(<span class="keywordtype">void</span> *); </div>
+<div class="line"><a name="l00014"></a><span class="lineno"><a class="line" href="structtask__s.html#a84637508aea63dea33e5506bacdee84a">   14</a></span>&#160;    <span class="keywordtype">void</span> *<a class="code" href="structtask__s.html#a84637508aea63dea33e5506bacdee84a">arg</a>;                </div>
+<div class="line"><a name="l00015"></a><span class="lineno"><a class="line" href="structtask__s.html#a785af7926513640ee342415f78dbd4d6">   15</a></span>&#160;    <span class="keyword">struct </span><a class="code" href="structtask__s.html">task_s</a> *<a class="code" href="structtask__s.html#a785af7926513640ee342415f78dbd4d6">next</a>;      </div>
+<div class="line"><a name="l00016"></a><span class="lineno"><a class="line" href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">   16</a></span>&#160;} <a class="code" href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">Task_t</a>;</div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
+<div class="line"><a name="l00022"></a><span class="lineno"><a class="line" href="structtask__queue__s.html">   22</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structtask__queue__s.html">task_queue_s</a></div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;{</div>
+<div class="line"><a name="l00024"></a><span class="lineno"><a class="line" href="structtask__queue__s.html#ac4b2b58ff6ce354bd525232e460cbe1c">   24</a></span>&#160;    <a class="code" href="structtask__s.html">Task_t</a> *<a class="code" href="structtask__queue__s.html#ac4b2b58ff6ce354bd525232e460cbe1c">front</a>;</div>
+<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="structtask__queue__s.html#a9c14d1a0caaf23e6639b479bdd8ff013">   25</a></span>&#160;    <a class="code" href="structtask__s.html">Task_t</a> *<a class="code" href="structtask__queue__s.html#a9c14d1a0caaf23e6639b479bdd8ff013">rear</a>;</div>
+<div class="line"><a name="l00026"></a><span class="lineno"><a class="line" href="structtask__queue__s.html#abfbe139c71281763332baeef74a28721">   26</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structtask__queue__s.html#abfbe139c71281763332baeef74a28721">size</a>;</div>
+<div class="line"><a name="l00027"></a><span class="lineno"><a class="line" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">   27</a></span>&#160;} <a class="code" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a>;</div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160; </div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<a class="code" href="structtask__queue__s.html">TaskQueue_t</a> *<a class="code" href="task__queue_8h.html#a63ee853078a36c0e2c36909b3cf5ed14">createTaskQueue</a>();</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160;<span class="keywordtype">void</span> <a class="code" href="task__queue_8h.html#a8e6afcf15ddf7240582b578112ecfd77">destroyTaskQueue</a>(<a class="code" href="structtask__queue__s.html">TaskQueue_t</a> *queue);</div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="keywordtype">int</span> <a class="code" href="task__queue_8h.html#a85aaa3cef43ea4701657acc753aebceb">enqueue</a>(<a class="code" href="structtask__queue__s.html">TaskQueue_t</a> *queue, <a class="code" href="structtask__s.html">Task_t</a> *task);</div>
+<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;<a class="code" href="structtask__s.html">Task_t</a> *<a class="code" href="task__queue_8h.html#a261db25f1ff55d690e42902f810fde68">dequeue</a>(<a class="code" href="structtask__queue__s.html">TaskQueue_t</a> *queue);</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160; </div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __TASK_QUEUE_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="astructtask__queue__s_html"><div class="ttname"><a href="structtask__queue__s.html">task_queue_s</a></div><div class="ttdoc">任务队列结构体 存储队头、队尾及任务队列大小</div><div class="ttdef"><b>Definition:</b> task_queue.h:23</div></div>
+<div class="ttc" id="astructtask__queue__s_html_a9c14d1a0caaf23e6639b479bdd8ff013"><div class="ttname"><a href="structtask__queue__s.html#a9c14d1a0caaf23e6639b479bdd8ff013">task_queue_s::rear</a></div><div class="ttdeci">Task_t * rear</div><div class="ttdef"><b>Definition:</b> task_queue.h:25</div></div>
+<div class="ttc" id="astructtask__queue__s_html_abfbe139c71281763332baeef74a28721"><div class="ttname"><a href="structtask__queue__s.html#abfbe139c71281763332baeef74a28721">task_queue_s::size</a></div><div class="ttdeci">int size</div><div class="ttdef"><b>Definition:</b> task_queue.h:26</div></div>
+<div class="ttc" id="astructtask__queue__s_html_ac4b2b58ff6ce354bd525232e460cbe1c"><div class="ttname"><a href="structtask__queue__s.html#ac4b2b58ff6ce354bd525232e460cbe1c">task_queue_s::front</a></div><div class="ttdeci">Task_t * front</div><div class="ttdef"><b>Definition:</b> task_queue.h:24</div></div>
+<div class="ttc" id="astructtask__s_html"><div class="ttname"><a href="structtask__s.html">task_s</a></div><div class="ttdoc">任务结构体 存储函数指针和参数指针</div><div class="ttdef"><b>Definition:</b> task_queue.h:12</div></div>
+<div class="ttc" id="astructtask__s_html_a785af7926513640ee342415f78dbd4d6"><div class="ttname"><a href="structtask__s.html#a785af7926513640ee342415f78dbd4d6">task_s::next</a></div><div class="ttdeci">struct task_s * next</div><div class="ttdef"><b>Definition:</b> task_queue.h:15</div></div>
+<div class="ttc" id="astructtask__s_html_a84637508aea63dea33e5506bacdee84a"><div class="ttname"><a href="structtask__s.html#a84637508aea63dea33e5506bacdee84a">task_s::arg</a></div><div class="ttdeci">void * arg</div><div class="ttdef"><b>Definition:</b> task_queue.h:14</div></div>
+<div class="ttc" id="atask__queue_8h_html_a261db25f1ff55d690e42902f810fde68"><div class="ttname"><a href="task__queue_8h.html#a261db25f1ff55d690e42902f810fde68">dequeue</a></div><div class="ttdeci">Task_t * dequeue(TaskQueue_t *queue)</div><div class="ttdoc">任务队列出队</div><div class="ttdef"><b>Definition:</b> task_queue.c:40</div></div>
+<div class="ttc" id="atask__queue_8h_html_a3a0f7d9110d4e82ea7c426d98d750562"><div class="ttname"><a href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a></div><div class="ttdeci">struct task_queue_s TaskQueue_t</div><div class="ttdoc">任务队列结构体 存储队头、队尾及任务队列大小</div></div>
+<div class="ttc" id="atask__queue_8h_html_a59ef3e461942d5a61982d976290c180e"><div class="ttname"><a href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">Task_t</a></div><div class="ttdeci">struct task_s Task_t</div><div class="ttdoc">任务结构体 存储函数指针和参数指针</div></div>
+<div class="ttc" id="atask__queue_8h_html_a63ee853078a36c0e2c36909b3cf5ed14"><div class="ttname"><a href="task__queue_8h.html#a63ee853078a36c0e2c36909b3cf5ed14">createTaskQueue</a></div><div class="ttdeci">TaskQueue_t * createTaskQueue()</div><div class="ttdoc">创建任务队列结构体</div><div class="ttdef"><b>Definition:</b> task_queue.c:3</div></div>
+<div class="ttc" id="atask__queue_8h_html_a85aaa3cef43ea4701657acc753aebceb"><div class="ttname"><a href="task__queue_8h.html#a85aaa3cef43ea4701657acc753aebceb">enqueue</a></div><div class="ttdeci">int enqueue(TaskQueue_t *queue, Task_t *task)</div><div class="ttdoc">任务队列入队</div><div class="ttdef"><b>Definition:</b> task_queue.c:21</div></div>
+<div class="ttc" id="atask__queue_8h_html_a8e6afcf15ddf7240582b578112ecfd77"><div class="ttname"><a href="task__queue_8h.html#a8e6afcf15ddf7240582b578112ecfd77">destroyTaskQueue</a></div><div class="ttdeci">void destroyTaskQueue(TaskQueue_t *queue)</div><div class="ttdoc">销毁任务队列结构体</div><div class="ttdef"><b>Definition:</b> task_queue.c:8</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

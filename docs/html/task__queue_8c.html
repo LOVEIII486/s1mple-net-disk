@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/src/task_queue.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_a063914ab482288b7b0e1b2fca86158c.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle">
+<div class="title">task_queue.c 文件参考</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="task__queue_8h_source.html">task_queue.h</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+task_queue.c 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8c__incl.png" border="0" usemap="#aserver_2src_2task__queue_8c" alt=""/></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a63ee853078a36c0e2c36909b3cf5ed14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8c.html#a63ee853078a36c0e2c36909b3cf5ed14">createTaskQueue</a> ()</td></tr>
+<tr class="memdesc:a63ee853078a36c0e2c36909b3cf5ed14"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建任务队列结构体  <a href="task__queue_8c.html#a63ee853078a36c0e2c36909b3cf5ed14">更多...</a><br /></td></tr>
+<tr class="separator:a63ee853078a36c0e2c36909b3cf5ed14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e6afcf15ddf7240582b578112ecfd77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8c.html#a8e6afcf15ddf7240582b578112ecfd77">destroyTaskQueue</a> (<a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *queue)</td></tr>
+<tr class="memdesc:a8e6afcf15ddf7240582b578112ecfd77"><td class="mdescLeft">&#160;</td><td class="mdescRight">销毁任务队列结构体  <a href="task__queue_8c.html#a8e6afcf15ddf7240582b578112ecfd77">更多...</a><br /></td></tr>
+<tr class="separator:a8e6afcf15ddf7240582b578112ecfd77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85aaa3cef43ea4701657acc753aebceb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8c.html#a85aaa3cef43ea4701657acc753aebceb">enqueue</a> (<a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *queue, <a class="el" href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">Task_t</a> *task)</td></tr>
+<tr class="memdesc:a85aaa3cef43ea4701657acc753aebceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务队列入队  <a href="task__queue_8c.html#a85aaa3cef43ea4701657acc753aebceb">更多...</a><br /></td></tr>
+<tr class="separator:a85aaa3cef43ea4701657acc753aebceb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a261db25f1ff55d690e42902f810fde68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">Task_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8c.html#a261db25f1ff55d690e42902f810fde68">dequeue</a> (<a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *queue)</td></tr>
+<tr class="memdesc:a261db25f1ff55d690e42902f810fde68"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务队列出队  <a href="task__queue_8c.html#a261db25f1ff55d690e42902f810fde68">更多...</a><br /></td></tr>
+<tr class="separator:a261db25f1ff55d690e42902f810fde68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a63ee853078a36c0e2c36909b3cf5ed14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63ee853078a36c0e2c36909b3cf5ed14">&#9670;&nbsp;</a></span>createTaskQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a>* createTaskQueue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建任务队列结构体 </p>
+<dl class="section return"><dt>返回</dt><dd>TaskQueue_t* 返回任务队列结构体指针 </dd></dl>
+
+</div>
+</div>
+<a id="a261db25f1ff55d690e42902f810fde68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a261db25f1ff55d690e42902f810fde68">&#9670;&nbsp;</a></span>dequeue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">Task_t</a>* dequeue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *&#160;</td>
+          <td class="paramname"><em>queue</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>任务队列出队 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">queue</td><td>任务队列结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>task 任务结构体 </dd></dl>
+
+</div>
+</div>
+<a id="a8e6afcf15ddf7240582b578112ecfd77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e6afcf15ddf7240582b578112ecfd77">&#9670;&nbsp;</a></span>destroyTaskQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void destroyTaskQueue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *&#160;</td>
+          <td class="paramname"><em>queue</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>销毁任务队列结构体 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">queue</td><td>任务队列结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a85aaa3cef43ea4701657acc753aebceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85aaa3cef43ea4701657acc753aebceb">&#9670;&nbsp;</a></span>enqueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int enqueue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="task__queue_8h.html#a3a0f7d9110d4e82ea7c426d98d750562">TaskQueue_t</a> *&#160;</td>
+          <td class="paramname"><em>queue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="task__queue_8h.html#a59ef3e461942d5a61982d976290c180e">Task_t</a> *&#160;</td>
+          <td class="paramname"><em>task</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>任务队列入队 </p>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">待办事项:</a></b></dt><dd>阻塞队列</dd></dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">queue</td><td>任务队列结构体 </td></tr>
+    <tr><td class="paramname">task</td><td>任务结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>int 返回 -1 队列已满 </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

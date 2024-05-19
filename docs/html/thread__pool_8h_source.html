@@ -1,0 +1,119 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/include/thread_pool.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">thread_pool.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="thread__pool_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="preprocessor">#ifndef __THREAD_POOL_H</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __THREAD_POOL_H</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="task__queue_8h.html">task_queue.h</a>&quot;</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &lt;pthread.h&gt;</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160; </div>
+<div class="line"><a name="l00011"></a><span class="lineno"><a class="line" href="structpool__s.html">   11</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structpool__s.html">pool_s</a></div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;{</div>
+<div class="line"><a name="l00013"></a><span class="lineno"><a class="line" href="structpool__s.html#aa55056373b6935b9116d00faf732b0e7">   13</a></span>&#160;    pthread_t *<a class="code" href="structpool__s.html#aa55056373b6935b9116d00faf732b0e7">thread_ids</a>;   </div>
+<div class="line"><a name="l00014"></a><span class="lineno"><a class="line" href="structpool__s.html#adca01f226bb765c61776e6c68ce9b979">   14</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structpool__s.html#adca01f226bb765c61776e6c68ce9b979">threads_num</a>;         </div>
+<div class="line"><a name="l00015"></a><span class="lineno"><a class="line" href="structpool__s.html#a450722e7b9ef5e83c1680b109327e559">   15</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structpool__s.html#a450722e7b9ef5e83c1680b109327e559">active_threads</a>;      </div>
+<div class="line"><a name="l00016"></a><span class="lineno"><a class="line" href="structpool__s.html#acf44b39729e6618dffc1c1acd11f75ee">   16</a></span>&#160;    <a class="code" href="structtask__queue__s.html">TaskQueue_t</a> *<a class="code" href="structpool__s.html#acf44b39729e6618dffc1c1acd11f75ee">task_queue</a>; </div>
+<div class="line"><a name="l00017"></a><span class="lineno"><a class="line" href="structpool__s.html#a809e4835a1262a6c4f662d2ff6617edd">   17</a></span>&#160;    pthread_mutex_t <a class="code" href="structpool__s.html#a809e4835a1262a6c4f662d2ff6617edd">lock</a>;    </div>
+<div class="line"><a name="l00018"></a><span class="lineno"><a class="line" href="structpool__s.html#a518b6af786f6b1d0adc4ecadf7238929">   18</a></span>&#160;    pthread_cond_t <a class="code" href="structpool__s.html#a518b6af786f6b1d0adc4ecadf7238929">cond</a>;     </div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="structpool__s.html#af764013bfc0773f179bf780e6aa7d362">   19</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structpool__s.html#af764013bfc0773f179bf780e6aa7d362">shutdown</a>;            </div>
+<div class="line"><a name="l00020"></a><span class="lineno"><a class="line" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">   20</a></span>&#160;} <a class="code" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a>;</div>
+<div class="line"><a name="l00021"></a><span class="lineno">   21</span>&#160; </div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;<a class="code" href="structpool__s.html">ThreadPool_t</a> *<a class="code" href="thread__pool_8h.html#a87372c6c4e75e56c85526e4c22a9b59b">createThreadPool</a>(<span class="keywordtype">int</span> thread_count);</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160; </div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160;<span class="keywordtype">void</span> <a class="code" href="thread__pool_8h.html#a248950e17b440b24279a32e5dc025f4c">destroyThreadPool</a>(<a class="code" href="structpool__s.html">ThreadPool_t</a> *pool);</div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160; </div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160;<span class="keywordtype">void</span> <a class="code" href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d">submitTask</a>(<a class="code" href="structpool__s.html">ThreadPool_t</a> *pool, <span class="keywordtype">void</span> (*<span class="keyword">function</span>)(<span class="keywordtype">void</span> *), <span class="keywordtype">void</span> *arg);</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="keywordtype">void</span> *<a class="code" href="thread__pool_8h.html#a3dc9bcac3dbb414c114f2acda87bdc29">threadWorker</a>(<span class="keywordtype">void</span> *args);</div>
+<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160; </div>
+<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __THREAD_POOL_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="astructpool__s_html"><div class="ttname"><a href="structpool__s.html">pool_s</a></div><div class="ttdoc">线程池结构体</div><div class="ttdef"><b>Definition:</b> thread_pool.h:12</div></div>
+<div class="ttc" id="astructpool__s_html_a450722e7b9ef5e83c1680b109327e559"><div class="ttname"><a href="structpool__s.html#a450722e7b9ef5e83c1680b109327e559">pool_s::active_threads</a></div><div class="ttdeci">int active_threads</div><div class="ttdef"><b>Definition:</b> thread_pool.h:15</div></div>
+<div class="ttc" id="astructpool__s_html_a518b6af786f6b1d0adc4ecadf7238929"><div class="ttname"><a href="structpool__s.html#a518b6af786f6b1d0adc4ecadf7238929">pool_s::cond</a></div><div class="ttdeci">pthread_cond_t cond</div><div class="ttdef"><b>Definition:</b> thread_pool.h:18</div></div>
+<div class="ttc" id="astructpool__s_html_a809e4835a1262a6c4f662d2ff6617edd"><div class="ttname"><a href="structpool__s.html#a809e4835a1262a6c4f662d2ff6617edd">pool_s::lock</a></div><div class="ttdeci">pthread_mutex_t lock</div><div class="ttdef"><b>Definition:</b> thread_pool.h:17</div></div>
+<div class="ttc" id="astructpool__s_html_aa55056373b6935b9116d00faf732b0e7"><div class="ttname"><a href="structpool__s.html#aa55056373b6935b9116d00faf732b0e7">pool_s::thread_ids</a></div><div class="ttdeci">pthread_t * thread_ids</div><div class="ttdef"><b>Definition:</b> thread_pool.h:13</div></div>
+<div class="ttc" id="astructpool__s_html_acf44b39729e6618dffc1c1acd11f75ee"><div class="ttname"><a href="structpool__s.html#acf44b39729e6618dffc1c1acd11f75ee">pool_s::task_queue</a></div><div class="ttdeci">TaskQueue_t * task_queue</div><div class="ttdef"><b>Definition:</b> thread_pool.h:16</div></div>
+<div class="ttc" id="astructpool__s_html_adca01f226bb765c61776e6c68ce9b979"><div class="ttname"><a href="structpool__s.html#adca01f226bb765c61776e6c68ce9b979">pool_s::threads_num</a></div><div class="ttdeci">int threads_num</div><div class="ttdef"><b>Definition:</b> thread_pool.h:14</div></div>
+<div class="ttc" id="astructpool__s_html_af764013bfc0773f179bf780e6aa7d362"><div class="ttname"><a href="structpool__s.html#af764013bfc0773f179bf780e6aa7d362">pool_s::shutdown</a></div><div class="ttdeci">int shutdown</div><div class="ttdef"><b>Definition:</b> thread_pool.h:19</div></div>
+<div class="ttc" id="astructtask__queue__s_html"><div class="ttname"><a href="structtask__queue__s.html">task_queue_s</a></div><div class="ttdoc">任务队列结构体 存储队头、队尾及任务队列大小</div><div class="ttdef"><b>Definition:</b> task_queue.h:23</div></div>
+<div class="ttc" id="atask__queue_8h_html"><div class="ttname"><a href="task__queue_8h.html">task_queue.h</a></div></div>
+<div class="ttc" id="athread__pool_8h_html_a248950e17b440b24279a32e5dc025f4c"><div class="ttname"><a href="thread__pool_8h.html#a248950e17b440b24279a32e5dc025f4c">destroyThreadPool</a></div><div class="ttdeci">void destroyThreadPool(ThreadPool_t *pool)</div><div class="ttdoc">销毁线程池</div><div class="ttdef"><b>Definition:</b> thread_pool.c:47</div></div>
+<div class="ttc" id="athread__pool_8h_html_a2b80bb10a46250a9e751532184b0fd28"><div class="ttname"><a href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a></div><div class="ttdeci">struct pool_s ThreadPool_t</div><div class="ttdoc">线程池结构体</div></div>
+<div class="ttc" id="athread__pool_8h_html_a3dc9bcac3dbb414c114f2acda87bdc29"><div class="ttname"><a href="thread__pool_8h.html#a3dc9bcac3dbb414c114f2acda87bdc29">threadWorker</a></div><div class="ttdeci">void * threadWorker(void *args)</div><div class="ttdoc">子线程入口函数</div><div class="ttdef"><b>Definition:</b> thread_pool.c:89</div></div>
+<div class="ttc" id="athread__pool_8h_html_a5bbd6db8f9ba49b8994c05da3852146d"><div class="ttname"><a href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d">submitTask</a></div><div class="ttdeci">void submitTask(ThreadPool_t *pool, void(*function)(void *), void *arg)</div><div class="ttdoc">向线程池提交新的任务 传入函数指针和参数指针</div><div class="ttdef"><b>Definition:</b> thread_pool.c:76</div></div>
+<div class="ttc" id="athread__pool_8h_html_a87372c6c4e75e56c85526e4c22a9b59b"><div class="ttname"><a href="thread__pool_8h.html#a87372c6c4e75e56c85526e4c22a9b59b">createThreadPool</a></div><div class="ttdeci">ThreadPool_t * createThreadPool(int thread_count)</div><div class="ttdoc">根据指定数量创建线程池</div><div class="ttdef"><b>Definition:</b> thread_pool.c:5</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

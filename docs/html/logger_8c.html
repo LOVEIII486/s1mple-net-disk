@@ -1,0 +1,408 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/src/logger.c 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_a063914ab482288b7b0e1b2fca86158c.html">src</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#func-members">函数</a> &#124;
+<a href="#var-members">变量</a>  </div>
+  <div class="headertitle">
+<div class="title">logger.c 文件参考</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="logger_8h_source.html">logger.h</a>&quot;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
+<code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;time.h&gt;</code><br />
+<code>#include &lt;stdarg.h&gt;</code><br />
+<code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &lt;pthread.h&gt;</code><br />
+<code>#include &lt;sys/syscall.h&gt;</code><br />
+<code>#include &lt;dirent.h&gt;</code><br />
+<code>#include &lt;sys/stat.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+logger.c 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="logger_8c__incl.png" border="0" usemap="#aserver_2src_2logger_8c" alt=""/></div>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a11841d0afa134b45c397f728d3860314"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#a11841d0afa134b45c397f728d3860314">createDirectory</a> (const char *path)</td></tr>
+<tr class="separator:a11841d0afa134b45c397f728d3860314"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab82cbadf2a4cf97490f2b8ae863885fd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#ab82cbadf2a4cf97490f2b8ae863885fd">getTimeStamp</a> (char *buffer, size_t size)</td></tr>
+<tr class="separator:ab82cbadf2a4cf97490f2b8ae863885fd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aacd2541a1fc9e9e7112f55197d00d94f"><td class="memItemLeft" align="right" valign="top">static pid_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#aacd2541a1fc9e9e7112f55197d00d94f">getThreadId</a> ()</td></tr>
+<tr class="separator:aacd2541a1fc9e9e7112f55197d00d94f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36e1e3115a4b45ff21bb39d71dddd993"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#a36e1e3115a4b45ff21bb39d71dddd993">archiveLogFile</a> (const char *log_file)</td></tr>
+<tr class="separator:a36e1e3115a4b45ff21bb39d71dddd993"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac098ccb863be38ac2e30d89a90a68cdd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#ac098ccb863be38ac2e30d89a90a68cdd">manageLogArchives</a> (const char *log_path)</td></tr>
+<tr class="separator:ac098ccb863be38ac2e30d89a90a68cdd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a538c3bbae7452c4c0194f8ecc7debb32"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#a538c3bbae7452c4c0194f8ecc7debb32">initLog</a> (const char *log_file)</td></tr>
+<tr class="memdesc:a538c3bbae7452c4c0194f8ecc7debb32"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化日志系统  <a href="logger_8c.html#a538c3bbae7452c4c0194f8ecc7debb32">更多...</a><br /></td></tr>
+<tr class="separator:a538c3bbae7452c4c0194f8ecc7debb32"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdcf7e9c104278b365af742019da5f62"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#afdcf7e9c104278b365af742019da5f62">logMessage</a> (<a class="el" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1">LogLevel_t</a> level, const char *module, const char *format,...)</td></tr>
+<tr class="memdesc:afdcf7e9c104278b365af742019da5f62"><td class="mdescLeft">&#160;</td><td class="mdescRight">分级别记录日志  <a href="logger_8c.html#afdcf7e9c104278b365af742019da5f62">更多...</a><br /></td></tr>
+<tr class="separator:afdcf7e9c104278b365af742019da5f62"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac51ed3863a291e7293bea4c111ac8f9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#ac51ed3863a291e7293bea4c111ac8f9c">closeLog</a> ()</td></tr>
+<tr class="memdesc:ac51ed3863a291e7293bea4c111ac8f9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭日志系统  <a href="logger_8c.html#ac51ed3863a291e7293bea4c111ac8f9c">更多...</a><br /></td></tr>
+<tr class="separator:ac51ed3863a291e7293bea4c111ac8f9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
+变量</h2></td></tr>
+<tr class="memitem:aa574e45a6e318dd8f45530c13db10cc1"><td class="memItemLeft" align="right" valign="top">static FILE *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#aa574e45a6e318dd8f45530c13db10cc1">log_fp</a> = NULL</td></tr>
+<tr class="separator:aa574e45a6e318dd8f45530c13db10cc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54baead9ac1aa7d2d2f886956ac57c1e"><td class="memItemLeft" align="right" valign="top">static pthread_mutex_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="logger_8c.html#a54baead9ac1aa7d2d2f886956ac57c1e">log_mutex</a> = PTHREAD_MUTEX_INITIALIZER</td></tr>
+<tr class="separator:a54baead9ac1aa7d2d2f886956ac57c1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a36e1e3115a4b45ff21bb39d71dddd993"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36e1e3115a4b45ff21bb39d71dddd993">&#9670;&nbsp;</a></span>archiveLogFile()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void archiveLogFile </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>log_file</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac51ed3863a291e7293bea4c111ac8f9c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac51ed3863a291e7293bea4c111ac8f9c">&#9670;&nbsp;</a></span>closeLog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void closeLog </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>关闭日志系统 </p>
+
+</div>
+</div>
+<a id="a11841d0afa134b45c397f728d3860314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11841d0afa134b45c397f728d3860314">&#9670;&nbsp;</a></span>createDirectory()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int createDirectory </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aacd2541a1fc9e9e7112f55197d00d94f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacd2541a1fc9e9e7112f55197d00d94f">&#9670;&nbsp;</a></span>getThreadId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static pid_t getThreadId </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab82cbadf2a4cf97490f2b8ae863885fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab82cbadf2a4cf97490f2b8ae863885fd">&#9670;&nbsp;</a></span>getTimeStamp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void getTimeStamp </td>
+          <td>(</td>
+          <td class="paramtype">char *&#160;</td>
+          <td class="paramname"><em>buffer</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a538c3bbae7452c4c0194f8ecc7debb32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a538c3bbae7452c4c0194f8ecc7debb32">&#9670;&nbsp;</a></span>initLog()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void initLog </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>log_file</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>初始化日志系统 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">log_file</td><td>日志文件路径，例如："./log/server.log" </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afdcf7e9c104278b365af742019da5f62"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdcf7e9c104278b365af742019da5f62">&#9670;&nbsp;</a></span>logMessage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void logMessage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1">LogLevel_t</a>&#160;</td>
+          <td class="paramname"><em>level</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>module</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>format</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>...</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>分级别记录日志 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">level</td><td>日志级别 </td></tr>
+    <tr><td class="paramname">module</td><td>模块名称 </td></tr>
+    <tr><td class="paramname">format</td><td>格式化字符串 </td></tr>
+    <tr><td class="paramname">...</td><td>可变参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac098ccb863be38ac2e30d89a90a68cdd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac098ccb863be38ac2e30d89a90a68cdd">&#9670;&nbsp;</a></span>manageLogArchives()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void manageLogArchives </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>log_path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">变量说明</h2>
+<a id="aa574e45a6e318dd8f45530c13db10cc1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa574e45a6e318dd8f45530c13db10cc1">&#9670;&nbsp;</a></span>log_fp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">FILE* log_fp = NULL</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a54baead9ac1aa7d2d2f886956ac57c1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54baead9ac1aa7d2d2f886956ac57c1e">&#9670;&nbsp;</a></span>log_mutex</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">pthread_mutex_t log_mutex = PTHREAD_MUTEX_INITIALIZER</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

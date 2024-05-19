@@ -7,6 +7,10 @@
         "utility": "c",
         "string.h": "c",
         "pthread.h": "c",
-        "logger.h": "c"
+        "logger.h": "c",
+        "compare": "c",
+        "functional": "c",
+        "tuple": "c",
+        "type_traits": "c"
     }
 }

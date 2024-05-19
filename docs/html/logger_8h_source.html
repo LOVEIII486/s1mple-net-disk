@@ -1,0 +1,121 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/include/logger.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">logger.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="logger_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="preprocessor">#ifndef __LOGGER_H</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __LOGGER_H</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="config_8h.html">config.h</a>&quot;</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160; </div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="preprocessor">#ifndef MAX_LOG_FILES</span></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="preprocessor">#define MAX_LOG_FILES 5</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160; </div>
+<div class="line"><a name="l00010"></a><span class="lineno"><a class="line" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1">   10</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">enum</span> <span class="comment">// 日志级别</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;{</div>
+<div class="line"><a name="l00012"></a><span class="lineno"><a class="line" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1aedee1e3159bfe7d918b6e29873c5aee4">   12</a></span>&#160;    <a class="code" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1aedee1e3159bfe7d918b6e29873c5aee4">LOG_LEVEL_INFO</a>,</div>
+<div class="line"><a name="l00013"></a><span class="lineno"><a class="line" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a5b4dd81b4dc7eefbc55ba03415c627ef">   13</a></span>&#160;    <a class="code" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a5b4dd81b4dc7eefbc55ba03415c627ef">LOG_LEVEL_WARNING</a>,</div>
+<div class="line"><a name="l00014"></a><span class="lineno"><a class="line" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a5b40f003febbc3b535649d63f4b8a44f">   14</a></span>&#160;    <a class="code" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a5b40f003febbc3b535649d63f4b8a44f">LOG_LEVEL_ERROR</a>,</div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <a class="code" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a538b2b6e011479d408ecd2be0f6d6177">LOG_LEVEL_DEBUG</a></div>
+<div class="line"><a name="l00016"></a><span class="lineno"><a class="line" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a538b2b6e011479d408ecd2be0f6d6177">   16</a></span>&#160;} <a class="code" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1">LogLevel_t</a>;</div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
+<div class="line"><a name="l00023"></a><span class="lineno">   23</span>&#160;<span class="keywordtype">void</span> <a class="code" href="logger_8h.html#a538c3bbae7452c4c0194f8ecc7debb32">initLog</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *log_file);</div>
+<div class="line"><a name="l00024"></a><span class="lineno">   24</span>&#160; </div>
+<div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;<span class="keywordtype">void</span> <a class="code" href="logger_8h.html#afdcf7e9c104278b365af742019da5f62">logMessage</a>(<a class="code" href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1">LogLevel_t</a> level, <span class="keyword">const</span> <span class="keywordtype">char</span> *module, <span class="keyword">const</span> <span class="keywordtype">char</span> *format, ...);</div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160; </div>
+<div class="line"><a name="l00039"></a><span class="lineno">   39</span>&#160;<span class="keywordtype">void</span> <a class="code" href="logger_8h.html#ac51ed3863a291e7293bea4c111ac8f9c">closeLog</a>();</div>
+<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
+<div class="line"><a name="l00041"></a><span class="lineno"><a class="line" href="logger_8h.html#ade4ffe5bf7a296bf8a4032136dc50161">   41</a></span>&#160;<span class="preprocessor">#define LOG_INFO(module, format, ...) logMessage(LOG_LEVEL_INFO, module, format, ##__VA_ARGS__)</span></div>
+<div class="line"><a name="l00042"></a><span class="lineno"><a class="line" href="logger_8h.html#aaa24d002150fab8bac9e6bab7090f957">   42</a></span>&#160;<span class="preprocessor">#define LOG_WARNING(module, format, ...) logMessage(LOG_LEVEL_WARNING, module, format, ##__VA_ARGS__)</span></div>
+<div class="line"><a name="l00043"></a><span class="lineno"><a class="line" href="logger_8h.html#ae8b285adcd7dfa85592097697606c00f">   43</a></span>&#160;<span class="preprocessor">#define LOG_ERROR(module, format, ...) logMessage(LOG_LEVEL_ERROR, module, format, ##__VA_ARGS__)</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno">   44</span>&#160; </div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="preprocessor">#ifdef DEBUG</span></div>
+<div class="line"><a name="l00046"></a><span class="lineno"><a class="line" href="logger_8h.html#ab0727d915a9d16789aca2abbf5f18bde">   46</a></span>&#160;<span class="preprocessor">#define LOG_DEBUG(module, format, ...) logMessage(LOG_LEVEL_DEBUG, module, format, ##__VA_ARGS__)</span></div>
+<div class="line"><a name="l00047"></a><span class="lineno">   47</span>&#160;<span class="preprocessor">#else</span></div>
+<div class="line"><a name="l00048"></a><span class="lineno">   48</span>&#160;<span class="preprocessor">#define LOG_DEBUG(module, format, ...)</span></div>
+<div class="line"><a name="l00049"></a><span class="lineno">   49</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160; </div>
+<div class="line"><a name="l00051"></a><span class="lineno">   51</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __LOGGER_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aconfig_8h_html"><div class="ttname"><a href="config_8h.html">config.h</a></div></div>
+<div class="ttc" id="alogger_8h_html_a538c3bbae7452c4c0194f8ecc7debb32"><div class="ttname"><a href="logger_8h.html#a538c3bbae7452c4c0194f8ecc7debb32">initLog</a></div><div class="ttdeci">void initLog(const char *log_file)</div><div class="ttdoc">初始化日志系统</div><div class="ttdef"><b>Definition:</b> logger.c:109</div></div>
+<div class="ttc" id="alogger_8h_html_a970b145542640dc66bc5ac58861fc4a1"><div class="ttname"><a href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1">LogLevel_t</a></div><div class="ttdeci">LogLevel_t</div><div class="ttdef"><b>Definition:</b> logger.h:11</div></div>
+<div class="ttc" id="alogger_8h_html_a970b145542640dc66bc5ac58861fc4a1a538b2b6e011479d408ecd2be0f6d6177"><div class="ttname"><a href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a538b2b6e011479d408ecd2be0f6d6177">LOG_LEVEL_DEBUG</a></div><div class="ttdeci">@ LOG_LEVEL_DEBUG</div><div class="ttdef"><b>Definition:</b> logger.h:15</div></div>
+<div class="ttc" id="alogger_8h_html_a970b145542640dc66bc5ac58861fc4a1a5b40f003febbc3b535649d63f4b8a44f"><div class="ttname"><a href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a5b40f003febbc3b535649d63f4b8a44f">LOG_LEVEL_ERROR</a></div><div class="ttdeci">@ LOG_LEVEL_ERROR</div><div class="ttdef"><b>Definition:</b> logger.h:14</div></div>
+<div class="ttc" id="alogger_8h_html_a970b145542640dc66bc5ac58861fc4a1a5b4dd81b4dc7eefbc55ba03415c627ef"><div class="ttname"><a href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1a5b4dd81b4dc7eefbc55ba03415c627ef">LOG_LEVEL_WARNING</a></div><div class="ttdeci">@ LOG_LEVEL_WARNING</div><div class="ttdef"><b>Definition:</b> logger.h:13</div></div>
+<div class="ttc" id="alogger_8h_html_a970b145542640dc66bc5ac58861fc4a1aedee1e3159bfe7d918b6e29873c5aee4"><div class="ttname"><a href="logger_8h.html#a970b145542640dc66bc5ac58861fc4a1aedee1e3159bfe7d918b6e29873c5aee4">LOG_LEVEL_INFO</a></div><div class="ttdeci">@ LOG_LEVEL_INFO</div><div class="ttdef"><b>Definition:</b> logger.h:12</div></div>
+<div class="ttc" id="alogger_8h_html_ac51ed3863a291e7293bea4c111ac8f9c"><div class="ttname"><a href="logger_8h.html#ac51ed3863a291e7293bea4c111ac8f9c">closeLog</a></div><div class="ttdeci">void closeLog()</div><div class="ttdoc">关闭日志系统</div><div class="ttdef"><b>Definition:</b> logger.c:192</div></div>
+<div class="ttc" id="alogger_8h_html_afdcf7e9c104278b365af742019da5f62"><div class="ttname"><a href="logger_8h.html#afdcf7e9c104278b365af742019da5f62">logMessage</a></div><div class="ttdeci">void logMessage(LogLevel_t level, const char *module, const char *format,...)</div><div class="ttdoc">分级别记录日志</div><div class="ttdef"><b>Definition:</b> logger.c:143</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

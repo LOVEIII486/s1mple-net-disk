@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/include/network.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="headertitle">
+<div class="title">network.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="network_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="preprocessor">#ifndef __NETWORK_H</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __NETWORK_H</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="utils_8h.html">utils.h</a>&quot;</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &lt;sys/socket.h&gt;</span> <span class="comment">// 套接字 API</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="preprocessor">#include &lt;netinet/in.h&gt;</span> <span class="comment">// Internet 地址族</span></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="preprocessor">#include &lt;arpa/inet.h&gt;</span>  <span class="comment">// 定义 inet_addr</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160; </div>
+<div class="line"><a name="l00013"></a><span class="lineno"><a class="line" href="structclient__s.html">   13</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structclient__s.html">client_s</a></div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;{</div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;    <span class="keyword">struct </span>sockaddr_in <a class="code" href="structclient__s.html#a0462afe1661e70a0c69fa24f39387d0f">addr</a>; </div>
+<div class="line"><a name="l00016"></a><span class="lineno"><a class="line" href="structclient__s.html#a8537b72a4a8aecb1e774b5fba56863d5">   16</a></span>&#160;    socklen_t <a class="code" href="structclient__s.html#a8537b72a4a8aecb1e774b5fba56863d5">addr_len</a>;      </div>
+<div class="line"><a name="l00017"></a><span class="lineno"><a class="line" href="structclient__s.html#adf84d63c18bc0c0826990a8bd5a05483">   17</a></span>&#160;    <span class="keywordtype">char</span> <a class="code" href="structclient__s.html#adf84d63c18bc0c0826990a8bd5a05483">ip</a>[16];             </div>
+<div class="line"><a name="l00018"></a><span class="lineno"><a class="line" href="structclient__s.html#a0ac176962e77277c267fcc2b2a48d332">   18</a></span>&#160;    <span class="keywordtype">char</span> <a class="code" href="structclient__s.html#a0ac176962e77277c267fcc2b2a48d332">port</a>[5];            </div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="structclient__s.html#a60c8374b5be0d98a8b6458c472b67d26">   19</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structclient__s.html#a60c8374b5be0d98a8b6458c472b67d26">socket_fd</a>;           </div>
+<div class="line"><a name="l00020"></a><span class="lineno"><a class="line" href="structserver__s.html#a09fe17ff633d4d26a4080d46749c1fe3">   20</a></span>&#160;    time_t <a class="code" href="structclient__s.html#aca177ff7e20ac57580af1ab79c45b6dc">last_active_time</a>; </div>
+<div class="line"><a name="l00021"></a><span class="lineno"><a class="line" href="network_8h.html#a04924c84533d933e5b4c13630e7f8487">   21</a></span>&#160;} <a class="code" href="network_8h.html#a04924c84533d933e5b4c13630e7f8487">Client_t</a>;</div>
+<div class="line"><a name="l00022"></a><span class="lineno">   22</span>&#160; </div>
+<div class="line"><a name="l00027"></a><span class="lineno"><a class="line" href="structserver__s.html">   27</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct </span><a class="code" href="structserver__s.html">server_s</a></div>
+<div class="line"><a name="l00028"></a><span class="lineno">   28</span>&#160;{</div>
+<div class="line"><a name="l00029"></a><span class="lineno">   29</span>&#160;    <span class="keyword">struct </span>sockaddr_in <a class="code" href="structserver__s.html#a09fe17ff633d4d26a4080d46749c1fe3">addr</a>; </div>
+<div class="line"><a name="l00030"></a><span class="lineno"><a class="line" href="structserver__s.html#a578b7f3463c9b99bc70c8304b69b7534">   30</a></span>&#160;    socklen_t <a class="code" href="structserver__s.html#a578b7f3463c9b99bc70c8304b69b7534">addr_len</a>;      </div>
+<div class="line"><a name="l00031"></a><span class="lineno"><a class="line" href="structserver__s.html#a5eb8e8a235226c020bb5c470f615e5cd">   31</a></span>&#160;    <span class="keywordtype">char</span> <a class="code" href="structserver__s.html#a5eb8e8a235226c020bb5c470f615e5cd">ip</a>[16];             </div>
+<div class="line"><a name="l00032"></a><span class="lineno"><a class="line" href="structserver__s.html#a0464e4c93b245ae9ce59391ff44eb7f7">   32</a></span>&#160;    <span class="keywordtype">char</span> <a class="code" href="structserver__s.html#a0464e4c93b245ae9ce59391ff44eb7f7">port</a>[5];            </div>
+<div class="line"><a name="l00033"></a><span class="lineno"><a class="line" href="structserver__s.html#a41dc5adb41243a6512f5a47fa59b3414">   33</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structserver__s.html#a41dc5adb41243a6512f5a47fa59b3414">socket_fd</a>;           </div>
+<div class="line"><a name="l00034"></a><span class="lineno"><a class="line" href="structserver__s.html#a233d1ce4f523e9b2654a22c8aed46e3a">   34</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structserver__s.html#a233d1ce4f523e9b2654a22c8aed46e3a">max_connections</a>;     </div>
+<div class="line"><a name="l00035"></a><span class="lineno"><a class="line" href="structserver__s.html#a1da07ac580b893eccb4c1f2f55972432">   35</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structserver__s.html#a1da07ac580b893eccb4c1f2f55972432">if_reuse</a>;            </div>
+<div class="line"><a name="l00036"></a><span class="lineno"><a class="line" href="network_8h.html#ab64f0d768b59cdb7b54427a96347b532">   36</a></span>&#160;} <a class="code" href="network_8h.html#ab64f0d768b59cdb7b54427a96347b532">Server_t</a>;</div>
+<div class="line"><a name="l00037"></a><span class="lineno">   37</span>&#160; </div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160;<span class="keywordtype">int</span> <a class="code" href="network_8h.html#a805480fa51445d13a106ca874591e478">initServer</a>(<a class="code" href="structserver__s.html">Server_t</a> *server, <span class="keyword">const</span> <a class="code" href="structServerConfig__t.html">ServerConfig_t</a> *config);</div>
+<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;<span class="keywordtype">int</span> <a class="code" href="network_8h.html#a10d2532f5c93c3695063bcd18c4ced7d">initTcpSocket</a>(<a class="code" href="structserver__s.html">Server_t</a> *server);</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;<span class="keywordtype">int</span> <a class="code" href="network_8h.html#a5b524be919d035f3a810ef7b7ef206ec">acceptConnection</a>(<a class="code" href="structserver__s.html">Server_t</a> *server, <a class="code" href="structclient__s.html">Client_t</a> *client);</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;<span class="keywordtype">void</span> <a class="code" href="network_8h.html#adca1f75b3ec40f95fbb64f3f696751d5">closeConnection</a>(<a class="code" href="structclient__s.html">Client_t</a> *client);</div>
+<div class="line"><a name="l00072"></a><span class="lineno"><a class="line" href="structclient__s.html#a0462afe1661e70a0c69fa24f39387d0f">   72</a></span>&#160;<span class="keywordtype">void</span> <a class="code" href="network_8h.html#a5e838971db22bc15843ab9d1cbef8fc2">updateActiveTime</a>(<a class="code" href="structclient__s.html">Client_t</a> *client);</div>
+<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160; </div>
+<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __NETWORK_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="anetwork_8h_html_a04924c84533d933e5b4c13630e7f8487"><div class="ttname"><a href="network_8h.html#a04924c84533d933e5b4c13630e7f8487">Client_t</a></div><div class="ttdeci">struct client_s Client_t</div><div class="ttdoc">客户端信息结构体 包括地址、端口、套接字、活跃时间等</div></div>
+<div class="ttc" id="anetwork_8h_html_a10d2532f5c93c3695063bcd18c4ced7d"><div class="ttname"><a href="network_8h.html#a10d2532f5c93c3695063bcd18c4ced7d">initTcpSocket</a></div><div class="ttdeci">int initTcpSocket(Server_t *server)</div><div class="ttdoc">初始化TCP连接</div><div class="ttdef"><b>Definition:</b> network.c:28</div></div>
+<div class="ttc" id="anetwork_8h_html_a5b524be919d035f3a810ef7b7ef206ec"><div class="ttname"><a href="network_8h.html#a5b524be919d035f3a810ef7b7ef206ec">acceptConnection</a></div><div class="ttdeci">int acceptConnection(Server_t *server, Client_t *client)</div><div class="ttdoc">接收TCP连接</div><div class="ttdef"><b>Definition:</b> network.c:58</div></div>
+<div class="ttc" id="anetwork_8h_html_a5e838971db22bc15843ab9d1cbef8fc2"><div class="ttname"><a href="network_8h.html#a5e838971db22bc15843ab9d1cbef8fc2">updateActiveTime</a></div><div class="ttdeci">void updateActiveTime(Client_t *client)</div><div class="ttdoc">更新客户端最后一次活跃时间</div><div class="ttdef"><b>Definition:</b> network.c:88</div></div>
+<div class="ttc" id="anetwork_8h_html_a805480fa51445d13a106ca874591e478"><div class="ttname"><a href="network_8h.html#a805480fa51445d13a106ca874591e478">initServer</a></div><div class="ttdeci">int initServer(Server_t *server, const ServerConfig_t *config)</div><div class="ttdoc">初始化服务器信息结构体 从配置文件结构体加载参数</div><div class="ttdef"><b>Definition:</b> network.c:4</div></div>
+<div class="ttc" id="anetwork_8h_html_ab64f0d768b59cdb7b54427a96347b532"><div class="ttname"><a href="network_8h.html#ab64f0d768b59cdb7b54427a96347b532">Server_t</a></div><div class="ttdeci">struct server_s Server_t</div><div class="ttdoc">服务端信息结构体</div></div>
+<div class="ttc" id="anetwork_8h_html_adca1f75b3ec40f95fbb64f3f696751d5"><div class="ttname"><a href="network_8h.html#adca1f75b3ec40f95fbb64f3f696751d5">closeConnection</a></div><div class="ttdeci">void closeConnection(Client_t *client)</div><div class="ttdoc">关闭客户端连接</div><div class="ttdef"><b>Definition:</b> network.c:80</div></div>
+<div class="ttc" id="astructServerConfig__t_html"><div class="ttname"><a href="structServerConfig__t.html">ServerConfig_t</a></div><div class="ttdoc">服务器配置信息结构体，用于存储服务器的配置信息。</div><div class="ttdef"><b>Definition:</b> config.h:15</div></div>
+<div class="ttc" id="astructclient__s_html"><div class="ttname"><a href="structclient__s.html">client_s</a></div><div class="ttdoc">客户端信息结构体 包括地址、端口、套接字、活跃时间等</div><div class="ttdef"><b>Definition:</b> network.h:14</div></div>
+<div class="ttc" id="astructclient__s_html_a0462afe1661e70a0c69fa24f39387d0f"><div class="ttname"><a href="structclient__s.html#a0462afe1661e70a0c69fa24f39387d0f">client_s::addr</a></div><div class="ttdeci">struct sockaddr_in addr</div><div class="ttdef"><b>Definition:</b> network.h:15</div></div>
+<div class="ttc" id="astructclient__s_html_a0ac176962e77277c267fcc2b2a48d332"><div class="ttname"><a href="structclient__s.html#a0ac176962e77277c267fcc2b2a48d332">client_s::port</a></div><div class="ttdeci">char port[5]</div><div class="ttdef"><b>Definition:</b> network.h:18</div></div>
+<div class="ttc" id="astructclient__s_html_a60c8374b5be0d98a8b6458c472b67d26"><div class="ttname"><a href="structclient__s.html#a60c8374b5be0d98a8b6458c472b67d26">client_s::socket_fd</a></div><div class="ttdeci">int socket_fd</div><div class="ttdef"><b>Definition:</b> network.h:19</div></div>
+<div class="ttc" id="astructclient__s_html_a8537b72a4a8aecb1e774b5fba56863d5"><div class="ttname"><a href="structclient__s.html#a8537b72a4a8aecb1e774b5fba56863d5">client_s::addr_len</a></div><div class="ttdeci">socklen_t addr_len</div><div class="ttdef"><b>Definition:</b> network.h:16</div></div>
+<div class="ttc" id="astructclient__s_html_aca177ff7e20ac57580af1ab79c45b6dc"><div class="ttname"><a href="structclient__s.html#aca177ff7e20ac57580af1ab79c45b6dc">client_s::last_active_time</a></div><div class="ttdeci">time_t last_active_time</div><div class="ttdef"><b>Definition:</b> network.h:20</div></div>
+<div class="ttc" id="astructclient__s_html_adf84d63c18bc0c0826990a8bd5a05483"><div class="ttname"><a href="structclient__s.html#adf84d63c18bc0c0826990a8bd5a05483">client_s::ip</a></div><div class="ttdeci">char ip[16]</div><div class="ttdef"><b>Definition:</b> network.h:17</div></div>
+<div class="ttc" id="astructserver__s_html"><div class="ttname"><a href="structserver__s.html">server_s</a></div><div class="ttdoc">服务端信息结构体</div><div class="ttdef"><b>Definition:</b> network.h:28</div></div>
+<div class="ttc" id="astructserver__s_html_a0464e4c93b245ae9ce59391ff44eb7f7"><div class="ttname"><a href="structserver__s.html#a0464e4c93b245ae9ce59391ff44eb7f7">server_s::port</a></div><div class="ttdeci">char port[5]</div><div class="ttdef"><b>Definition:</b> network.h:32</div></div>
+<div class="ttc" id="astructserver__s_html_a09fe17ff633d4d26a4080d46749c1fe3"><div class="ttname"><a href="structserver__s.html#a09fe17ff633d4d26a4080d46749c1fe3">server_s::addr</a></div><div class="ttdeci">struct sockaddr_in addr</div><div class="ttdef"><b>Definition:</b> network.h:29</div></div>
+<div class="ttc" id="astructserver__s_html_a1da07ac580b893eccb4c1f2f55972432"><div class="ttname"><a href="structserver__s.html#a1da07ac580b893eccb4c1f2f55972432">server_s::if_reuse</a></div><div class="ttdeci">int if_reuse</div><div class="ttdef"><b>Definition:</b> network.h:35</div></div>
+<div class="ttc" id="astructserver__s_html_a233d1ce4f523e9b2654a22c8aed46e3a"><div class="ttname"><a href="structserver__s.html#a233d1ce4f523e9b2654a22c8aed46e3a">server_s::max_connections</a></div><div class="ttdeci">int max_connections</div><div class="ttdef"><b>Definition:</b> network.h:34</div></div>
+<div class="ttc" id="astructserver__s_html_a41dc5adb41243a6512f5a47fa59b3414"><div class="ttname"><a href="structserver__s.html#a41dc5adb41243a6512f5a47fa59b3414">server_s::socket_fd</a></div><div class="ttdeci">int socket_fd</div><div class="ttdef"><b>Definition:</b> network.h:33</div></div>
+<div class="ttc" id="astructserver__s_html_a578b7f3463c9b99bc70c8304b69b7534"><div class="ttname"><a href="structserver__s.html#a578b7f3463c9b99bc70c8304b69b7534">server_s::addr_len</a></div><div class="ttdeci">socklen_t addr_len</div><div class="ttdef"><b>Definition:</b> network.h:30</div></div>
+<div class="ttc" id="astructserver__s_html_a5eb8e8a235226c020bb5c470f615e5cd"><div class="ttname"><a href="structserver__s.html#a5eb8e8a235226c020bb5c470f615e5cd">server_s::ip</a></div><div class="ttdeci">char ip[16]</div><div class="ttdef"><b>Definition:</b> network.h:31</div></div>
+<div class="ttc" id="autils_8h_html"><div class="ttname"><a href="utils_8h.html">utils.h</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>

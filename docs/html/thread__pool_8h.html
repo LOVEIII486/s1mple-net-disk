@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mple-Net-disk: server/include/thread_pool.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mple-Net-disk
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#typedef-members">类型定义</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle">
+<div class="title">thread_pool.h 文件参考</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="task__queue_8h_source.html">task_queue.h</a>&quot;</code><br />
+<code>#include &lt;pthread.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+thread_pool.h 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="thread__pool_8h__incl.png" border="0" usemap="#aserver_2include_2thread__pool_8h" alt=""/></div>
+</div>
+</div><div class="textblock"><div class="dynheader">
+此图展示该文件直接或间接的被哪些文件引用了:</div>
+<div class="dyncontent">
+<div class="center"><img src="thread__pool_8h__dep__incl.png" border="0" usemap="#aserver_2include_2thread__pool_8hdep" alt=""/></div>
+</div>
+</div>
+<p><a href="thread__pool_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpool__s.html">pool_s</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程池结构体  <a href="structpool__s.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="typedef-members"></a>
+类型定义</h2></td></tr>
+<tr class="memitem:a2b80bb10a46250a9e751532184b0fd28"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structpool__s.html">pool_s</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a></td></tr>
+<tr class="memdesc:a2b80bb10a46250a9e751532184b0fd28"><td class="mdescLeft">&#160;</td><td class="mdescRight">线程池结构体  <a href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">更多...</a><br /></td></tr>
+<tr class="separator:a2b80bb10a46250a9e751532184b0fd28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a87372c6c4e75e56c85526e4c22a9b59b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__pool_8h.html#a87372c6c4e75e56c85526e4c22a9b59b">createThreadPool</a> (int thread_count)</td></tr>
+<tr class="memdesc:a87372c6c4e75e56c85526e4c22a9b59b"><td class="mdescLeft">&#160;</td><td class="mdescRight">根据指定数量创建线程池  <a href="thread__pool_8h.html#a87372c6c4e75e56c85526e4c22a9b59b">更多...</a><br /></td></tr>
+<tr class="separator:a87372c6c4e75e56c85526e4c22a9b59b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a248950e17b440b24279a32e5dc025f4c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__pool_8h.html#a248950e17b440b24279a32e5dc025f4c">destroyThreadPool</a> (<a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a> *pool)</td></tr>
+<tr class="memdesc:a248950e17b440b24279a32e5dc025f4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">销毁线程池  <a href="thread__pool_8h.html#a248950e17b440b24279a32e5dc025f4c">更多...</a><br /></td></tr>
+<tr class="separator:a248950e17b440b24279a32e5dc025f4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5bbd6db8f9ba49b8994c05da3852146d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d">submitTask</a> (<a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a> *pool, void(*function)(void *), void *arg)</td></tr>
+<tr class="memdesc:a5bbd6db8f9ba49b8994c05da3852146d"><td class="mdescLeft">&#160;</td><td class="mdescRight">向线程池提交新的任务 传入函数指针和参数指针  <a href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d">更多...</a><br /></td></tr>
+<tr class="separator:a5bbd6db8f9ba49b8994c05da3852146d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dc9bcac3dbb414c114f2acda87bdc29"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="thread__pool_8h.html#a3dc9bcac3dbb414c114f2acda87bdc29">threadWorker</a> (void *args)</td></tr>
+<tr class="memdesc:a3dc9bcac3dbb414c114f2acda87bdc29"><td class="mdescLeft">&#160;</td><td class="mdescRight">子线程入口函数  <a href="thread__pool_8h.html#a3dc9bcac3dbb414c114f2acda87bdc29">更多...</a><br /></td></tr>
+<tr class="separator:a3dc9bcac3dbb414c114f2acda87bdc29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">类型定义说明</h2>
+<a id="a2b80bb10a46250a9e751532184b0fd28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b80bb10a46250a9e751532184b0fd28">&#9670;&nbsp;</a></span>ThreadPool_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structpool__s.html">pool_s</a> <a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>线程池结构体 </p>
+
+</div>
+</div>
+<h2 class="groupheader">函数说明</h2>
+<a id="a87372c6c4e75e56c85526e4c22a9b59b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87372c6c4e75e56c85526e4c22a9b59b">&#9670;&nbsp;</a></span>createThreadPool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a>* createThreadPool </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>thread_count</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>根据指定数量创建线程池 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">thread_count</td><td>线程数量 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>ThreadPool_t* 返回线程池结构体，NULL 表示创建失败 </dd></dl>
+
+</div>
+</div>
+<a id="a248950e17b440b24279a32e5dc025f4c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a248950e17b440b24279a32e5dc025f4c">&#9670;&nbsp;</a></span>destroyThreadPool()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void destroyThreadPool </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a> *&#160;</td>
+          <td class="paramname"><em>pool</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>销毁线程池 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pool</td><td>线程池结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a5bbd6db8f9ba49b8994c05da3852146d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5bbd6db8f9ba49b8994c05da3852146d">&#9670;&nbsp;</a></span>submitTask()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void submitTask </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="thread__pool_8h.html#a2b80bb10a46250a9e751532184b0fd28">ThreadPool_t</a> *&#160;</td>
+          <td class="paramname"><em>pool</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void(*)(void *)&#160;</td>
+          <td class="paramname"><em>function</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>arg</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>向线程池提交新的任务 传入函数指针和参数指针 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pool</td><td>线程池结构体 </td></tr>
+    <tr><td class="paramname">function</td><td>函数指针 </td></tr>
+    <tr><td class="paramname">arg</td><td>参数指针 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3dc9bcac3dbb414c114f2acda87bdc29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dc9bcac3dbb414c114f2acda87bdc29">&#9670;&nbsp;</a></span>threadWorker()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void* threadWorker </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>args</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>子线程入口函数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">args</td><td>固定格式参数 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>void* 固定返回 NULL </dd></dl>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+制作者&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1
+</small></address>
+</body>
+</html>
