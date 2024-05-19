@@ -17,7 +17,7 @@ void destroyTaskQueue(TaskQueue_t *queue)
     free(queue);
 }
 
-// TODO:阻塞队列
+
 int enqueue(TaskQueue_t *queue, Task_t *task)
 {
     // 判断队列为空或非空

@@ -12,27 +12,32 @@
 #include <time.h>
 #include <unistd.h>
 
-// 求数组长度
-#define ARR_LEN(arr) (sizeof(arr) / sizeof((arr)[0]))
+#define ARR_LEN(arr) (sizeof(arr) / sizeof((arr)[0])) /// 求数组长度
 
-// malloc宏函数
-#define MALLOC(type, count) ((type *)malloc(sizeof(type) * (count)))
-// calloc宏函数
-#define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))
-// realloc宏函数
-#define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count)))
+#define MALLOC(type, count) ((type *)malloc(sizeof(type) * (count)))             /// malloc宏函数
+#define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))                /// calloc宏函数
+#define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count))) /// realloc宏函数
 
 #ifdef DEBUG
-// 打印函数名及DEBUG信息到终端，末尾自动加换行
+/**
+ * @brief 打印函数名及DEBUG信息到终端，末尾自动加换行
+ *
+ */
 #define PRINT_DEBUG(fmt, ...) fprintf(stderr, "[DEBUG] %s(): " fmt "\n", __func__, __VA_ARGS__)
-// 打印完整DEBUG信息到终端，包括文件名，运行行数，函数名
+/**
+ * @brief 打印完整DEBUG信息到终端，包括文件名，运行行数，函数名
+ *
+ */
 #define PRINT_DEBUG_ALL(fmt, ...) fprintf(stderr, "DEBUG: %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, __VA_ARGS__)
 #else
 #define PRINT_DEBUG_ALL(fmt, ...)
 #define PRINT_DEBUG_ALL(fmt, ...)
 #endif
 
-// 打印错误信息到终端，末尾自动加换行
+/**
+ * @brief 打印错误信息到终端，末尾自动加换行
+ *
+ */
 #define PRINT_ERROR(msg) fprintf(stderr, "%s: %s\n", msg, strerror(errno))
 
 #endif /* __UTILS_H */

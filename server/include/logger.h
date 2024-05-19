@@ -7,7 +7,7 @@
 #define MAX_LOG_FILES 5
 #endif
 
-typedef enum
+typedef enum // 日志级别
 {
     LOG_LEVEL_INFO,
     LOG_LEVEL_WARNING,
