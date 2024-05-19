@@ -1,38 +1,69 @@
 #include "command.h"
+#include <string.h>
+#include <stdio.h>
 
-command_t command_recognition(char *command)
+Command_t parseCommand(const char *input)
 {
-    if (memcmp(command, "cd", 2) == 0)
+    Command_t command;
+    char cmd[10];
+
+    // 读取参数
+    sscanf(input, "%s %255[^\n]", cmd, command.arg);
+
+    if (strcmp(cmd, "ls") == 0)
     {
-        return CD;
+        command.type = CMD_LS;
     }
-    else if (memcmp(command, "ls", 2) == 0)
+    else if (strcmp(cmd, "cd") == 0)
     {
-        return LS;
+        command.type = CMD_CD;
     }
-    else if (memcmp(command, "puts", 4) == 0)
+    else if (strcmp(cmd, "pwd") == 0)
     {
-        return PUTS;
+        command.type = CMD_PWD;
     }
-    else if (memcmp(command, "gets", 4) == 0)
+    else if (strcmp(cmd, "remove") == 0)
     {
-        return GETS;
+        command.type = CMD_REMOVE;
     }
-    else if (memcmp(command, "remove", 6) == 0)
+    else if (strcmp(cmd, "mv") == 0)
     {
-        return REMOVE;
+        command.type = CMD_MV;
     }
-    else if (memcmp(command, "pwd", 3) == 0)
+    else if (strcmp(cmd, "mkdir") == 0)
     {
-        return PWD;
+        command.type = CMD_MKDIR;
     }
-    else if (memcmp(command, "mkdir", 5) == 0)
+    else if (strcmp(cmd, "download") == 0)
     {
-        return MKDIR;
+        command.type = CMD_DOWNLOAD;
     }
-    else if (memcmp(command, "download", 8) == 0)
+    else if (strcmp(cmd, "upload") == 0)
     {
-        return DOWNLOAD;
+        command.type = CMD_UPLOAD;
     }
-    return ILLEGAL;
+    else
+    {
+        command.type = CMD_INVALID;
+    }
+
+    return command;
+}
+
+bool isValidCommand(CommandType_t cmd_type)
+{
+    switch (cmd_type)
+    {
+    case CMD_LS:
+    case CMD_CD:
+    case CMD_PWD:
+    case CMD_REMOVE:
+    case CMD_MV:
+    case CMD_MKDIR:
+    case CMD_DOWNLOAD:
+    case CMD_UPLOAD:
+        return true;
+    default:
+        return false;
+    }
 }

@@ -1,21 +1,31 @@
 #ifndef __COMMAND_H
 #define __COMMAND_H
 
-#include <string.h>
+#include <stdbool.h>
 
-typedef enum command_s
+#define MAX_CMD_ARG_LEN 256
+
+typedef enum
 {
-    ILLEGAL,
-    CD,
-    LS,
-    PUTS,
-    GETS,
-    REMOVE,
-    PWD,
-    MKDIR,
-    DOWNLOAD
-} command_t;
+    CMD_LS,
+    CMD_CD,
+    CMD_PWD,
+    CMD_REMOVE,
+    CMD_MV,
+    CMD_MKDIR,
+    CMD_DOWNLOAD,
+    CMD_UPLOAD,
+    CMD_INVALID,
+} CommandType_t;
 
-command_t command_recognition(char *command);
+typedef struct
+{
+    CommandType_t type;
+    char arg[MAX_CMD_ARG_LEN];
+} Command_t;
+
+Command_t parseCommand(const char *input);
+
+bool isValidCommand(CommandType_t cmd_type);
 
 #endif
