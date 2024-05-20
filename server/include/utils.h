@@ -30,7 +30,7 @@
  */
 #define PRINT_DEBUG_ALL(fmt, ...) fprintf(stderr, "DEBUG: %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, __VA_ARGS__)
 #else
-#define PRINT_DEBUG_ALL(fmt, ...)
+#define PRINT_DEBUG(fmt, ...)
 #define PRINT_DEBUG_ALL(fmt, ...)
 #endif
 
