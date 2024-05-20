@@ -3,6 +3,7 @@
 #include "logger.h"
 #include "thread_pool.h"
 #include "network.h"
+#include "transfile.h"
 #include "handler.h"
 
 #define CONFIG_FILE_PATH "./config/server.conf"

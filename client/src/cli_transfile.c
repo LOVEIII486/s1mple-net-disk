@@ -1,4 +1,10 @@
-#include "transfer_file.h"
+#include "cli_transfile.h"
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/sendfile.h>
+#include <sys/mman.h>
+#include <fcntl.h>
 
 static int getFileInfo(int file_fd, const char *file_path, const char *dest_path, FileInfo_t *file_info)
 {

@@ -18,6 +18,8 @@
 #define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))                /// calloc宏函数
 #define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count))) /// realloc宏函数
 
+#define PRINT_INFO(fmt, ...) fprintf(stderr, "[INFO] " fmt "\n", __VA_ARGS__)
+
 #ifdef DEBUG
 /**
  * @brief 打印函数名及DEBUG信息到终端，末尾自动加换行
