@@ -5,6 +5,7 @@
 Command_t parseCommand(const char *input)
 {
     Command_t command;
+    memset(&command, 0, sizeof(command)); // 避免无参导致结构体成员随机值
     char cmd[10];
 
     // 读取参数

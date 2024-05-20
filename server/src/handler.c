@@ -1,5 +1,6 @@
 #include "handler.h"
 #include "logger.h"
+#include <sys/socket.h>
 
 // 示例任务函数
 void task_function(void *arg)
