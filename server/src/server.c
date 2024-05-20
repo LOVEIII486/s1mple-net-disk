@@ -23,9 +23,8 @@ int main(int argc, char *argv[])
     Client_t client;
 
     acceptConnection(&server, &client);
-    recvFile(client.socket_fd, "./file1");
 
-    sendFile(client.socket_fd, "./file2");
+    handleCommand((void *)&client.socket_fd);
 
     while(1)
         ;

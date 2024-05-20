@@ -18,6 +18,7 @@
         "inet.h": "c",
         "stat.h": "c",
         "socket.h": "c",
-        "types.h": "c"
+        "types.h": "c",
+        "buffer": "c"
     }
 }

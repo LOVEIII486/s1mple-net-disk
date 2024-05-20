@@ -69,51 +69,59 @@ bool isValidCommand(CommandType_t cmd_type)
     }
 }
 
-void handleCommand()
+void handleCommand(int socket_fd)
 {
-    char input[256];
-    printf("> ");
-    fgets(input, sizeof(input), stdin);
-
-    // 移除换行符
-    input[strcspn(input, "\n")] = '\0';
-
-    Command_t command = parseCommand(input);
-
-    if (isValidCommand(command.type))
+    while (1)
     {
-        switch (command.type)
+        char input[256];
+        printf("> ");
+        fgets(input, sizeof(input), stdin);
+
+        // 移除换行符
+        input[strcspn(input, "\n")] = '\0';
+
+        Command_t command = parseCommand(input);
+
+        if (isValidCommand(command.type))
         {
-        case CMD_LS:
-            printf("Executing ls command.\n");
-            break;
-        case CMD_CD:
-            printf("Executing cd command with argument: %s\n", command.arg);
-            break;
-        case CMD_PWD:
-            printf("Executing pwd command.\n");
-            break;
-        case CMD_REMOVE:
-            printf("Executing remove command with argument: %s\n", command.arg);
-            break;
-        case CMD_MV:
-            printf("Executing mv command with argument: %s\n", command.arg);
-            break;
-        case CMD_MKDIR:
-            printf("Executing mkdir command with argument: %s\n", command.arg);
-            break;
-        case CMD_DOWNLOAD:
-            printf("Executing download command with argument: %s\n", command.arg);
-            break;
-        case CMD_UPLOAD:
-            printf("Executing upload command with argument: %s\n", command.arg);
-            break;
-        default:
-            break;
+            send(socket_fd, &command, sizeof(command), 0);
+            switch (command.type)
+            {
+            case CMD_LS:
+                printf("Executing ls command.\n");
+                break;
+            case CMD_CD:
+                printf("Executing cd command with argument: %s\n", command.arg);
+                break;
+            case CMD_PWD:
+                printf("Executing pwd command.\n");
+                break;
+            case CMD_REMOVE:
+                printf("Executing remove command with argument: %s\n", command.arg);
+                break;
+            case CMD_MV:
+                printf("Executing mv command with argument: %s\n", command.arg);
+                break;
+            case CMD_MKDIR:
+                printf("Executing mkdir command with argument: %s\n", command.arg);
+                break;
+            case CMD_DOWNLOAD:
+                printf("Executing download command with argument: %s\n", command.arg);
+                break;
+            case CMD_UPLOAD:
+                printf("Executing upload command with argument: %s\n", command.arg);
+                break;
+            default:
+                break;
+            }
         }
-    }
-    else
-    {
-        printf("Invalid command.\n");
+        else
+        {
+            printf("Invalid command.\n");
+        }
+
+        Command_t command2;
+        recv(socket_fd, &command2, sizeof(command2), 0);
+        printf("command = %d", command2.type);
     }
 }

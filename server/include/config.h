@@ -6,6 +6,10 @@
 #define MAX_PATH_LENGTH 256 /// 最大文件路径长度
 #define MAX_LOG_FILES 10    /// 最大日志文件数
 #define USE_LWP_ID          /// 日志中使用轻量级线程ID
+#define MAX_NAME_LEN 256
+#define MAX_PATH_LEN 256
+#define BUFFER_SIZE 4096
+#define MAX_CMD_ARG_LEN 256
 
 /**
  * @brief 服务器配置信息结构体，用于存储服务器的配置信息。

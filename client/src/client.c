@@ -21,14 +21,10 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    uploadFile(socket_fd, "./file1", "./file1");
-    sleep(1);
-    downloadFile(socket_fd,"./file2");
-
-    while (1)
-    {
-        handleCommand();
-    }
+    handleCommand(socket_fd);
+    // uploadFile(socket_fd, "./file1", "./file1");
+    // sleep(1);
+    // downloadFile(socket_fd,"./file2");
 
     return 0;
 }
