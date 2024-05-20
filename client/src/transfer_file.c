@@ -1,0 +1,121 @@
+#include "transfer_file.h"
+
+static int getFileInfo(int file_fd, const char *file_path, const char *dest_path, FileInfo_t *file_info)
+{
+    struct stat file_stat;
+    if (fstat(file_fd, &file_stat) == -1)
+    {
+        PRINT_ERROR("fstat");
+        return -1;
+    }
+
+    const char *file_name = strrchr(file_path, '/');
+    if (file_name == NULL)
+    {
+        file_name = file_path;
+    }
+    else
+    {
+        file_name++;
+    }
+
+    strncpy(file_info->file_name, file_name, MAX_NAME_LEN - 1);
+    file_info->file_name[MAX_NAME_LEN - 1] = '\0';
+
+    strncpy(file_info->dest_path, dest_path, MAX_PATH_LEN - 1);
+    file_info->dest_path[MAX_PATH_LEN - 1] = '\0';
+
+    file_info->file_size = file_stat.st_size;
+
+    return 0;
+}
+
+int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
+{
+    int fd = open(file_path, O_RDONLY);
+    if (fd < 0)
+    {
+        PRINT_ERROR("failed to open file");
+        return -1;
+    }
+
+    FileInfo_t file_info;
+    getFileInfo(fd, file_path, dest_path, &file_info);
+
+    // 发送文件信息结构体
+    if (write(socket_fd, &file_info, sizeof(file_info)) != sizeof(file_info))
+    {
+        PRINT_ERROR("failed to send file info");
+        close(fd);
+        return -1;
+    }
+
+    // 使用 sendfile 发送文件数据
+    off_t offset = 0;
+    ssize_t sent_bytes;
+    while ((sent_bytes = sendfile(socket_fd, fd, &offset, file_info.file_size)) > 0)
+    {
+        file_info.file_size -= sent_bytes;
+    }
+
+    if (sent_bytes == -1)
+    {
+        PRINT_ERROR("failed to send file");
+        close(fd);
+        return -1;
+    }
+
+    close(fd);
+    return 0;
+}
+
+int downloadFile(int socket_fd, const char *save_path)
+{
+    char buffer[BUFFER_SIZE];
+    ssize_t bytes_received, bytes_written;
+    int file_fd;
+    FileInfo_t file_info;
+
+    // 接收文件信息结构体
+    bytes_received = recv(socket_fd, &file_info, sizeof(FileInfo_t), 0);
+    PRINT_DEBUG("recv %s", file_info.file_name);
+    if (bytes_received != sizeof(FileInfo_t))
+    {
+        perror("recv file info");
+        return -1;
+    }
+
+    // 打开目标文件以写入数据
+    file_fd = open(save_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (file_fd == -1)
+    {
+        perror("open file");
+        return -1;
+    }
+
+    // 接收文件内容并写入目标文件
+    off_t remaining_bytes = file_info.file_size;
+    while (remaining_bytes > 0)
+    {
+        bytes_received = recv(socket_fd, buffer, BUFFER_SIZE, 0);
+        if (bytes_received <= 0)
+        {
+            perror("recv");
+            close(file_fd);
+            return -1;
+        }
+
+        bytes_written = write(file_fd, buffer, bytes_received);
+        if (bytes_written != bytes_received)
+        {
+            perror("write");
+            close(file_fd);
+            return -1;
+        }
+
+        remaining_bytes -= bytes_written;
+    }
+
+    close(file_fd);
+    return 0;
+}

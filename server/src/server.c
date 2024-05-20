@@ -3,7 +3,7 @@
 #include "logger.h"
 #include "thread_pool.h"
 #include "network.h"
-#include "handle.h"
+#include "handler.h"
 
 #define CONFIG_FILE_PATH "./config/server.conf"
 
@@ -20,25 +20,20 @@ int main(int argc, char *argv[])
     initServer(&server, &config);
     initTcpSocket(&server); // 初始化TCP连接
 
-    Client_t client[5];
-    memset(client, 0, sizeof(client));
+    Client_t client;
 
-    while (1)
-    {
-        for (int i = 0; i < 5; i++)
-        {
-            if (!client[i].socket_fd)
-            {
-                acceptConnection(&server, &client[i]);
-                submitTask(pool, handle_command, (void *)&client[i].socket_fd);
-                LOG_DEBUG("Sever", "submit task from %s", client[i].ip);
-            }
-        }
-    }
+    acceptConnection(&server, &client);
+    recvFile(client.socket_fd, "./file1");
+
+    sendFile(client.socket_fd, "./file2");
+
+    while(1)
+        ;
+
+    closeConnection(&client);
 
     destroyThreadPool(pool); // 销毁线程池
-
     closeLog(); // 关闭日志对象
+
     return 0;
 }
-

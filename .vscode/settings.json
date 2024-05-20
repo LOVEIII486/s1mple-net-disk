@@ -14,6 +14,10 @@
         "type_traits": "c",
         "cli_network.h": "c",
         "cli_utils.h": "c",
-        "io_context": "c"
+        "io_context": "c",
+        "inet.h": "c",
+        "stat.h": "c",
+        "socket.h": "c",
+        "types.h": "c"
     }
 }

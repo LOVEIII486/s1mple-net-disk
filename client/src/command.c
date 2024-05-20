@@ -1,4 +1,5 @@
 #include "command.h"
+#include "transfer_file.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -65,5 +66,54 @@ bool isValidCommand(CommandType_t cmd_type)
         return true;
     default:
         return false;
+    }
+}
+
+void handleCommand()
+{
+    char input[256];
+    printf("> ");
+    fgets(input, sizeof(input), stdin);
+
+    // 移除换行符
+    input[strcspn(input, "\n")] = '\0';
+
+    Command_t command = parseCommand(input);
+
+    if (isValidCommand(command.type))
+    {
+        switch (command.type)
+        {
+        case CMD_LS:
+            printf("Executing ls command.\n");
+            break;
+        case CMD_CD:
+            printf("Executing cd command with argument: %s\n", command.arg);
+            break;
+        case CMD_PWD:
+            printf("Executing pwd command.\n");
+            break;
+        case CMD_REMOVE:
+            printf("Executing remove command with argument: %s\n", command.arg);
+            break;
+        case CMD_MV:
+            printf("Executing mv command with argument: %s\n", command.arg);
+            break;
+        case CMD_MKDIR:
+            printf("Executing mkdir command with argument: %s\n", command.arg);
+            break;
+        case CMD_DOWNLOAD:
+            printf("Executing download command with argument: %s\n", command.arg);
+            break;
+        case CMD_UPLOAD:
+            printf("Executing upload command with argument: %s\n", command.arg);
+            break;
+        default:
+            break;
+        }
+    }
+    else
+    {
+        printf("Invalid command.\n");
     }
 }

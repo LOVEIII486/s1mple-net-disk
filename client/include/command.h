@@ -28,4 +28,6 @@ Command_t parseCommand(const char *input);
 
 bool isValidCommand(CommandType_t cmd_type);
 
+void handleCommand();
+
 #endif
