@@ -18,19 +18,19 @@
 #define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))                /// calloc宏函数
 #define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count))) /// realloc宏函数
 
-#define PRINT_INFO(fmt, ...) fprintf(stderr, "[INFO] " fmt "\n", __VA_ARGS__)
+#define PRINT_INFO(fmt, ...) fprintf(stderr, "[INFO] " fmt "\n", ##__VA_ARGS__)
 
 #ifdef DEBUG
 /**
  * @brief 打印函数名及DEBUG信息到终端，末尾自动加换行
  *
  */
-#define PRINT_DEBUG(fmt, ...) fprintf(stderr, "[DEBUG] %s(): " fmt "\n", __func__, __VA_ARGS__)
+#define PRINT_DEBUG(fmt, ...) fprintf(stderr, "[DEBUG] %s(): " fmt "\n", __func__, ##__VA_ARGS__)
 /**
  * @brief 打印完整DEBUG信息到终端，包括文件名，运行行数，函数名
  *
  */
-#define PRINT_DEBUG_ALL(fmt, ...) fprintf(stderr, "DEBUG: %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, __VA_ARGS__)
+#define PRINT_DEBUG_ALL(fmt, ...) fprintf(stderr, "[DEBUG] %s:%d:%s(): " fmt "\n", __FILE__, __LINE__, __func__, ##__VA_ARGS__)
 #else
 #define PRINT_DEBUG_ALL(fmt, ...)
 #define PRINT_DEBUG_ALL(fmt, ...)
@@ -40,6 +40,6 @@
  * @brief 打印错误信息到终端，末尾自动加换行
  *
  */
-#define PRINT_ERROR(msg) fprintf(stderr, "%s: %s\n", msg, strerror(errno))
+#define PRINT_ERROR(msg) fprintf(stderr, "[ERROR] %s: %s\n", msg, strerror(errno))
 
 #endif /* __CLI_UTILS_H */

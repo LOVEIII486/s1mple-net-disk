@@ -4,8 +4,12 @@
 #include "cli_command.h"
 #include "cli_handler.h"
 
+#define TEST
+
 int main(int argc, char *argv[])
 {
+
+#ifndef TEST
     if (argc != 3)
     {
         PRINT_INFO("Usage: %s <server_ip> <server_port>", argv[0]);
@@ -13,19 +17,18 @@ int main(int argc, char *argv[])
     }
     const char *server_ip = argv[1];
     const char *server_port = argv[2];
+#else
+    const char *server_ip = "127.0.0.1";
+    const char *server_port = "8080";
+#endif
 
     int socket_fd = initClientTcp(server_ip, server_port);
-    if (socket_fd == -1)
-    {
-        PRINT_INFO("Failed to connect to server %s:%s", server_ip, server_port);
-        return 1;
-    }
+
     handleCommand(&socket_fd);
-    
+
     int epoll_fd = epoll_create(1);
     epollAdd(epoll_fd, socket_fd);
     epollAdd(epoll_fd, STDIN_FILENO);
-
     while (1)
     {
         struct epoll_event events[10];
@@ -53,7 +56,9 @@ int main(int argc, char *argv[])
                 write(STDOUT_FILENO, buf, sizeof(buf));
             }
         }
-
     }
+
+    closeClientTcp(socket_fd);
+
     return 0;
 }

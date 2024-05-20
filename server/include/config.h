@@ -9,7 +9,6 @@
 #define MAX_NAME_LEN 256
 #define MAX_PATH_LEN 256
 #define BUFFER_SIZE 4096
-#define MAX_CMD_ARG_LEN 256
 
 /**
  * @brief 服务器配置信息结构体，用于存储服务器的配置信息。

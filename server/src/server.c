@@ -23,17 +23,17 @@ int main(int argc, char *argv[])
 
     Client_t client;
 
-    acceptConnection(&server, &client);
+    while (1)
+    {
+        acceptConnection(&server, &client);
 
-    handleCommand((void *)&client.socket_fd);
-
-    while(1)
-        ;
+        handleCommand((void *)&client.socket_fd);
+    }
 
     closeConnection(&client);
 
     destroyThreadPool(pool); // 销毁线程池
-    closeLog(); // 关闭日志对象
+    closeLog();              // 关闭日志对象
 
     return 0;
 }

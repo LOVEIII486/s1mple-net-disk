@@ -73,5 +73,9 @@ void handleCommand(void *arg)
             printf("Invalid command.\n");
             continue;
         }
+
+        Command_t command2;
+        recv(socket_fd, &command2, sizeof(command2), 0);
+        printf("command = %d\n", command2.type);
     }
 }

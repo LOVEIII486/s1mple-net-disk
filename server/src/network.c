@@ -47,8 +47,8 @@ int initTcpSocket(Server_t *server)
     }
 
     listen(server->socket_fd, server->max_connections);
-    printf("Server %s listening to %d connectios on port %s\n",
-           server->ip, server->max_connections, server->port);
+    PRINT_INFO("Server %s listening to %d connectios on port %s",
+               server->ip, server->max_connections, server->port);
     LOG_INFO("Network", "Server %s listening to %d connectios on port %s",
              server->ip, server->max_connections, server->port);
 
@@ -71,7 +71,7 @@ int acceptConnection(Server_t *server, Client_t *client)
 
     client->last_active_time = time(NULL);
 
-    PRINT_DEBUG("Client connected: %s:%s", client->ip, client->port);
+    PRINT_INFO("Client connected: %s:%s", client->ip, client->port);
     LOG_INFO("acceptConnection", "Client connected: %s:%s", client->ip, client->port);
 
     return 0;
@@ -81,7 +81,7 @@ void closeConnection(Client_t *client)
 {
     close(client->socket_fd);
     client->socket_fd = -1;
-    PRINT_DEBUG("close connection to %s:%s", client->ip, client->port);
+    PRINT_INFO("Close connection to %s:%s", client->ip, client->port);
     LOG_INFO("closeConnection", "close connection to %s:%s", client->ip, client->port);
 }
 

@@ -1,0 +1,70 @@
+#include "command.h"
+#include <string.h>
+#include <stdio.h>
+
+Command_t parseCommand(const char *input)
+{
+    Command_t command;
+    memset(&command, 0, sizeof(command)); // 避免无参导致结构体成员随机值
+    char cmd[10];
+
+    // 读取参数
+    sscanf(input, "%s %255[^\n]", cmd, command.arg);
+
+    if (strcmp(cmd, "ls") == 0)
+    {
+        command.type = CMD_LS;
+    }
+    else if (strcmp(cmd, "cd") == 0)
+    {
+        command.type = CMD_CD;
+    }
+    else if (strcmp(cmd, "pwd") == 0)
+    {
+        command.type = CMD_PWD;
+    }
+    else if (strcmp(cmd, "remove") == 0)
+    {
+        command.type = CMD_REMOVE;
+    }
+    else if (strcmp(cmd, "mv") == 0)
+    {
+        command.type = CMD_MV;
+    }
+    else if (strcmp(cmd, "mkdir") == 0)
+    {
+        command.type = CMD_MKDIR;
+    }
+    else if (strcmp(cmd, "download") == 0)
+    {
+        command.type = CMD_DOWNLOAD;
+    }
+    else if (strcmp(cmd, "upload") == 0)
+    {
+        command.type = CMD_UPLOAD;
+    }
+    else
+    {
+        command.type = CMD_INVALID;
+    }
+
+    return command;
+}
+
+bool isValidCommand(CommandType_t cmd_type)
+{
+    switch (cmd_type)
+    {
+    case CMD_LS:
+    case CMD_CD:
+    case CMD_PWD:
+    case CMD_REMOVE:
+    case CMD_MV:
+    case CMD_MKDIR:
+    case CMD_DOWNLOAD:
+    case CMD_UPLOAD:
+        return true;
+    default:
+        return false;
+    }
+}

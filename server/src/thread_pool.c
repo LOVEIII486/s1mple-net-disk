@@ -75,7 +75,7 @@ void destroyThreadPool(ThreadPool_t *pool)
 
 void submitTask(ThreadPool_t *pool, void (*function)(void *), void *arg)
 {
-    Task_t *task = (Task_t *)malloc(sizeof(Task_t));
+    Task_t *task = (Task_t *)malloc(sizeof(Task_t)); // 这里申请内存，在子线程执行完后才释放
     task->function = function;
     task->arg = arg;
     task->next = NULL;
@@ -113,7 +113,7 @@ void *threadWorker(void *arg)
         pthread_mutex_unlock(&pool->lock);
 
         (*(task->function))(task->arg);
-        free(task);
+        free(task); // 任务函数执行结束，这里释放任务结构体
     }
     return NULL;
 }

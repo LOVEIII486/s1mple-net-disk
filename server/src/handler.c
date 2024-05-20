@@ -1,8 +1,9 @@
 #include "handler.h"
 #include "logger.h"
+
 #include <sys/socket.h>
 
-// 示例任务函数
+
 void task_function(void *arg)
 {
     int *num = (int *)arg;
@@ -13,8 +14,7 @@ void task_function(void *arg)
 
 void handleCommand(void *arg)
 {
-    int *socket = (int *)arg;
-    int client_socket = *socket;
+    int client_socket_fd = *(int *)arg;
     int bytes_received;
 
     Command_t command;
@@ -22,29 +22,31 @@ void handleCommand(void *arg)
     {
         memset(&command, 0, sizeof(command));
         // 接收客户端发送的命令
-        bytes_received = recv(client_socket, &command, sizeof(command), 0);
+        bytes_received = recv(client_socket_fd, &command, sizeof(command), MSG_NOSIGNAL); // 避免客户端断开导致服务端结束
         if (bytes_received < 0)
         {
             PRINT_ERROR("Error in recv");
-            exit(EXIT_FAILURE);
+            LOG_WARNING("handleCommand", "Error in recv");
         }
         else if (bytes_received == 0)
         {
-            printf("Client disconnected\n");
+            PRINT_INFO("Client disconnected");
+            LOG_INFO("handleCommand", "Client disconnected");
             break;
         }
         else
         {
-            printf("Received command from client: %d\n", command.type);
+            PRINT_INFO("Received command from client: %d", command.type);
+            LOG_INFO("handleCommand", "Received command from client: %d",command.type);
 
             // 在这里根据接收到的命令执行相应的操作，这里只是简单的回显
-            if (send(client_socket, &command, sizeof(command), 0) < 0)
+            if (send(client_socket_fd, &command, sizeof(command), MSG_NOSIGNAL) < 0)
             {
-                perror("Error in send");
-                exit(EXIT_FAILURE);
+                PRINT_ERROR("send command");
+                LOG_ERROR("handleCommand", "Failed to send command");
             }
         }
     }
 
-    close(client_socket);
+    close(client_socket_fd);
 }
