@@ -1,5 +1,5 @@
-#ifndef __CLI_COMMAND_H
-#define __CLI_COMMAND_H
+#ifndef __COMMAND_H
+#define __COMMAND_H
 
 #include <stdbool.h>
 
@@ -30,4 +30,4 @@ Command_t parseCommand(const char *input);
 
 bool isValidCommand(CommandType_t cmd_type);
 
-#endif /* __CLI_COMMAND_H */
+#endif /* __COMMAND_H */

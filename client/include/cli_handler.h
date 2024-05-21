@@ -2,7 +2,7 @@
 #define __CLI_HANDLER_H
 
 #include "cli_utils.h"
-#include "cli_command.h"
+#include "command.h"
 #include "cli_transfile.h"
 #include <sys/epoll.h>
 #include <sys/socket.h>

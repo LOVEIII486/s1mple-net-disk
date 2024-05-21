@@ -1,7 +1,7 @@
 #include "cli_utils.h"
 #include "cli_network.h"
 #include "cli_transfile.h"
-#include "cli_command.h"
+#include "command.h"
 #include "cli_handler.h"
 
 #define TEST
