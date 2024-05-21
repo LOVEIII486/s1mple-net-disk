@@ -1,0 +1,314 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mpleNetDisk Server: server/include/task_queue.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mpleNetDisk Server
+   &#160;<span id="projectnumber">1.0</span>
+   </div>
+   <div id="projectbrief">This project consists of a client and server implementation for a personal cloud storage system.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('task__queue_8h.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle">
+<div class="title">task_queue.h 文件参考</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &lt;stdlib.h&gt;</code><br />
+<code>#include &lt;ctype.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+task_queue.h 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8h__incl.png" border="0" usemap="#aserver_2include_2task__queue_8h" alt=""/></div>
+<map name="aserver_2include_2task__queue_8h" id="aserver_2include_2task__queue_8h">
+<area shape="rect" title=" " alt="" coords="14,5,161,47"/>
+<area shape="rect" title=" " alt="" coords="5,95,76,121"/>
+<area shape="rect" title=" " alt="" coords="100,95,171,121"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+此图展示该文件直接或间接的被哪些文件引用了:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8h__dep__incl.png" border="0" usemap="#aserver_2include_2task__queue_8hdep" alt=""/></div>
+<map name="aserver_2include_2task__queue_8hdep" id="aserver_2include_2task__queue_8hdep">
+<area shape="rect" title=" " alt="" coords="191,5,337,47"/>
+<area shape="rect" href="thread__pool_8h.html" title=" " alt="" coords="88,95,248,136"/>
+<area shape="rect" href="task__queue_8c.html" title=" " alt="" coords="272,102,448,129"/>
+<area shape="rect" href="server_8c.html" title=" " alt="" coords="5,184,147,211"/>
+<area shape="rect" href="thread__pool_8c.html" title=" " alt="" coords="171,184,349,211"/>
+</map>
+</div>
+</div>
+<p><a href="task__queue_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structTask__t.html">Task_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务结构体 存储函数指针和参数指针  <a href="structTask__t.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structTaskQueue__t.html">TaskQueue_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务队列结构体 存储队头、队尾及任务队列大小  <a href="structTaskQueue__t.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a63ee853078a36c0e2c36909b3cf5ed14"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8h.html#a63ee853078a36c0e2c36909b3cf5ed14">createTaskQueue</a> ()</td></tr>
+<tr class="memdesc:a63ee853078a36c0e2c36909b3cf5ed14"><td class="mdescLeft">&#160;</td><td class="mdescRight">创建任务队列结构体  <a href="task__queue_8h.html#a63ee853078a36c0e2c36909b3cf5ed14">更多...</a><br /></td></tr>
+<tr class="separator:a63ee853078a36c0e2c36909b3cf5ed14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e6afcf15ddf7240582b578112ecfd77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8h.html#a8e6afcf15ddf7240582b578112ecfd77">destroyTaskQueue</a> (<a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *queue)</td></tr>
+<tr class="memdesc:a8e6afcf15ddf7240582b578112ecfd77"><td class="mdescLeft">&#160;</td><td class="mdescRight">销毁任务队列结构体  <a href="task__queue_8h.html#a8e6afcf15ddf7240582b578112ecfd77">更多...</a><br /></td></tr>
+<tr class="separator:a8e6afcf15ddf7240582b578112ecfd77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85aaa3cef43ea4701657acc753aebceb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8h.html#a85aaa3cef43ea4701657acc753aebceb">enqueue</a> (<a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *queue, <a class="el" href="structTask__t.html">Task_t</a> *task)</td></tr>
+<tr class="memdesc:a85aaa3cef43ea4701657acc753aebceb"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务队列入队  <a href="task__queue_8h.html#a85aaa3cef43ea4701657acc753aebceb">更多...</a><br /></td></tr>
+<tr class="separator:a85aaa3cef43ea4701657acc753aebceb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a261db25f1ff55d690e42902f810fde68"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structTask__t.html">Task_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="task__queue_8h.html#a261db25f1ff55d690e42902f810fde68">dequeue</a> (<a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *queue)</td></tr>
+<tr class="memdesc:a261db25f1ff55d690e42902f810fde68"><td class="mdescLeft">&#160;</td><td class="mdescRight">任务队列出队  <a href="task__queue_8h.html#a261db25f1ff55d690e42902f810fde68">更多...</a><br /></td></tr>
+<tr class="separator:a261db25f1ff55d690e42902f810fde68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a63ee853078a36c0e2c36909b3cf5ed14"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63ee853078a36c0e2c36909b3cf5ed14">&#9670;&nbsp;</a></span>createTaskQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structTaskQueue__t.html">TaskQueue_t</a>* createTaskQueue </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>创建任务队列结构体 </p>
+<dl class="section return"><dt>返回</dt><dd>TaskQueue_t* 返回任务队列结构体指针 </dd></dl>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8h_a63ee853078a36c0e2c36909b3cf5ed14_icgraph.png" border="0" usemap="#atask__queue_8h_a63ee853078a36c0e2c36909b3cf5ed14_icgraph" alt=""/></div>
+<map name="atask__queue_8h_a63ee853078a36c0e2c36909b3cf5ed14_icgraph" id="atask__queue_8h_a63ee853078a36c0e2c36909b3cf5ed14_icgraph">
+<area shape="rect" title="创建任务队列结构体" alt="" coords="292,5,427,32"/>
+<area shape="rect" href="thread__pool_8h.html#a87372c6c4e75e56c85526e4c22a9b59b" title="根据指定数量创建线程池" alt="" coords="108,5,244,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a261db25f1ff55d690e42902f810fde68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a261db25f1ff55d690e42902f810fde68">&#9670;&nbsp;</a></span>dequeue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structTask__t.html">Task_t</a>* dequeue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *&#160;</td>
+          <td class="paramname"><em>queue</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>任务队列出队 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">queue</td><td>任务队列结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>task 任务结构体 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structTaskQueue__t.html#a56847443ea8328e4d61aa65dab134f51">TaskQueue_t::front</a>, <a class="el" href="structTask__t.html#a17c46fcef9765640ca330ea7c616346e">Task_t::next</a>, <a class="el" href="structTaskQueue__t.html#ae105c144b3dad7980bc0c9c2fe28280a">TaskQueue_t::rear</a> , 以及 <a class="el" href="structTaskQueue__t.html#a297d5100333ac4a50533254437bd0833">TaskQueue_t::size</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8h_a261db25f1ff55d690e42902f810fde68_icgraph.png" border="0" usemap="#atask__queue_8h_a261db25f1ff55d690e42902f810fde68_icgraph" alt=""/></div>
+<map name="atask__queue_8h_a261db25f1ff55d690e42902f810fde68_icgraph" id="atask__queue_8h_a261db25f1ff55d690e42902f810fde68_icgraph">
+<area shape="rect" title="任务队列出队" alt="" coords="449,5,528,32"/>
+<area shape="rect" href="thread__pool_8h.html#a3dc9bcac3dbb414c114f2acda87bdc29" title="子线程入口函数" alt="" coords="292,5,401,32"/>
+<area shape="rect" href="thread__pool_8h.html#a87372c6c4e75e56c85526e4c22a9b59b" title="根据指定数量创建线程池" alt="" coords="108,5,244,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a8e6afcf15ddf7240582b578112ecfd77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e6afcf15ddf7240582b578112ecfd77">&#9670;&nbsp;</a></span>destroyTaskQueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void destroyTaskQueue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *&#160;</td>
+          <td class="paramname"><em>queue</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>销毁任务队列结构体 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">queue</td><td>任务队列结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structTaskQueue__t.html#a56847443ea8328e4d61aa65dab134f51">TaskQueue_t::front</a> , 以及 <a class="el" href="structTask__t.html#a17c46fcef9765640ca330ea7c616346e">Task_t::next</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8h_a8e6afcf15ddf7240582b578112ecfd77_icgraph.png" border="0" usemap="#atask__queue_8h_a8e6afcf15ddf7240582b578112ecfd77_icgraph" alt=""/></div>
+<map name="atask__queue_8h_a8e6afcf15ddf7240582b578112ecfd77_icgraph" id="atask__queue_8h_a8e6afcf15ddf7240582b578112ecfd77_icgraph">
+<area shape="rect" title="销毁任务队列结构体" alt="" coords="300,5,443,32"/>
+<area shape="rect" href="thread__pool_8h.html#a248950e17b440b24279a32e5dc025f4c" title="销毁线程池" alt="" coords="108,5,252,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a85aaa3cef43ea4701657acc753aebceb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85aaa3cef43ea4701657acc753aebceb">&#9670;&nbsp;</a></span>enqueue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int enqueue </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structTaskQueue__t.html">TaskQueue_t</a> *&#160;</td>
+          <td class="paramname"><em>queue</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structTask__t.html">Task_t</a> *&#160;</td>
+          <td class="paramname"><em>task</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>任务队列入队 </p>
+<dl class="todo"><dt><b><a class="el" href="todo.html#_todo000001">待办事项:</a></b></dt><dd>阻塞队列</dd></dl>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">queue</td><td>任务队列结构体 </td></tr>
+    <tr><td class="paramname">task</td><td>任务结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>int 返回 -1 队列已满 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structTaskQueue__t.html#a56847443ea8328e4d61aa65dab134f51">TaskQueue_t::front</a>, <a class="el" href="structTask__t.html#a17c46fcef9765640ca330ea7c616346e">Task_t::next</a>, <a class="el" href="structTaskQueue__t.html#ae105c144b3dad7980bc0c9c2fe28280a">TaskQueue_t::rear</a> , 以及 <a class="el" href="structTaskQueue__t.html#a297d5100333ac4a50533254437bd0833">TaskQueue_t::size</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="task__queue_8h_a85aaa3cef43ea4701657acc753aebceb_icgraph.png" border="0" usemap="#atask__queue_8h_a85aaa3cef43ea4701657acc753aebceb_icgraph" alt=""/></div>
+<map name="atask__queue_8h_a85aaa3cef43ea4701657acc753aebceb_icgraph" id="atask__queue_8h_a85aaa3cef43ea4701657acc753aebceb_icgraph">
+<area shape="rect" title="任务队列入队" alt="" coords="149,5,228,32"/>
+<area shape="rect" href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d" title="向线程池提交新的任务 传入函数指针和参数指针" alt="" coords="5,5,101,32"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li><li class="navelem"><a class="el" href="task__queue_8h.html">task_queue.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>

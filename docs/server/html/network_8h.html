@@ -1,0 +1,371 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mpleNetDisk Server: server/include/network.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mpleNetDisk Server
+   &#160;<span id="projectnumber">1.0</span>
+   </div>
+   <div id="projectbrief">This project consists of a client and server implementation for a personal cloud storage system.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('network_8h.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">类</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle">
+<div class="title">network.h 文件参考</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="utils_8h_source.html">utils.h</a>&quot;</code><br />
+<code>#include &lt;sys/socket.h&gt;</code><br />
+<code>#include &lt;netinet/in.h&gt;</code><br />
+<code>#include &lt;arpa/inet.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+network.h 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="network_8h__incl.png" border="0" usemap="#aserver_2include_2network_8h" alt=""/></div>
+<map name="aserver_2include_2network_8h" id="aserver_2include_2network_8h">
+<area shape="rect" title=" " alt="" coords="509,5,692,32"/>
+<area shape="rect" href="utils_8h.html" title=" " alt="" coords="401,80,464,107"/>
+<area shape="rect" title=" " alt="" coords="488,80,591,107"/>
+<area shape="rect" title=" " alt="" coords="615,80,711,107"/>
+<area shape="rect" title=" " alt="" coords="736,80,828,107"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="5,155,79,181"/>
+<area shape="rect" title=" " alt="" coords="103,155,170,181"/>
+<area shape="rect" title=" " alt="" coords="195,155,265,181"/>
+<area shape="rect" title=" " alt="" coords="290,155,373,181"/>
+<area shape="rect" title=" " alt="" coords="397,155,468,181"/>
+<area shape="rect" title=" " alt="" coords="492,155,563,181"/>
+<area shape="rect" title=" " alt="" coords="587,155,655,181"/>
+<area shape="rect" title=" " alt="" coords="679,155,743,181"/>
+<area shape="rect" title=" " alt="" coords="767,155,842,181"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+此图展示该文件直接或间接的被哪些文件引用了:</div>
+<div class="dyncontent">
+<div class="center"><img src="network_8h__dep__incl.png" border="0" usemap="#aserver_2include_2network_8hdep" alt=""/></div>
+<map name="aserver_2include_2network_8hdep" id="aserver_2include_2network_8hdep">
+<area shape="rect" title=" " alt="" coords="77,5,259,32"/>
+<area shape="rect" href="network_8c.html" title=" " alt="" coords="5,80,160,107"/>
+<area shape="rect" href="server_8c.html" title=" " alt="" coords="184,80,325,107"/>
+</map>
+</div>
+</div>
+<p><a href="network_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="nested-classes"></a>
+类</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structClient__t.html">Client_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">客户端信息结构体 包括地址、端口、套接字、活跃时间等  <a href="structClient__t.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structServer__t.html">Server_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">服务端信息结构体  <a href="structServer__t.html#details">更多...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a805480fa51445d13a106ca874591e478"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="network_8h.html#a805480fa51445d13a106ca874591e478">initServer</a> (<a class="el" href="structServer__t.html">Server_t</a> *server, const <a class="el" href="structServerConfig__t.html">ServerConfig_t</a> *config)</td></tr>
+<tr class="memdesc:a805480fa51445d13a106ca874591e478"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化服务器信息结构体 从配置文件结构体加载参数  <a href="network_8h.html#a805480fa51445d13a106ca874591e478">更多...</a><br /></td></tr>
+<tr class="separator:a805480fa51445d13a106ca874591e478"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10d2532f5c93c3695063bcd18c4ced7d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="network_8h.html#a10d2532f5c93c3695063bcd18c4ced7d">initTcpSocket</a> (<a class="el" href="structServer__t.html">Server_t</a> *server)</td></tr>
+<tr class="memdesc:a10d2532f5c93c3695063bcd18c4ced7d"><td class="mdescLeft">&#160;</td><td class="mdescRight">初始化TCP连接  <a href="network_8h.html#a10d2532f5c93c3695063bcd18c4ced7d">更多...</a><br /></td></tr>
+<tr class="separator:a10d2532f5c93c3695063bcd18c4ced7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b524be919d035f3a810ef7b7ef206ec"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="network_8h.html#a5b524be919d035f3a810ef7b7ef206ec">acceptConnection</a> (<a class="el" href="structServer__t.html">Server_t</a> *server, <a class="el" href="structClient__t.html">Client_t</a> *client)</td></tr>
+<tr class="memdesc:a5b524be919d035f3a810ef7b7ef206ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">接收TCP连接  <a href="network_8h.html#a5b524be919d035f3a810ef7b7ef206ec">更多...</a><br /></td></tr>
+<tr class="separator:a5b524be919d035f3a810ef7b7ef206ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adca1f75b3ec40f95fbb64f3f696751d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="network_8h.html#adca1f75b3ec40f95fbb64f3f696751d5">closeConnection</a> (<a class="el" href="structClient__t.html">Client_t</a> *client)</td></tr>
+<tr class="memdesc:adca1f75b3ec40f95fbb64f3f696751d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">关闭客户端连接  <a href="network_8h.html#adca1f75b3ec40f95fbb64f3f696751d5">更多...</a><br /></td></tr>
+<tr class="separator:adca1f75b3ec40f95fbb64f3f696751d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e838971db22bc15843ab9d1cbef8fc2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="network_8h.html#a5e838971db22bc15843ab9d1cbef8fc2">updateActiveTime</a> (<a class="el" href="structClient__t.html">Client_t</a> *client)</td></tr>
+<tr class="memdesc:a5e838971db22bc15843ab9d1cbef8fc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">更新客户端最后一次活跃时间  <a href="network_8h.html#a5e838971db22bc15843ab9d1cbef8fc2">更多...</a><br /></td></tr>
+<tr class="separator:a5e838971db22bc15843ab9d1cbef8fc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="a5b524be919d035f3a810ef7b7ef206ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b524be919d035f3a810ef7b7ef206ec">&#9670;&nbsp;</a></span>acceptConnection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int acceptConnection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structServer__t.html">Server_t</a> *&#160;</td>
+          <td class="paramname"><em>server</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structClient__t.html">Client_t</a> *&#160;</td>
+          <td class="paramname"><em>client</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>接收TCP连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server</td><td>服务器信息结构体 </td></tr>
+    <tr><td class="paramname">client</td><td>客户端信息结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>int 返回 -1 连接失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structClient__t.html#ada492abed67e71034a3612aefcf6fd69">Client_t::addr</a>, <a class="el" href="structClient__t.html#a28eaa7a7080b523e80790449d84e1998">Client_t::addr_len</a>, <a class="el" href="structClient__t.html#a02de8c8e89b3b3b9d4ff0379aa3ea4a7">Client_t::ip</a>, <a class="el" href="structClient__t.html#ac013c8168bcc4c322385ac00fe406e7e">Client_t::last_active_time</a>, <a class="el" href="logger_8h.html#ae8b285adcd7dfa85592097697606c00f">LOG_ERROR</a>, <a class="el" href="logger_8h.html#ade4ffe5bf7a296bf8a4032136dc50161">LOG_INFO</a>, <a class="el" href="structClient__t.html#a9327186b98f22f3ee455819419ceb1e4">Client_t::port</a>, <a class="el" href="utils_8h.html#ab5f97803a31edd002ddd5ca4def654ca">PRINT_ERROR</a>, <a class="el" href="utils_8h.html#a17aceb3747df39d04e05e769c031428a">PRINT_INFO</a>, <a class="el" href="structClient__t.html#a499661f5f227c2ec6ac3e7a95ded3f06">Client_t::socket_fd</a> , 以及 <a class="el" href="structServer__t.html#ab20dd99e25dfe300e7e1a7b0c753ee48">Server_t::socket_fd</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="network_8h_a5b524be919d035f3a810ef7b7ef206ec_icgraph.png" border="0" usemap="#anetwork_8h_a5b524be919d035f3a810ef7b7ef206ec_icgraph" alt=""/></div>
+<map name="anetwork_8h_a5b524be919d035f3a810ef7b7ef206ec_icgraph" id="anetwork_8h_a5b524be919d035f3a810ef7b7ef206ec_icgraph">
+<area shape="rect" title="接收TCP连接" alt="" coords="108,5,247,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="adca1f75b3ec40f95fbb64f3f696751d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adca1f75b3ec40f95fbb64f3f696751d5">&#9670;&nbsp;</a></span>closeConnection()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void closeConnection </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structClient__t.html">Client_t</a> *&#160;</td>
+          <td class="paramname"><em>client</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>关闭客户端连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>客户端信息结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structClient__t.html#a02de8c8e89b3b3b9d4ff0379aa3ea4a7">Client_t::ip</a>, <a class="el" href="logger_8h.html#ade4ffe5bf7a296bf8a4032136dc50161">LOG_INFO</a>, <a class="el" href="structClient__t.html#a9327186b98f22f3ee455819419ceb1e4">Client_t::port</a>, <a class="el" href="utils_8h.html#a17aceb3747df39d04e05e769c031428a">PRINT_INFO</a> , 以及 <a class="el" href="structClient__t.html#a499661f5f227c2ec6ac3e7a95ded3f06">Client_t::socket_fd</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="network_8h_adca1f75b3ec40f95fbb64f3f696751d5_icgraph.png" border="0" usemap="#anetwork_8h_adca1f75b3ec40f95fbb64f3f696751d5_icgraph" alt=""/></div>
+<map name="anetwork_8h_adca1f75b3ec40f95fbb64f3f696751d5_icgraph" id="anetwork_8h_adca1f75b3ec40f95fbb64f3f696751d5_icgraph">
+<area shape="rect" title="关闭客户端连接" alt="" coords="108,5,237,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a805480fa51445d13a106ca874591e478"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a805480fa51445d13a106ca874591e478">&#9670;&nbsp;</a></span>initServer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int initServer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structServer__t.html">Server_t</a> *&#160;</td>
+          <td class="paramname"><em>server</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structServerConfig__t.html">ServerConfig_t</a> *&#160;</td>
+          <td class="paramname"><em>config</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>初始化服务器信息结构体 从配置文件结构体加载参数 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server</td><td>服务器信息结构体 </td></tr>
+    <tr><td class="paramname">config</td><td>配置文件结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>int 返回 -1 加载失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structServer__t.html#a9c6a94a716a92a09312be1ea294b99eb">Server_t::addr</a>, <a class="el" href="structServer__t.html#a50c14d4714df9efb2f21e6482cdfbdfc">Server_t::addr_len</a>, <a class="el" href="structServer__t.html#ae4567f948d70c868c6fd01ebba8fe8ef">Server_t::if_reuse</a>, <a class="el" href="structServerConfig__t.html#a9f29ff9d9d1bfc3deb741bea9662857b">ServerConfig_t::ip</a>, <a class="el" href="structServer__t.html#a59033f242f8845ffb42f5dff0b355ae8">Server_t::ip</a>, <a class="el" href="logger_8h.html#ae8b285adcd7dfa85592097697606c00f">LOG_ERROR</a>, <a class="el" href="structServerConfig__t.html#a483f0485c5669b996080a1dce47e9302">ServerConfig_t::max_connections</a>, <a class="el" href="structServer__t.html#ab8f8aa815009913abf42db00c03f30fc">Server_t::max_connections</a>, <a class="el" href="structServerConfig__t.html#a08e9f7bba7b086f4594b511c7d6d3aa5">ServerConfig_t::port</a>, <a class="el" href="structServer__t.html#acaad51d0cbddb0536a9b24fa4f04a99f">Server_t::port</a>, <a class="el" href="utils_8h.html#ab5f97803a31edd002ddd5ca4def654ca">PRINT_ERROR</a> , 以及 <a class="el" href="structServer__t.html#ab20dd99e25dfe300e7e1a7b0c753ee48">Server_t::socket_fd</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="network_8h_a805480fa51445d13a106ca874591e478_icgraph.png" border="0" usemap="#anetwork_8h_a805480fa51445d13a106ca874591e478_icgraph" alt=""/></div>
+<map name="anetwork_8h_a805480fa51445d13a106ca874591e478_icgraph" id="anetwork_8h_a805480fa51445d13a106ca874591e478_icgraph">
+<area shape="rect" title="初始化服务器信息结构体 从配置文件结构体加载参数" alt="" coords="108,5,193,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a10d2532f5c93c3695063bcd18c4ced7d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10d2532f5c93c3695063bcd18c4ced7d">&#9670;&nbsp;</a></span>initTcpSocket()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int initTcpSocket </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structServer__t.html">Server_t</a> *&#160;</td>
+          <td class="paramname"><em>server</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>初始化TCP连接 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">server</td><td>服务器信息结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>返回</dt><dd>int 返回 -1 初始化失败 </dd></dl>
+
+<p class="reference">引用了 <a class="el" href="structServer__t.html#a9c6a94a716a92a09312be1ea294b99eb">Server_t::addr</a>, <a class="el" href="structServer__t.html#ae4567f948d70c868c6fd01ebba8fe8ef">Server_t::if_reuse</a>, <a class="el" href="structServer__t.html#a59033f242f8845ffb42f5dff0b355ae8">Server_t::ip</a>, <a class="el" href="logger_8h.html#ae8b285adcd7dfa85592097697606c00f">LOG_ERROR</a>, <a class="el" href="logger_8h.html#ade4ffe5bf7a296bf8a4032136dc50161">LOG_INFO</a>, <a class="el" href="structServer__t.html#ab8f8aa815009913abf42db00c03f30fc">Server_t::max_connections</a>, <a class="el" href="structServer__t.html#acaad51d0cbddb0536a9b24fa4f04a99f">Server_t::port</a>, <a class="el" href="utils_8h.html#a17aceb3747df39d04e05e769c031428a">PRINT_INFO</a> , 以及 <a class="el" href="structServer__t.html#ab20dd99e25dfe300e7e1a7b0c753ee48">Server_t::socket_fd</a>.</p>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="network_8h_a10d2532f5c93c3695063bcd18c4ced7d_icgraph.png" border="0" usemap="#anetwork_8h_a10d2532f5c93c3695063bcd18c4ced7d_icgraph" alt=""/></div>
+<map name="anetwork_8h_a10d2532f5c93c3695063bcd18c4ced7d_icgraph" id="anetwork_8h_a10d2532f5c93c3695063bcd18c4ced7d_icgraph">
+<area shape="rect" title="初始化TCP连接" alt="" coords="108,5,215,32"/>
+<area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a5e838971db22bc15843ab9d1cbef8fc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e838971db22bc15843ab9d1cbef8fc2">&#9670;&nbsp;</a></span>updateActiveTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void updateActiveTime </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structClient__t.html">Client_t</a> *&#160;</td>
+          <td class="paramname"><em>client</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>更新客户端最后一次活跃时间 </p>
+<dl class="params"><dt>参数</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">client</td><td>客户端信息结构体 </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="reference">引用了 <a class="el" href="structClient__t.html#ac013c8168bcc4c322385ac00fe406e7e">Client_t::last_active_time</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li><li class="navelem"><a class="el" href="network_8h.html">network.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>

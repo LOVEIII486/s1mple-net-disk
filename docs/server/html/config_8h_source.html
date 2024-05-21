@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mpleNetDisk Server: server/include/config.h 源文件</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mpleNetDisk Server
+   &#160;<span id="projectnumber">1.0</span>
+   </div>
+   <div id="projectbrief">This project consists of a client and server implementation for a personal cloud storage system.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('config_8h_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="headertitle">
+<div class="title">config.h</div>  </div>
+</div><!--header-->
+<div class="contents">
+<a href="config_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="preprocessor">#ifndef __CONFIG_H</span></div>
+<div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __CONFIG_H</span></div>
+<div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="comment">// 在这里定义全局宏变量</span></div>
+<div class="line"><a name="l00005"></a><span class="lineno"><a class="line" href="config_8h.html#ad72dbcf6d0153db1b8d8a58001feed83">    5</a></span>&#160;<span class="preprocessor">#define DEBUG               </span></div>
+<div class="line"><a name="l00006"></a><span class="lineno"><a class="line" href="config_8h.html#a9eb6992d76f02128388ae95c0415604a">    6</a></span>&#160;<span class="preprocessor">#define MAX_PATH_LENGTH 256 </span></div>
+<div class="line"><a name="l00007"></a><span class="lineno"><a class="line" href="config_8h.html#a777ac288f17a847a5ce37bf9a89a0037">    7</a></span>&#160;<span class="preprocessor">#define MAX_LOG_FILES 10    </span></div>
+<div class="line"><a name="l00008"></a><span class="lineno"><a class="line" href="config_8h.html#ab5fd8cf0144ce5becf9a308ad03ae3ff">    8</a></span>&#160;<span class="preprocessor">#define USE_LWP_ID          </span></div>
+<div class="line"><a name="l00009"></a><span class="lineno"><a class="line" href="config_8h.html#afd709f201d7643c3909621f620ea648a">    9</a></span>&#160;<span class="preprocessor">#define MAX_NAME_LEN 256</span></div>
+<div class="line"><a name="l00010"></a><span class="lineno"><a class="line" href="config_8h.html#abdd33f362ae3bbdacb5de76473aa8a2f">   10</a></span>&#160;<span class="preprocessor">#define MAX_PATH_LEN 256</span></div>
+<div class="line"><a name="l00011"></a><span class="lineno"><a class="line" href="config_8h.html#a6b20d41d6252e9871430c242cb1a56e7">   11</a></span>&#160;<span class="preprocessor">#define BUFFER_SIZE 4096</span></div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160; </div>
+<div class="line"><a name="l00017"></a><span class="lineno"><a class="line" href="structServerConfig__t.html">   17</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;{</div>
+<div class="line"><a name="l00019"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#a9f29ff9d9d1bfc3deb741bea9662857b">   19</a></span>&#160;    <span class="keywordtype">char</span> ip[16];                        </div>
+<div class="line"><a name="l00020"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#a08e9f7bba7b086f4594b511c7d6d3aa5">   20</a></span>&#160;    <span class="keywordtype">char</span> port[5];                       </div>
+<div class="line"><a name="l00021"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#a483f0485c5669b996080a1dce47e9302">   21</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structServerConfig__t.html#a483f0485c5669b996080a1dce47e9302">max_connections</a>;                </div>
+<div class="line"><a name="l00022"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#ae5490f6a5b24d6b8197c0e8b36432e86">   22</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structServerConfig__t.html#ae5490f6a5b24d6b8197c0e8b36432e86">thread_pool_size</a>;               </div>
+<div class="line"><a name="l00023"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#a6c31276cb3747da198432c1102784dbb">   23</a></span>&#160;    <span class="keywordtype">int</span> <a class="code" href="structServerConfig__t.html#a6c31276cb3747da198432c1102784dbb">task_queue_size</a>;                </div>
+<div class="line"><a name="l00024"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#a353dab6b9ab25aac923d77d9386bd29f">   24</a></span>&#160;    <span class="keywordtype">char</span> log_path[<a class="code" href="config_8h.html#a9eb6992d76f02128388ae95c0415604a">MAX_PATH_LENGTH</a>];     </div>
+<div class="line"><a name="l00025"></a><span class="lineno"><a class="line" href="structServerConfig__t.html#a6bcd8e881a4ba49457fc08b3b8457b40">   25</a></span>&#160;    <span class="keywordtype">char</span> storage_path[<a class="code" href="config_8h.html#a9eb6992d76f02128388ae95c0415604a">MAX_PATH_LENGTH</a>]; </div>
+<div class="line"><a name="l00026"></a><span class="lineno">   26</span>&#160;} <a class="code" href="structServerConfig__t.html">ServerConfig_t</a>;</div>
+<div class="line"><a name="l00027"></a><span class="lineno">   27</span>&#160; </div>
+<div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;<span class="keywordtype">void</span> <a class="code" href="config_8h.html#ae08c7fb9756e085ed80025e4acd9a2c6">loadServerConfig</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *file_path, <a class="code" href="structServerConfig__t.html">ServerConfig_t</a> *config);</div>
+<div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
+<div class="line"><a name="l00036"></a><span class="lineno">   36</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __CONFIG_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aconfig_8h_html_a9eb6992d76f02128388ae95c0415604a"><div class="ttname"><a href="config_8h.html#a9eb6992d76f02128388ae95c0415604a">MAX_PATH_LENGTH</a></div><div class="ttdeci">#define MAX_PATH_LENGTH</div><div class="ttdef"><b>Definition:</b> config.h:6</div></div>
+<div class="ttc" id="aconfig_8h_html_ae08c7fb9756e085ed80025e4acd9a2c6"><div class="ttname"><a href="config_8h.html#ae08c7fb9756e085ed80025e4acd9a2c6">loadServerConfig</a></div><div class="ttdeci">void loadServerConfig(const char *file_path, ServerConfig_t *config)</div><div class="ttdoc">从配置文件中加载服务器配置信息 从指定路径的配置文件中读取服务器的配置信息，并将其加载到指定的服务器配置结构体中。</div><div class="ttdef"><b>Definition:</b> config.c:19</div></div>
+<div class="ttc" id="astructServerConfig__t_html"><div class="ttname"><a href="structServerConfig__t.html">ServerConfig_t</a></div><div class="ttdoc">服务器配置信息结构体，用于存储服务器的配置信息。</div><div class="ttdef"><b>Definition:</b> config.h:18</div></div>
+<div class="ttc" id="astructServerConfig__t_html_a483f0485c5669b996080a1dce47e9302"><div class="ttname"><a href="structServerConfig__t.html#a483f0485c5669b996080a1dce47e9302">ServerConfig_t::max_connections</a></div><div class="ttdeci">int max_connections</div><div class="ttdef"><b>Definition:</b> config.h:21</div></div>
+<div class="ttc" id="astructServerConfig__t_html_a6c31276cb3747da198432c1102784dbb"><div class="ttname"><a href="structServerConfig__t.html#a6c31276cb3747da198432c1102784dbb">ServerConfig_t::task_queue_size</a></div><div class="ttdeci">int task_queue_size</div><div class="ttdef"><b>Definition:</b> config.h:23</div></div>
+<div class="ttc" id="astructServerConfig__t_html_ae5490f6a5b24d6b8197c0e8b36432e86"><div class="ttname"><a href="structServerConfig__t.html#ae5490f6a5b24d6b8197c0e8b36432e86">ServerConfig_t::thread_pool_size</a></div><div class="ttdeci">int thread_pool_size</div><div class="ttdef"><b>Definition:</b> config.h:22</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_41e1742e44e2de38b3bc91f993fed282.html">server</a></li><li class="navelem"><a class="el" href="dir_2b32f7736d6a65027d17676f6279053c.html">include</a></li><li class="navelem"><a class="el" href="config_8h.html">config.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>
