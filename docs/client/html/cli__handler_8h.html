@@ -1,0 +1,257 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=9"/>
+<meta name="generator" content="Doxygen 1.9.1"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>S1mpleNetDisk Client: client/include/cli_handler.h 文件参考</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr style="height: 56px;">
+  <td id="projectalign" style="padding-left: 0.5em;">
+   <div id="projectname">S1mpleNetDisk Client
+   &#160;<span id="projectnumber">1.0</span>
+   </div>
+   <div id="projectbrief">This project consists of a client and server implementation for a personal cloud storage system.</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- 制作者 Doxygen 1.9.1 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+var searchBox = new SearchBox("searchBox", "search",false,'搜索','.html');
+/* @license-end */
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(function() {
+  initMenu('',true,false,'search.php','搜索');
+  $(document).ready(function() { init_search(); });
+});
+/* @license-end */</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:cf05388f2679ee054f2beb29a391d25f4e673ac3&amp;dn=gpl-2.0.txt GPL-v2 */
+$(document).ready(function(){initNavTree('cli__handler_8h.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<iframe src="javascript:void(0)" frameborder="0" 
+        name="MSearchResults" id="MSearchResults">
+</iframe>
+</div>
+
+<div class="header">
+  <div class="summary">
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle">
+<div class="title">cli_handler.h 文件参考</div>  </div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="cli__utils_8h_source.html">cli_utils.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="command_8h_source.html">command.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="cli__transfile_8h_source.html">cli_transfile.h</a>&quot;</code><br />
+<code>#include &lt;sys/epoll.h&gt;</code><br />
+<code>#include &lt;sys/socket.h&gt;</code><br />
+</div><div class="textblock"><div class="dynheader">
+cli_handler.h 的引用(Include)关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="cli__handler_8h__incl.png" border="0" usemap="#aclient_2include_2cli__handler_8h" alt=""/></div>
+<map name="aclient_2include_2cli__handler_8h" id="aclient_2include_2cli__handler_8h">
+<area shape="rect" title=" " alt="" coords="607,5,735,47"/>
+<area shape="rect" href="cli__utils_8h.html" title=" " alt="" coords="445,169,529,196"/>
+<area shape="rect" href="command_8h.html" title=" " alt="" coords="697,169,795,196"/>
+<area shape="rect" href="cli__transfile_8h.html" title=" " alt="" coords="525,95,634,121"/>
+<area shape="rect" title=" " alt="" coords="709,95,801,121"/>
+<area shape="rect" title=" " alt="" coords="825,95,928,121"/>
+<area shape="rect" href="cli__config_8h.html" title=" " alt="" coords="5,244,100,271"/>
+<area shape="rect" title=" " alt="" coords="125,244,191,271"/>
+<area shape="rect" title=" " alt="" coords="216,244,287,271"/>
+<area shape="rect" title=" " alt="" coords="779,244,862,271"/>
+<area shape="rect" title=" " alt="" coords="311,244,381,271"/>
+<area shape="rect" title=" " alt="" coords="405,244,476,271"/>
+<area shape="rect" title=" " alt="" coords="500,244,568,271"/>
+<area shape="rect" title=" " alt="" coords="593,244,657,271"/>
+<area shape="rect" title=" " alt="" coords="681,244,755,271"/>
+</map>
+</div>
+</div><div class="textblock"><div class="dynheader">
+此图展示该文件直接或间接的被哪些文件引用了:</div>
+<div class="dyncontent">
+<div class="center"><img src="cli__handler_8h__dep__incl.png" border="0" usemap="#aclient_2include_2cli__handler_8hdep" alt=""/></div>
+<map name="aclient_2include_2cli__handler_8hdep" id="aclient_2include_2cli__handler_8hdep">
+<area shape="rect" title=" " alt="" coords="111,5,239,47"/>
+<area shape="rect" href="cli__handler_8c.html" title=" " alt="" coords="5,95,172,121"/>
+<area shape="rect" href="client_8c.html" title=" " alt="" coords="196,95,328,121"/>
+</map>
+</div>
+</div>
+<p><a href="cli__handler_8h_source.html">浏览源代码.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:afa4846aa5ad6fa0d4a22d3e24d99fe3c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cli__handler_8h.html#afa4846aa5ad6fa0d4a22d3e24d99fe3c">epollAdd</a> (int epoll_fd, int add_fd)</td></tr>
+<tr class="separator:afa4846aa5ad6fa0d4a22d3e24d99fe3c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d50b992e77df7397442081c07bea24a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cli__handler_8h.html#a6d50b992e77df7397442081c07bea24a">epollDel</a> (int epoll_fd, int del_fd)</td></tr>
+<tr class="separator:a6d50b992e77df7397442081c07bea24a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54d870d4641d5a2bd3cea2b714969067"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cli__handler_8h.html#a54d870d4641d5a2bd3cea2b714969067">handleCommand</a> (void *arg)</td></tr>
+<tr class="separator:a54d870d4641d5a2bd3cea2b714969067"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">函数说明</h2>
+<a id="afa4846aa5ad6fa0d4a22d3e24d99fe3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa4846aa5ad6fa0d4a22d3e24d99fe3c">&#9670;&nbsp;</a></span>epollAdd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int epollAdd </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>epoll_fd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>add_fd</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="cli__handler_8h_afa4846aa5ad6fa0d4a22d3e24d99fe3c_icgraph.png" border="0" usemap="#acli__handler_8h_afa4846aa5ad6fa0d4a22d3e24d99fe3c_icgraph" alt=""/></div>
+<map name="acli__handler_8h_afa4846aa5ad6fa0d4a22d3e24d99fe3c_icgraph" id="acli__handler_8h_afa4846aa5ad6fa0d4a22d3e24d99fe3c_icgraph">
+<area shape="rect" title=" " alt="" coords="108,5,187,32"/>
+<area shape="rect" href="client_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+<a id="a6d50b992e77df7397442081c07bea24a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d50b992e77df7397442081c07bea24a">&#9670;&nbsp;</a></span>epollDel()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int epollDel </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>epoll_fd</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>del_fd</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a54d870d4641d5a2bd3cea2b714969067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54d870d4641d5a2bd3cea2b714969067">&#9670;&nbsp;</a></span>handleCommand()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void handleCommand </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>arg</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">引用了 <a class="el" href="structCommand__t.html#a2b9ce765b550887c776c1be796f3370d">Command_t::arg1</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a0e1b6a5e928693a0b14f53d1754b9da1">CMD_CD</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7ab4b81de3deb1ea7fcc043e2ae34ca91c">CMD_DOWNLOAD</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7aecc7715cab86c12c2d95f6e8330a5b73">CMD_LS</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a245766c18cc7ea8ff11ccf3947df24b4">CMD_MKDIR</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7afe92342e5c16930540ad1252c04050f9">CMD_MV</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a60be9517200d9eda84072e73a8f2b39e">CMD_PWD</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7ad280a7464038ea38094de4227ee662de">CMD_REMOVE</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a4c0b6f89a5b863c2018575337156e873">CMD_UPLOAD</a>, <a class="el" href="command_8h.html#a31c9966025de2c6262d9186dc1f2e62f">isValidCommand()</a>, <a class="el" href="command_8h.html#a4f8cf313582ec1224a06bac8fc85dc35">parseCommand()</a> , 以及 <a class="el" href="structCommand__t.html#a854b5683c4e556405783617cf978f18b">Command_t::type</a>.</p>
+<div class="dynheader">
+函数调用图:</div>
+<div class="dyncontent">
+<div class="center"><img src="cli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_cgraph.png" border="0" usemap="#acli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_cgraph" alt=""/></div>
+<map name="acli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_cgraph" id="acli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_cgraph">
+<area shape="rect" title=" " alt="" coords="5,31,139,57"/>
+<area shape="rect" href="command_8h.html#a31c9966025de2c6262d9186dc1f2e62f" title=" " alt="" coords="187,5,319,32"/>
+<area shape="rect" href="command_8h.html#a4f8cf313582ec1224a06bac8fc85dc35" title=" " alt="" coords="190,56,315,83"/>
+</map>
+</div>
+<div class="dynheader">
+这是这个函数的调用关系图:</div>
+<div class="dyncontent">
+<div class="center"><img src="cli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_icgraph.png" border="0" usemap="#acli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_icgraph" alt=""/></div>
+<map name="acli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_icgraph" id="acli__handler_8h_a54d870d4641d5a2bd3cea2b714969067_icgraph">
+<area shape="rect" title=" " alt="" coords="108,5,241,32"/>
+<area shape="rect" href="client_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
+</map>
+</div>
+
+</div>
+</div>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_db3a54907829b36871118d03417739cd.html">client</a></li><li class="navelem"><a class="el" href="dir_5c23080e296bbe846f4ed2d01d7b595d.html">include</a></li><li class="navelem"><a class="el" href="cli__handler_8h.html">cli_handler.h</a></li>
+    <li class="footer">制作者 <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.1 </li>
+  </ul>
+</div>
+</body>
+</html>
