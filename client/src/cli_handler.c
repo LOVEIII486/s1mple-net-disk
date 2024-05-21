@@ -44,25 +44,25 @@ void handleCommand(void *arg)
                 printf("Executing ls command.\n");
                 break;
             case CMD_CD:
-                printf("Executing cd command with argument: %s\n", command.arg);
+                printf("Executing cd command with argument: %s\n", command.arg1);
                 break;
             case CMD_PWD:
                 printf("Executing pwd command.\n");
                 break;
             case CMD_REMOVE:
-                printf("Executing remove command with argument: %s\n", command.arg);
+                printf("Executing remove command with argument: %s\n", command.arg1);
                 break;
             case CMD_MV:
-                printf("Executing mv command with argument: %s\n", command.arg);
+                printf("Executing mv command with argument: %s\n", command.arg1);
                 break;
             case CMD_MKDIR:
-                printf("Executing mkdir command with argument: %s\n", command.arg);
+                printf("Executing mkdir command with argument: %s\n", command.arg1);
                 break;
             case CMD_DOWNLOAD:
-                printf("Executing download command with argument: %s\n", command.arg);
+                printf("Executing download command with argument: %s\n", command.arg1);
                 break;
             case CMD_UPLOAD:
-                printf("Executing upload command with argument: %s\n", command.arg);
+                printf("Executing upload command with argument: %s\n", command.arg1);
                 break;
             default:
                 break;

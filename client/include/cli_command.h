@@ -21,7 +21,9 @@ typedef enum
 typedef struct
 {
     CommandType_t type;
-    char arg[MAX_CMD_ARG_LEN];
+    char name[10];
+    char arg1[MAX_CMD_ARG_LEN];
+    char arg2[MAX_CMD_ARG_LEN];
 } Command_t;
 
 Command_t parseCommand(const char *input);

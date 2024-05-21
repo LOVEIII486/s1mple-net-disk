@@ -9,7 +9,7 @@ Command_t parseCommand(const char *input)
     char cmd[10];
 
     // 读取参数
-    sscanf(input, "%s %255[^\n]", cmd, command.arg);
+    sscanf(input, "%s %255[^\n]", cmd, command.arg1);
 
     if (strcmp(cmd, "ls") == 0)
     {
