@@ -3,10 +3,10 @@
 
 #include "utils.h"
 #include "command.h"
+#include "thread_pool.h"
+#include "network.h"
+#include "transfile.h"
 
-// 示例任务函数
-void task_function(void *arg);
-
-void handleCommand(void *arg);
+void handleCommand(ThreadPool_t *pool, Client_t *client);
 
 #endif /* __HANDLE_H */

@@ -1,4 +1,5 @@
 #include "command.h"
+
 #include <string.h>
 #include <stdio.h>
 
@@ -9,7 +10,7 @@ Command_t parseCommand(const char *input)
     char cmd[10];
 
     // 读取参数
-    sscanf(input, "%s %255[^\n]", cmd, command.arg1);
+    sscanf(input, "%s %255[^\n ] %255[^\n]", cmd, command.arg1, command.arg2); // 中间255后的空格必须留着
 
     if (strcmp(cmd, "ls") == 0)
     {

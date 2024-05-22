@@ -1,5 +1,5 @@
 #include "cli_network.h"
-#include "cli_utils.h"
+#include "utils.h"
 
 int initClientTcp(const char *server_ip, const char *server_port)
 {

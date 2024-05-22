@@ -113,6 +113,7 @@ void *threadWorker(void *arg)
         pthread_mutex_unlock(&pool->lock);
 
         (*(task->function))(task->arg);
+        free(task->arg); // 执行结束释放传进来的参数
         free(task); // 任务函数执行结束，这里释放任务结构体
     }
     return NULL;

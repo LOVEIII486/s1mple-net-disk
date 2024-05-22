@@ -1,5 +1,5 @@
-#ifndef __CLI_UTILS_H
-#define __CLI_UTILS_H
+#ifndef __UTILS_H
+#define __UTILS_H
 
 #include "cli_config.h"
 
@@ -42,4 +42,4 @@
  */
 #define PRINT_ERROR(msg) fprintf(stderr, "[ERROR] %s: %s\n", msg, strerror(errno))
 
-#endif /* __CLI_UTILS_H */
+#endif /* __UTILS_H */

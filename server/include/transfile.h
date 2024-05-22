@@ -2,6 +2,7 @@
 #define __TRANSFILE_H
 
 #include "utils.h"
+#include "command.h"
 
 typedef struct
 {
@@ -10,8 +11,8 @@ typedef struct
     char dest_path[MAX_PATH_LEN];
 } FileInfo_t;
 
-int recvFile(int client_fd, const char *dest_path);
+void recvFile(void* arg);
 
-int sendFile(int client_fd, const char *file_path);
+void sendFile(void* arg);
 
 #endif /* __TRANSFILE_H */

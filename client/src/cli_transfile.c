@@ -1,4 +1,5 @@
 #include "cli_transfile.h"
+
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
@@ -39,7 +40,7 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
 int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
 {
     int fd = open(file_path, O_RDONLY);
-    if (fd < 0)
+    if (fd == -1)
     {
         PRINT_ERROR("failed to open file");
         return -1;
@@ -77,36 +78,35 @@ int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
 
 int downloadFile(int socket_fd, const char *save_path)
 {
-    char buffer[BUFFER_SIZE];
     ssize_t bytes_received, bytes_written;
-    int file_fd;
-    FileInfo_t file_info;
 
     // 接收文件信息结构体
+    FileInfo_t file_info;
     bytes_received = recv(socket_fd, &file_info, sizeof(FileInfo_t), 0);
-    PRINT_DEBUG("recv %s", file_info.file_name);
     if (bytes_received != sizeof(FileInfo_t))
     {
-        perror("recv file info");
+        PRINT_ERROR("failed to recv file_info");
         return -1;
     }
 
     // 打开目标文件以写入数据
-    file_fd = open(save_path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    int file_fd;
+    file_fd = open(save_path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (file_fd == -1)
     {
-        perror("open file");
+        PRINT_ERROR("failed to open file");
         return -1;
     }
 
     // 接收文件内容并写入目标文件
     off_t remaining_bytes = file_info.file_size;
+    char buffer[BUFFER_SIZE];
     while (remaining_bytes > 0)
     {
         bytes_received = recv(socket_fd, buffer, BUFFER_SIZE, 0);
         if (bytes_received <= 0)
         {
-            perror("recv");
+            PRINT_ERROR("failed to recv file buffer");
             close(file_fd);
             return -1;
         }
@@ -114,7 +114,7 @@ int downloadFile(int socket_fd, const char *save_path)
         bytes_written = write(file_fd, buffer, bytes_received);
         if (bytes_written != bytes_received)
         {
-            perror("write");
+            PRINT_ERROR("failed to write file");
             close(file_fd);
             return -1;
         }

@@ -22,6 +22,7 @@ typedef struct
 {
     CommandType_t type;
     char name[10];
+    int client_fd;
     char arg1[MAX_CMD_ARG_LEN];
     char arg2[MAX_CMD_ARG_LEN];
 } Command_t;

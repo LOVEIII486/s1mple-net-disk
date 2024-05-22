@@ -1,5 +1,7 @@
 #include "cli_handler.h"
 
+#include <sys/epoll.h>
+#include <sys/socket.h>
 
 int epollAdd(int epoll_fd, int add_fd)
 {
@@ -13,38 +15,32 @@ int epollAdd(int epoll_fd, int add_fd)
 
 int epollDel(int epoll_fd, int del_fd)
 {
-    struct epoll_event event;
-    event.data.fd = del_fd;
-    event.events = EPOLLIN;
-    epoll_ctl(epoll_fd, EPOLL_CTL_DEL, del_fd, &event);
+    epoll_ctl(epoll_fd, EPOLL_CTL_DEL, del_fd, NULL);
 
     return 0;
 }
 
-void handleCommand(void *arg)
+void handleCommand(int socket_fd)
 {
-    int socket_fd = *(int *)arg;
     while (1)
     {
-        char input[256];
+        char input[512];
         printf("> ");
         fgets(input, sizeof(input), stdin);
-
-        // 移除换行符
-        input[strcspn(input, "\n")] = '\0';
+        input[strcspn(input, "\n")] = '\0'; // 移除换行符
 
         Command_t command = parseCommand(input);
 
         if (isValidCommand(command.type))
         {
-            send(socket_fd, &command, sizeof(command), 0);
+            send(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
             switch (command.type)
             {
             case CMD_LS:
                 printf("Executing ls command.\n");
                 break;
             case CMD_CD:
-                printf("Executing cd command with argument: %s\n", command.arg1);
+                printf("Executing cd command with argument: %s \n", command.arg1);
                 break;
             case CMD_PWD:
                 printf("Executing pwd command.\n");
@@ -60,9 +56,11 @@ void handleCommand(void *arg)
                 break;
             case CMD_DOWNLOAD:
                 printf("Executing download command with argument: %s\n", command.arg1);
+                downloadFile(socket_fd, command.arg2);
                 break;
             case CMD_UPLOAD:
-                printf("Executing upload command with argument: %s\n", command.arg1);
+                printf("Executing upload command with argument: %s %s\n", command.arg1, command.arg2);
+                uploadFile(socket_fd, command.arg1, command.arg2);
                 break;
             default:
                 break;
@@ -73,9 +71,5 @@ void handleCommand(void *arg)
             printf("Invalid command.\n");
             continue;
         }
-
-        Command_t command2;
-        recv(socket_fd, &command2, sizeof(command2), 0);
-        printf("command = %d\n", command2.type);
     }
 }

@@ -1,7 +1,7 @@
 #ifndef __CLI_TRANSFILE_H
 #define __CLI_TRANSFILE_H
 
-#include "cli_utils.h"
+#include "utils.h"
 
 typedef struct
 {

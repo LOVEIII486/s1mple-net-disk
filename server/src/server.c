@@ -1,5 +1,4 @@
 #include "utils.h"
-#include "config.h"
 #include "logger.h"
 #include "thread_pool.h"
 #include "network.h"
@@ -10,7 +9,6 @@
 
 int main(int argc, char *argv[])
 {
-
     ServerConfig_t config; // 加载服务器配置文件
     loadServerConfig(CONFIG_FILE_PATH, &config);
     initLog(config.log_path); // 初始化日志系统
@@ -22,15 +20,8 @@ int main(int argc, char *argv[])
     initTcpSocket(&server); // 初始化TCP连接
 
     Client_t client;
-
-    while (1)
-    {
-        acceptConnection(&server, &client);
-
-        handleCommand((void *)&client.socket_fd);
-    }
-
-    closeConnection(&client);
+    acceptConnection(&server, &client);
+    handleCommand(pool, &client);
 
     destroyThreadPool(pool); // 销毁线程池
     closeLog();              // 关闭日志对象
