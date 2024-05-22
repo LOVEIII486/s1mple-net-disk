@@ -1,0 +1,7 @@
+ip = 0.0.0.0
+port = 8080
+max_connections = 5
+thread_pool_size = 5
+task_queue_size = 10
+storage_path = ./storage/
+log_path = ./log/server.log

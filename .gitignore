@@ -1,3 +1,11 @@
+# Sever config
+server/config/server.conf
+!server/config/.gitkeep
+
+# Doxygen docs
+docs/*
+!docs/.gitkeep
+
 # Storage
 client/storage/*
 server/storage/*
