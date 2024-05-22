@@ -91,23 +91,21 @@ $(document).ready(function(){initNavTree('cli__handler_8h_source.html',''); init
 <a href="cli__handler_8h.html">浏览该文件的文档.</a><div class="fragment"><div class="line"><a name="l00001"></a><span class="lineno">    1</span>&#160;<span class="preprocessor">#ifndef __CLI_HANDLER_H</span></div>
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __CLI_HANDLER_H</span></div>
 <div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
-<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="cli__utils_8h.html">cli_utils.h</a>&quot;</span></div>
+<div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="utils_8h.html">utils.h</a>&quot;</span></div>
 <div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="command_8h.html">command.h</a>&quot;</span></div>
 <div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="cli__transfile_8h.html">cli_transfile.h</a>&quot;</span></div>
-<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;<span class="preprocessor">#include &lt;sys/epoll.h&gt;</span></div>
-<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="preprocessor">#include &lt;sys/socket.h&gt;</span></div>
-<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160; </div>
-<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="keywordtype">int</span> <a class="code" href="cli__handler_8h.html#afa4846aa5ad6fa0d4a22d3e24d99fe3c">epollAdd</a>(<span class="keywordtype">int</span> epoll_fd, <span class="keywordtype">int</span> add_fd);</div>
-<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;<span class="keywordtype">int</span> <a class="code" href="cli__handler_8h.html#a6d50b992e77df7397442081c07bea24a">epollDel</a>(<span class="keywordtype">int</span> epoll_fd, <span class="keywordtype">int</span> del_fd);</div>
-<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="keywordtype">void</span> <a class="code" href="cli__handler_8h.html#a54d870d4641d5a2bd3cea2b714969067">handleCommand</a>(<span class="keywordtype">void</span> *arg);</div>
-<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160; </div>
-<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __CLI_HANDLER_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="acli__handler_8h_html_a54d870d4641d5a2bd3cea2b714969067"><div class="ttname"><a href="cli__handler_8h.html#a54d870d4641d5a2bd3cea2b714969067">handleCommand</a></div><div class="ttdeci">void handleCommand(void *arg)</div><div class="ttdef"><b>Definition:</b> cli_handler.c:24</div></div>
-<div class="ttc" id="acli__handler_8h_html_a6d50b992e77df7397442081c07bea24a"><div class="ttname"><a href="cli__handler_8h.html#a6d50b992e77df7397442081c07bea24a">epollDel</a></div><div class="ttdeci">int epollDel(int epoll_fd, int del_fd)</div><div class="ttdef"><b>Definition:</b> cli_handler.c:14</div></div>
-<div class="ttc" id="acli__handler_8h_html_afa4846aa5ad6fa0d4a22d3e24d99fe3c"><div class="ttname"><a href="cli__handler_8h.html#afa4846aa5ad6fa0d4a22d3e24d99fe3c">epollAdd</a></div><div class="ttdeci">int epollAdd(int epoll_fd, int add_fd)</div><div class="ttdef"><b>Definition:</b> cli_handler.c:4</div></div>
+<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160; </div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;<span class="keywordtype">int</span> <a class="code" href="cli__handler_8h.html#afa4846aa5ad6fa0d4a22d3e24d99fe3c">epollAdd</a>(<span class="keywordtype">int</span> epoll_fd, <span class="keywordtype">int</span> add_fd);</div>
+<div class="line"><a name="l00009"></a><span class="lineno">    9</span>&#160;<span class="keywordtype">int</span> <a class="code" href="cli__handler_8h.html#a6d50b992e77df7397442081c07bea24a">epollDel</a>(<span class="keywordtype">int</span> epoll_fd, <span class="keywordtype">int</span> del_fd);</div>
+<div class="line"><a name="l00010"></a><span class="lineno">   10</span>&#160;<span class="keywordtype">void</span> <a class="code" href="cli__handler_8h.html#aa33de10edb172d639b8f34e34d0a4339">handleCommand</a>(<span class="keywordtype">int</span> socket_fd);</div>
+<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160; </div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __CLI_HANDLER_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acli__handler_8h_html_a6d50b992e77df7397442081c07bea24a"><div class="ttname"><a href="cli__handler_8h.html#a6d50b992e77df7397442081c07bea24a">epollDel</a></div><div class="ttdeci">int epollDel(int epoll_fd, int del_fd)</div><div class="ttdef"><b>Definition:</b> cli_handler.c:16</div></div>
+<div class="ttc" id="acli__handler_8h_html_aa33de10edb172d639b8f34e34d0a4339"><div class="ttname"><a href="cli__handler_8h.html#aa33de10edb172d639b8f34e34d0a4339">handleCommand</a></div><div class="ttdeci">void handleCommand(int socket_fd)</div><div class="ttdef"><b>Definition:</b> cli_handler.c:23</div></div>
+<div class="ttc" id="acli__handler_8h_html_afa4846aa5ad6fa0d4a22d3e24d99fe3c"><div class="ttname"><a href="cli__handler_8h.html#afa4846aa5ad6fa0d4a22d3e24d99fe3c">epollAdd</a></div><div class="ttdeci">int epollAdd(int epoll_fd, int add_fd)</div><div class="ttdef"><b>Definition:</b> cli_handler.c:6</div></div>
 <div class="ttc" id="acli__transfile_8h_html"><div class="ttname"><a href="cli__transfile_8h.html">cli_transfile.h</a></div></div>
-<div class="ttc" id="acli__utils_8h_html"><div class="ttname"><a href="cli__utils_8h.html">cli_utils.h</a></div></div>
 <div class="ttc" id="acommand_8h_html"><div class="ttname"><a href="command_8h.html">command.h</a></div></div>
+<div class="ttc" id="autils_8h_html"><div class="ttname"><a href="utils_8h.html">utils.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

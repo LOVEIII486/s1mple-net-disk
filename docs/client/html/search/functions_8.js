@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['uploadfile_79',['uploadFile',['../cli__transfile_8h.html#a4962b4ef555471f4fa3ed13725af44fd',1,'uploadFile(int socket_fd, const char *file_path, const char *dest_path):&#160;cli_transfile.c'],['../cli__transfile_8c.html#a4962b4ef555471f4fa3ed13725af44fd',1,'uploadFile(int socket_fd, const char *file_path, const char *dest_path):&#160;cli_transfile.c']]]
+  ['submittask_122',['submitTask',['../thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d',1,'submitTask(ThreadPool_t *pool, void(*function)(void *), void *arg):&#160;thread_pool.c'],['../thread__pool_8c.html#a5bbd6db8f9ba49b8994c05da3852146d',1,'submitTask(ThreadPool_t *pool, void(*function)(void *), void *arg):&#160;thread_pool.c']]]
 ];

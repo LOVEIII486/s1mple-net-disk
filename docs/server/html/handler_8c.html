@@ -98,34 +98,39 @@ handler.c 的引用(Include)关系图:</div>
 <div class="dyncontent">
 <div class="center"><img src="handler_8c__incl.png" border="0" usemap="#aserver_2src_2handler_8c" alt=""/></div>
 <map name="aserver_2src_2handler_8c" id="aserver_2src_2handler_8c">
-<area shape="rect" title=" " alt="" coords="441,5,591,32"/>
-<area shape="rect" href="handler_8h.html" title=" " alt="" coords="389,80,472,107"/>
-<area shape="rect" href="logger_8h.html" title=" " alt="" coords="627,155,701,181"/>
-<area shape="rect" title=" " alt="" coords="554,80,657,107"/>
-<area shape="rect" href="utils_8h.html" title=" " alt="" coords="399,155,462,181"/>
-<area shape="rect" href="command_8h.html" title=" " alt="" coords="137,155,236,181"/>
-<area shape="rect" href="config_8h.html" title=" " alt="" coords="767,229,841,256"/>
-<area shape="rect" title=" " alt="" coords="676,229,743,256"/>
-<area shape="rect" title=" " alt="" coords="113,229,183,256"/>
-<area shape="rect" title=" " alt="" coords="5,229,88,256"/>
-<area shape="rect" title=" " alt="" coords="207,229,278,256"/>
-<area shape="rect" title=" " alt="" coords="302,229,373,256"/>
-<area shape="rect" title=" " alt="" coords="397,229,465,256"/>
-<area shape="rect" title=" " alt="" coords="489,229,553,256"/>
-<area shape="rect" title=" " alt="" coords="577,229,652,256"/>
+<area shape="rect" title=" " alt="" coords="297,5,446,32"/>
+<area shape="rect" href="handler_8h.html" title=" " alt="" coords="330,80,413,107"/>
+<area shape="rect" title=" " alt="" coords="624,229,727,256"/>
+<area shape="rect" href="logger_8h.html" title=" " alt="" coords="158,80,233,107"/>
+<area shape="rect" href="utils_8h.html" title=" " alt="" coords="300,229,363,256"/>
+<area shape="rect" href="command_8h.html" title=" " alt="" coords="159,229,258,256"/>
+<area shape="rect" href="thread__pool_8h.html" title=" " alt="" coords="751,155,861,181"/>
+<area shape="rect" href="network_8h.html" title=" " alt="" coords="409,155,496,181"/>
+<area shape="rect" href="transfile_8h.html" title=" " alt="" coords="247,155,333,181"/>
+<area shape="rect" href="config_8h.html" title=" " alt="" coords="5,304,79,331"/>
+<area shape="rect" title=" " alt="" coords="490,304,557,331"/>
+<area shape="rect" title=" " alt="" coords="771,304,841,331"/>
+<area shape="rect" title=" " alt="" coords="103,304,186,331"/>
+<area shape="rect" title=" " alt="" coords="581,304,652,331"/>
+<area shape="rect" title=" " alt="" coords="676,304,747,331"/>
+<area shape="rect" title=" " alt="" coords="211,304,279,331"/>
+<area shape="rect" title=" " alt="" coords="303,304,367,331"/>
+<area shape="rect" title=" " alt="" coords="391,304,466,331"/>
+<area shape="rect" href="task__queue_8h.html" title=" " alt="" coords="751,229,861,256"/>
+<area shape="rect" title=" " alt="" coords="885,229,969,256"/>
+<area shape="rect" title=" " alt="" coords="387,229,483,256"/>
+<area shape="rect" title=" " alt="" coords="508,229,600,256"/>
 </map>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="func-members"></a>
 函数</h2></td></tr>
-<tr class="memitem:a1aa1b23e0d344c52083b4ffbe249ebd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="handler_8c.html#a1aa1b23e0d344c52083b4ffbe249ebd5">task_function</a> (void *arg)</td></tr>
-<tr class="separator:a1aa1b23e0d344c52083b4ffbe249ebd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54d870d4641d5a2bd3cea2b714969067"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="handler_8c.html#a54d870d4641d5a2bd3cea2b714969067">handleCommand</a> (void *arg)</td></tr>
-<tr class="separator:a54d870d4641d5a2bd3cea2b714969067"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c426a45e2d6e708743844f4de137a6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="handler_8c.html#a9c426a45e2d6e708743844f4de137a6c">handleCommand</a> (<a class="el" href="structThreadPool__t.html">ThreadPool_t</a> *pool, <a class="el" href="structClient__t.html">Client_t</a> *client)</td></tr>
+<tr class="separator:a9c426a45e2d6e708743844f4de137a6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">函数说明</h2>
-<a id="a54d870d4641d5a2bd3cea2b714969067"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a54d870d4641d5a2bd3cea2b714969067">&#9670;&nbsp;</a></span>handleCommand()</h2>
+<a id="a9c426a45e2d6e708743844f4de137a6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c426a45e2d6e708743844f4de137a6c">&#9670;&nbsp;</a></span>handleCommand()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -133,43 +138,47 @@ handler.c 的引用(Include)关系图:</div>
         <tr>
           <td class="memname">void handleCommand </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>arg</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="structThreadPool__t.html">ThreadPool_t</a> *&#160;</td>
+          <td class="paramname"><em>pool</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="structClient__t.html">Client_t</a> *&#160;</td>
+          <td class="paramname"><em>client</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p class="reference">引用了 <a class="el" href="logger_8h.html#ae8b285adcd7dfa85592097697606c00f">LOG_ERROR</a>, <a class="el" href="logger_8h.html#ade4ffe5bf7a296bf8a4032136dc50161">LOG_INFO</a>, <a class="el" href="logger_8h.html#aaa24d002150fab8bac9e6bab7090f957">LOG_WARNING</a>, <a class="el" href="utils_8h.html#ab5f97803a31edd002ddd5ca4def654ca">PRINT_ERROR</a>, <a class="el" href="utils_8h.html#a17aceb3747df39d04e05e769c031428a">PRINT_INFO</a> , 以及 <a class="el" href="structCommand__t.html#a854b5683c4e556405783617cf978f18b">Command_t::type</a>.</p>
+<p class="reference">引用了 <a class="el" href="structCommand__t.html#a2b9ce765b550887c776c1be796f3370d">Command_t::arg1</a>, <a class="el" href="structCommand__t.html#ab9680baff53f435361f2bd84e034b1a1">Command_t::arg2</a>, <a class="el" href="utils_8h.html#afb490bdef1bd70d270c1d273c7559768">CALLOC</a>, <a class="el" href="structCommand__t.html#af342ecf1bd5727a1f5e44a6174b4e628">Command_t::client_fd</a>, <a class="el" href="network_8h.html#adca1f75b3ec40f95fbb64f3f696751d5">closeConnection()</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a0e1b6a5e928693a0b14f53d1754b9da1">CMD_CD</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7ab4b81de3deb1ea7fcc043e2ae34ca91c">CMD_DOWNLOAD</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7aecc7715cab86c12c2d95f6e8330a5b73">CMD_LS</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a245766c18cc7ea8ff11ccf3947df24b4">CMD_MKDIR</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7afe92342e5c16930540ad1252c04050f9">CMD_MV</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a60be9517200d9eda84072e73a8f2b39e">CMD_PWD</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7ad280a7464038ea38094de4227ee662de">CMD_REMOVE</a>, <a class="el" href="command_8h.html#adb067bacddda0c7973fe77572e27fdf7a4c0b6f89a5b863c2018575337156e873">CMD_UPLOAD</a>, <a class="el" href="logger_8h.html#ade4ffe5bf7a296bf8a4032136dc50161">LOG_INFO</a>, <a class="el" href="logger_8h.html#aaa24d002150fab8bac9e6bab7090f957">LOG_WARNING</a>, <a class="el" href="structCommand__t.html#a74e4c8cb07af8e9bb20aa6778da37c74">Command_t::name</a>, <a class="el" href="utils_8h.html#ab5f97803a31edd002ddd5ca4def654ca">PRINT_ERROR</a>, <a class="el" href="utils_8h.html#a17aceb3747df39d04e05e769c031428a">PRINT_INFO</a>, <a class="el" href="transfile_8h.html#a6c9c8719bb6b6ab7713c5eb130327c40">recvFile()</a>, <a class="el" href="transfile_8h.html#a995b0f598bae56619320a8a4aaacc819">sendFile()</a>, <a class="el" href="structClient__t.html#a499661f5f227c2ec6ac3e7a95ded3f06">Client_t::socket_fd</a>, <a class="el" href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d">submitTask()</a> , 以及 <a class="el" href="structCommand__t.html#a854b5683c4e556405783617cf978f18b">Command_t::type</a>.</p>
+<div class="dynheader">
+函数调用图:</div>
+<div class="dyncontent">
+<div class="center"><img src="handler_8c_a9c426a45e2d6e708743844f4de137a6c_cgraph.png" border="0" usemap="#ahandler_8c_a9c426a45e2d6e708743844f4de137a6c_cgraph" alt=""/></div>
+<map name="ahandler_8c_a9c426a45e2d6e708743844f4de137a6c_cgraph" id="ahandler_8c_a9c426a45e2d6e708743844f4de137a6c_cgraph">
+<area shape="rect" title=" " alt="" coords="5,81,139,108"/>
+<area shape="rect" href="network_8h.html#adca1f75b3ec40f95fbb64f3f696751d5" title="关闭客户端连接" alt="" coords="187,5,316,32"/>
+<area shape="rect" href="transfile_8h.html#a6c9c8719bb6b6ab7713c5eb130327c40" title=" " alt="" coords="215,56,288,83"/>
+<area shape="rect" href="transfile_8h.html#a995b0f598bae56619320a8a4aaacc819" title=" " alt="" coords="213,107,289,133"/>
+<area shape="rect" href="thread__pool_8h.html#a5bbd6db8f9ba49b8994c05da3852146d" title="向线程池提交新的任务 传入函数指针和参数指针" alt="" coords="203,157,299,184"/>
+<area shape="rect" href="transfile_8c.html#aff8e453693d6ca5c13c80c9925bb8ce9" title=" " alt="" coords="364,107,455,133"/>
+<area shape="rect" href="task__queue_8h.html#a85aaa3cef43ea4701657acc753aebceb" title="任务队列入队" alt="" coords="370,157,449,184"/>
+</map>
+</div>
 <div class="dynheader">
 这是这个函数的调用关系图:</div>
 <div class="dyncontent">
-<div class="center"><img src="handler_8c_a54d870d4641d5a2bd3cea2b714969067_icgraph.png" border="0" usemap="#ahandler_8c_a54d870d4641d5a2bd3cea2b714969067_icgraph" alt=""/></div>
-<map name="ahandler_8c_a54d870d4641d5a2bd3cea2b714969067_icgraph" id="ahandler_8c_a54d870d4641d5a2bd3cea2b714969067_icgraph">
+<div class="center"><img src="handler_8c_a9c426a45e2d6e708743844f4de137a6c_icgraph.png" border="0" usemap="#ahandler_8c_a9c426a45e2d6e708743844f4de137a6c_icgraph" alt=""/></div>
+<map name="ahandler_8c_a9c426a45e2d6e708743844f4de137a6c_icgraph" id="ahandler_8c_a9c426a45e2d6e708743844f4de137a6c_icgraph">
 <area shape="rect" title=" " alt="" coords="108,5,241,32"/>
 <area shape="rect" href="server_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,5,60,32"/>
 </map>
 </div>
-
-</div>
-</div>
-<a id="a1aa1b23e0d344c52083b4ffbe249ebd5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1aa1b23e0d344c52083b4ffbe249ebd5">&#9670;&nbsp;</a></span>task_function()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void task_function </td>
-          <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>arg</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p class="reference">引用了 <a class="el" href="logger_8h.html#ab0727d915a9d16789aca2abbf5f18bde">LOG_DEBUG</a> , 以及 <a class="el" href="utils_8h.html#a035cb3bcb57e0682ea2b55c645e5f9f2">PRINT_DEBUG</a>.</p>
 
 </div>
 </div>

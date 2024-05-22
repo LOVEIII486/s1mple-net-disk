@@ -1,13 +1,14 @@
 var indexSectionsWithContent =
 {
-  0: "abcdefghimnprtu",
-  1: "cf",
-  2: "c",
-  3: "cdeghimpu",
-  4: "adfnt",
+  0: "abcdefghilmnprstu待",
+  1: "cft",
+  2: "ctu",
+  3: "cdeghimpstu",
+  4: "acdflnrst",
   5: "c",
   6: "c",
-  7: "abcdmprt"
+  7: "abcdmprt",
+  8: "待"
 };
 
 var indexSectionNames =
@@ -19,7 +20,8 @@ var indexSectionNames =
   4: "variables",
   5: "enums",
   6: "enumvalues",
-  7: "defines"
+  7: "defines",
+  8: "pages"
 };
 
 var indexSectionLabels =
@@ -31,6 +33,7 @@ var indexSectionLabels =
   4: "变量",
   5: "枚举",
   6: "枚举值",
-  7: "宏定义"
+  7: "宏定义",
+  8: "页"
 };
 

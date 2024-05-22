@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['handlecommand_168',['handleCommand',['../handler_8h.html#a54d870d4641d5a2bd3cea2b714969067',1,'handleCommand(void *arg):&#160;handler.c'],['../handler_8c.html#a54d870d4641d5a2bd3cea2b714969067',1,'handleCommand(void *arg):&#160;handler.c']]]
+  ['handlecommand_168',['handleCommand',['../handler_8h.html#a9c426a45e2d6e708743844f4de137a6c',1,'handleCommand(ThreadPool_t *pool, Client_t *client):&#160;handler.c'],['../handler_8c.html#a9c426a45e2d6e708743844f4de137a6c',1,'handleCommand(ThreadPool_t *pool, Client_t *client):&#160;handler.c']]]
 ];

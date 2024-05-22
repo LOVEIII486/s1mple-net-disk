@@ -92,25 +92,27 @@ $(document).ready(function(){initNavTree('transfile_8h_source.html',''); initRes
 <div class="line"><a name="l00002"></a><span class="lineno">    2</span>&#160;<span class="preprocessor">#define __TRANSFILE_H</span></div>
 <div class="line"><a name="l00003"></a><span class="lineno">    3</span>&#160; </div>
 <div class="line"><a name="l00004"></a><span class="lineno">    4</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="utils_8h.html">utils.h</a>&quot;</span></div>
-<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160; </div>
-<div class="line"><a name="l00006"></a><span class="lineno"><a class="line" href="structFileInfo__t.html">    6</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct</span></div>
-<div class="line"><a name="l00007"></a><span class="lineno">    7</span>&#160;{</div>
-<div class="line"><a name="l00008"></a><span class="lineno"><a class="line" href="structFileInfo__t.html#a3b670516b0cb2bbf096905fe646dc397">    8</a></span>&#160;    <span class="keywordtype">char</span> file_name[<a class="code" href="config_8h.html#afd709f201d7643c3909621f620ea648a">MAX_NAME_LEN</a>];</div>
-<div class="line"><a name="l00009"></a><span class="lineno"><a class="line" href="structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14">    9</a></span>&#160;    off_t <a class="code" href="structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14">file_size</a>;</div>
-<div class="line"><a name="l00010"></a><span class="lineno"><a class="line" href="structFileInfo__t.html#a183550a310bd813e77e2a1812c70efbc">   10</a></span>&#160;    <span class="keywordtype">char</span> dest_path[<a class="code" href="config_8h.html#abdd33f362ae3bbdacb5de76473aa8a2f">MAX_PATH_LEN</a>];</div>
-<div class="line"><a name="l00011"></a><span class="lineno">   11</span>&#160;} <a class="code" href="structFileInfo__t.html">FileInfo_t</a>;</div>
-<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160; </div>
-<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160;<span class="keywordtype">int</span> <a class="code" href="transfile_8h.html#a7313917250b1a93cdf6e8e8066587b19">recvFile</a>(<span class="keywordtype">int</span> client_fd, <span class="keyword">const</span> <span class="keywordtype">char</span> *dest_path);</div>
-<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160; </div>
-<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160;<span class="keywordtype">int</span> <a class="code" href="transfile_8h.html#a63ce7b07377447d384d74d8ece3a3466">sendFile</a>(<span class="keywordtype">int</span> client_fd, <span class="keyword">const</span> <span class="keywordtype">char</span> *file_path);</div>
-<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160; </div>
-<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __TRANSFILE_H */</span><span class="preprocessor"></span></div>
+<div class="line"><a name="l00005"></a><span class="lineno">    5</span>&#160;<span class="preprocessor">#include &quot;<a class="code" href="command_8h.html">command.h</a>&quot;</span></div>
+<div class="line"><a name="l00006"></a><span class="lineno">    6</span>&#160; </div>
+<div class="line"><a name="l00007"></a><span class="lineno"><a class="line" href="structFileInfo__t.html">    7</a></span>&#160;<span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a name="l00008"></a><span class="lineno">    8</span>&#160;{</div>
+<div class="line"><a name="l00009"></a><span class="lineno"><a class="line" href="structFileInfo__t.html#a3b670516b0cb2bbf096905fe646dc397">    9</a></span>&#160;    <span class="keywordtype">char</span> file_name[<a class="code" href="config_8h.html#afd709f201d7643c3909621f620ea648a">MAX_NAME_LEN</a>];</div>
+<div class="line"><a name="l00010"></a><span class="lineno"><a class="line" href="structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14">   10</a></span>&#160;    off_t <a class="code" href="structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14">file_size</a>;</div>
+<div class="line"><a name="l00011"></a><span class="lineno"><a class="line" href="structFileInfo__t.html#a183550a310bd813e77e2a1812c70efbc">   11</a></span>&#160;    <span class="keywordtype">char</span> dest_path[<a class="code" href="config_8h.html#abdd33f362ae3bbdacb5de76473aa8a2f">MAX_PATH_LEN</a>];</div>
+<div class="line"><a name="l00012"></a><span class="lineno">   12</span>&#160;} <a class="code" href="structFileInfo__t.html">FileInfo_t</a>;</div>
+<div class="line"><a name="l00013"></a><span class="lineno">   13</span>&#160; </div>
+<div class="line"><a name="l00014"></a><span class="lineno">   14</span>&#160;<span class="keywordtype">void</span> <a class="code" href="transfile_8h.html#a6c9c8719bb6b6ab7713c5eb130327c40">recvFile</a>(<span class="keywordtype">void</span>* arg);</div>
+<div class="line"><a name="l00015"></a><span class="lineno">   15</span>&#160; </div>
+<div class="line"><a name="l00016"></a><span class="lineno">   16</span>&#160;<span class="keywordtype">void</span> <a class="code" href="transfile_8h.html#a995b0f598bae56619320a8a4aaacc819">sendFile</a>(<span class="keywordtype">void</span>* arg);</div>
+<div class="line"><a name="l00017"></a><span class="lineno">   17</span>&#160; </div>
+<div class="line"><a name="l00018"></a><span class="lineno">   18</span>&#160;<span class="preprocessor">#endif </span><span class="comment">/* __TRANSFILE_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="acommand_8h_html"><div class="ttname"><a href="command_8h.html">command.h</a></div></div>
 <div class="ttc" id="aconfig_8h_html_abdd33f362ae3bbdacb5de76473aa8a2f"><div class="ttname"><a href="config_8h.html#abdd33f362ae3bbdacb5de76473aa8a2f">MAX_PATH_LEN</a></div><div class="ttdeci">#define MAX_PATH_LEN</div><div class="ttdef"><b>Definition:</b> config.h:10</div></div>
 <div class="ttc" id="aconfig_8h_html_afd709f201d7643c3909621f620ea648a"><div class="ttname"><a href="config_8h.html#afd709f201d7643c3909621f620ea648a">MAX_NAME_LEN</a></div><div class="ttdeci">#define MAX_NAME_LEN</div><div class="ttdef"><b>Definition:</b> config.h:9</div></div>
-<div class="ttc" id="astructFileInfo__t_html"><div class="ttname"><a href="structFileInfo__t.html">FileInfo_t</a></div><div class="ttdef"><b>Definition:</b> transfile.h:7</div></div>
-<div class="ttc" id="astructFileInfo__t_html_aa4c7d316b9da19acc18622c768dfab14"><div class="ttname"><a href="structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14">FileInfo_t::file_size</a></div><div class="ttdeci">off_t file_size</div><div class="ttdef"><b>Definition:</b> transfile.h:9</div></div>
-<div class="ttc" id="atransfile_8h_html_a63ce7b07377447d384d74d8ece3a3466"><div class="ttname"><a href="transfile_8h.html#a63ce7b07377447d384d74d8ece3a3466">sendFile</a></div><div class="ttdeci">int sendFile(int client_fd, const char *file_path)</div><div class="ttdef"><b>Definition:</b> transfile.c:93</div></div>
-<div class="ttc" id="atransfile_8h_html_a7313917250b1a93cdf6e8e8066587b19"><div class="ttname"><a href="transfile_8h.html#a7313917250b1a93cdf6e8e8066587b19">recvFile</a></div><div class="ttdeci">int recvFile(int client_fd, const char *dest_path)</div><div class="ttdef"><b>Definition:</b> transfile.c:40</div></div>
+<div class="ttc" id="astructFileInfo__t_html"><div class="ttname"><a href="structFileInfo__t.html">FileInfo_t</a></div><div class="ttdef"><b>Definition:</b> transfile.h:8</div></div>
+<div class="ttc" id="astructFileInfo__t_html_aa4c7d316b9da19acc18622c768dfab14"><div class="ttname"><a href="structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14">FileInfo_t::file_size</a></div><div class="ttdeci">off_t file_size</div><div class="ttdef"><b>Definition:</b> transfile.h:10</div></div>
+<div class="ttc" id="atransfile_8h_html_a6c9c8719bb6b6ab7713c5eb130327c40"><div class="ttname"><a href="transfile_8h.html#a6c9c8719bb6b6ab7713c5eb130327c40">recvFile</a></div><div class="ttdeci">void recvFile(void *arg)</div><div class="ttdef"><b>Definition:</b> transfile.c:41</div></div>
+<div class="ttc" id="atransfile_8h_html_a995b0f598bae56619320a8a4aaacc819"><div class="ttname"><a href="transfile_8h.html#a995b0f598bae56619320a8a4aaacc819">sendFile</a></div><div class="ttdeci">void sendFile(void *arg)</div><div class="ttdef"><b>Definition:</b> transfile.c:96</div></div>
 <div class="ttc" id="autils_8h_html"><div class="ttname"><a href="utils_8h.html">utils.h</a></div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->

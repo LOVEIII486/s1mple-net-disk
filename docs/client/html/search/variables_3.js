@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['name_85',['name',['../structCommand__t.html#a74e4c8cb07af8e9bb20aa6778da37c74',1,'Command_t']]]
+  ['file_5fname_132',['file_name',['../structFileInfo__t.html#a3b670516b0cb2bbf096905fe646dc397',1,'FileInfo_t']]],
+  ['file_5fsize_133',['file_size',['../structFileInfo__t.html#aa4c7d316b9da19acc18622c768dfab14',1,'FileInfo_t']]],
+  ['front_134',['front',['../structTaskQueue__t.html#a56847443ea8328e4d61aa65dab134f51',1,'TaskQueue_t']]],
+  ['function_135',['function',['../structTask__t.html#ad781c0c0234310c974da2420bfb38760',1,'Task_t']]]
 ];
