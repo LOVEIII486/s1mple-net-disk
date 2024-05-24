@@ -10,11 +10,11 @@ int initServer(Server_t *server, const ServerConfig_t *config)
         return -1;
     }
     strcpy(server->ip, config->ip);
-    strcpy(server->port, config->port);
+    server->port = config->port;
 
     server->addr.sin_family = AF_INET;
     server->addr.sin_addr.s_addr = inet_addr(config->ip);
-    server->addr.sin_port = htons(atoi(config->port));
+    server->addr.sin_port = htons(config->port);
     server->addr_len = sizeof(server->addr);
 
     server->socket_fd = -1;
@@ -23,7 +23,7 @@ int initServer(Server_t *server, const ServerConfig_t *config)
     server->if_reuse = 1;
 
     chdir(config->storage_path); // 修改工作目录到服务器存储文件的目录
-    
+
     char cwd[1024];
     LOG_DEBUG("Network", "Current working directory: %s", getcwd(cwd, sizeof(cwd)));
 
@@ -46,23 +46,23 @@ int initTcpSocket(Server_t *server)
 
     if (bind(server->socket_fd, (struct sockaddr *)&server->addr, sizeof(server->addr)) == -1)
     {
-        LOG_ERROR("Network", "Failed to bind to %s on %s: %s",
+        LOG_ERROR("Network", "Failed to bind to %s on %d: %s",
                   server->ip, server->port, strerror(errno));
         return -1;
     }
 
     listen(server->socket_fd, server->max_connections);
-    PRINT_INFO("Server %s listening to %d connectios on port %s",
+    PRINT_INFO("Server %s listening to %d connectios on port %d",
                server->ip, server->max_connections, server->port);
-    LOG_INFO("Network", "Server %s listening to %d connectios on port %s",
+    LOG_INFO("Network", "Server %s listening to %d connectios on port %d",
              server->ip, server->max_connections, server->port);
 
     return 0;
 }
 
-ClientList_t * initClientList(int max_clients)
+ClientList_t *initClientList(int max_clients)
 {
-    ClientList_t * client_list = MALLOC(ClientList_t, 1);
+    ClientList_t *client_list = MALLOC(ClientList_t, 1);
     if (client_list == NULL)
     {
         PRINT_ERROR("failed to malloc ClientList");
@@ -77,7 +77,7 @@ ClientList_t * initClientList(int max_clients)
         return NULL;
     }
 
-    for (int i = 0; i < max_clients;i++)
+    for (int i = 0; i < max_clients; i++)
     {
         client_list->clients[i].socket_fd = -1; // 全部置为-1标记位
     }
@@ -108,12 +108,12 @@ int acceptConnection(Server_t *server, Client_t *client)
     }
 
     strcpy(client->ip, inet_ntoa(client->addr.sin_addr));
-    snprintf(client->port, sizeof(client->port), "%d", ntohs(client->addr.sin_port));
+    client->port = ntohs(client->addr.sin_port);
 
     client->last_active_time = time(NULL);
 
-    PRINT_INFO("Client connected: %s:%s", client->ip, client->port);
-    LOG_INFO("acceptConnection", "Client connected: %s:%s", client->ip, client->port);
+    PRINT_INFO("Client connected: %s:%d", client->ip, client->port);
+    LOG_INFO("acceptConnection", "Client connected: %s:%d", client->ip, client->port);
 
     return 0;
 }
@@ -122,8 +122,8 @@ void closeConnection(Client_t *client)
 {
     close(client->socket_fd);
     client->socket_fd = -1;
-    PRINT_INFO("Close connection to %s:%s", client->ip, client->port);
-    LOG_INFO("closeConnection", "close connection to %s:%s", client->ip, client->port);
+    PRINT_INFO("Close connection to %s:%d", client->ip, client->port);
+    LOG_INFO("closeConnection", "close connection to %s:%d", client->ip, client->port);
 }
 
 void updateActiveTime(Client_t *client)

@@ -22,7 +22,7 @@ typedef struct client_s
     struct sockaddr_in addr; /**< socket地址 */
     socklen_t addr_len;      /**< socket地址长度 */
     char ip[16];             /**< ip地址 */
-    char port[5];            /**< 端口 */
+    int port;            /**< 端口 */
     int socket_fd;           /**< 套接字文件描述符 */
     time_t last_active_time; /**< 最后活跃时间 */
 } Client_t;
@@ -43,7 +43,7 @@ typedef struct server_s
     struct sockaddr_in addr; /**< socket地址 */
     socklen_t addr_len;      /**< socket地址长度 */
     char ip[16];             /**< ip地址 */
-    char port[5];            /**< 端口 */
+    int port;                /**< 端口 */
     int socket_fd;           /**< 套接字文件描述符 */
     int max_connections;     /**< 最大连接数 */
     int if_reuse;            /**< 是否可重用端口 */

@@ -137,6 +137,8 @@ void initLog(const char *log_file)
     }
 
     pthread_mutex_unlock(&log_mutex);
+
+    logMessage(LOG_LEVEL_INFO, "Logger", "Logger system initialized!");
 }
 
 // 记录日志

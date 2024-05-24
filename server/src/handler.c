@@ -103,6 +103,10 @@ void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, Client
                     LOG_INFO("handleEpollEvent", "Server shutting down...");
                     return;
                 }
+                else
+                {
+                    PRINT_INFO("Invalid command!");
+                }
             }
             else // 说明有客户端的socket就绪
             {

@@ -5,7 +5,7 @@
 #include "transfile.h"
 #include "handler.h"
 
-#define CONFIG_FILE_PATH "./config/server.conf"
+#define CONFIG_FILE_PATH "./config/server_config.json"
 
 int main(int argc, char *argv[])
 {
