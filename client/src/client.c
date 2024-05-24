@@ -24,6 +24,8 @@ int main(int argc, char *argv[])
 
     int socket_fd = initClientTcp(server_ip, server_port);
 
+    chdir("./storage");
+
     handleCommand(socket_fd);
 
     closeClientTcp(socket_fd);

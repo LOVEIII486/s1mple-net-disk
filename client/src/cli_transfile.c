@@ -26,13 +26,13 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
         file_name++;
     }
 
-    strncpy(file_info->file_name, file_name, MAX_NAME_LEN - 1);
-    file_info->file_name[MAX_NAME_LEN - 1] = '\0';
-
-    strncpy(file_info->dest_path, dest_path, MAX_PATH_LEN - 1);
-    file_info->dest_path[MAX_PATH_LEN - 1] = '\0';
-
+    strncpy(file_info->file_name, file_name, MAX_PATH_LEN - 1);
+    file_info->file_name[MAX_PATH_LEN - 1] = '\0';
     file_info->file_size = file_stat.st_size;
+    file_info->offset = 0;
+    file_info->is_complete = false;
+    
+    memset(file_info->md5,0,sizeof(file_info->md5)); // 未来实现计算文件MD5
 
     return 0;
 }

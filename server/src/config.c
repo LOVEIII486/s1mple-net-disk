@@ -25,7 +25,7 @@ void loadServerConfig(const char *file_path, ServerConfig_t *config)
         exit(EXIT_FAILURE);
     }
 
-    char line[256];
+    char line[512];
     // 逐行读取配置文件
     while (fgets(line, sizeof(line), fp) != NULL)
     {
@@ -60,6 +60,14 @@ void loadServerConfig(const char *file_path, ServerConfig_t *config)
             else if (strcmp(token, "log_path") == 0)
             {
                 strcpy(config->log_path, strtok(NULL, "\n"));
+            }
+            else if (strcmp(token, "mysql_user") == 0)
+            {
+                strcpy(config->mysql_user, strtok(NULL, "\n"));
+            }
+            else if (strcmp(token, "mysql_password") == 0)
+            {
+                strcpy(config->mysql_password, strtok(NULL, "\n"));
             }
         }
     }

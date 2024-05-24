@@ -27,13 +27,13 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
         file_name++;
     }
 
-    strncpy(file_info->file_name, file_name, MAX_NAME_LEN - 1);
-    file_info->file_name[MAX_NAME_LEN - 1] = '\0';
-
-    strncpy(file_info->dest_path, dest_path, MAX_PATH_LEN - 1);
-    file_info->dest_path[MAX_PATH_LEN - 1] = '\0';
-
+    strncpy(file_info->file_name, file_name, MAX_PATH_LEN - 1);
+    file_info->file_name[MAX_PATH_LEN - 1] = '\0';
     file_info->file_size = file_stat.st_size;
+    file_info->offset = 0;
+    file_info->is_complete = false;
+
+    memset(file_info->md5,0,sizeof(file_info->md5)); // 未来实现计算文件MD5
 
     return 0;
 }
@@ -55,8 +55,8 @@ void recvFile(void *arg)
     }
 
     LOG_INFO("recvFile", "Client-%d uploading file...", cmd->client_fd);
-    LOG_INFO("recvFile", "FileName: %s FileSize: %lu DestPath: %s",
-             file_info.file_name, file_info.file_size, file_info.dest_path);
+    LOG_INFO("recvFile", "FileName: %s FileSize: %lu",
+             file_info.file_name, file_info.file_size);
 
     file_fd = open(cmd->arg2, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (file_fd == -1)
@@ -99,7 +99,7 @@ void sendFile(void *arg)
     ssize_t bytes_read, bytes_sent;
     int file_fd;
     FileInfo_t file_info;
-    
+
     Command_t *cmd = (Command_t *)arg;
 
     file_fd = open(cmd->arg1, O_RDONLY);

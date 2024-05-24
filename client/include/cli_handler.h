@@ -5,6 +5,13 @@
 #include "command.h"
 #include "cli_transfile.h"
 
+typedef struct
+{
+    bool if_success;
+    char pwd[256];
+    char msg[512];
+} Respond_t;
+
 int epollAdd(int epoll_fd, int add_fd);
 int epollDel(int epoll_fd, int del_fd);
 void handleCommand(int socket_fd);

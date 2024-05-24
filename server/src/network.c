@@ -55,6 +55,42 @@ int initTcpSocket(Server_t *server)
     return 0;
 }
 
+ClientList_t * initClientList(int max_clients)
+{
+    ClientList_t * client_list = MALLOC(ClientList_t, 1);
+    if (client_list == NULL)
+    {
+        PRINT_ERROR("failed to malloc ClientList");
+        return NULL;
+    }
+
+    client_list->clients = CALLOC(Client_t, max_clients); // 参数较多，用calloc保险
+    if (client_list->clients == NULL)
+    {
+        PRINT_ERROR("failed to malloc Client");
+        free(client_list);
+        return NULL;
+    }
+
+    for (int i = 0; i < max_clients;i++)
+    {
+        client_list->clients[i].socket_fd = -1; // 全部置为-1标记位
+    }
+    client_list->count = 0;
+    client_list->max_clients = max_clients;
+
+    return client_list;
+}
+
+void freeClientList(ClientList_t *client_list)
+{
+    if (client_list != NULL)
+    {
+        free(client_list->clients);
+        free(client_list);
+    }
+}
+
 int acceptConnection(Server_t *server, Client_t *client)
 {
     client->addr_len = sizeof(client->addr);

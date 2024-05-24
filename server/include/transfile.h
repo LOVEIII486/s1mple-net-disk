@@ -4,15 +4,18 @@
 #include "utils.h"
 #include "command.h"
 
+#define BUFFER_SIZE 4096
+
 typedef struct
 {
-    char file_name[MAX_NAME_LEN];
+    char file_name[MAX_PATH_LEN];
     off_t file_size;
-    char dest_path[MAX_PATH_LEN];
+    char md5[33];
+    bool is_complete;
+    long offset; // 不知道为什么不能用off_t类型
 } FileInfo_t;
 
-void recvFile(void* arg);
+void recvFile(void *arg);
 
-void sendFile(void* arg);
-
+void sendFile(void *arg);
 #endif /* __TRANSFILE_H */
