@@ -55,12 +55,13 @@ void destroyThreadPool(ThreadPool_t *pool)
     for (int i = 0; i < pool->threads_num; ++i)
     {
         LOG_DEBUG("ThreadPool", "Waiting for thread-%ld to exit...", pool->thread_ids[i]);
-        PRINT_DEBUG("Waiting for thread-%ld to exit...", pool->thread_ids[i]);
+        //PRINT_DEBUG("Waiting for thread-%ld to exit...", pool->thread_ids[i]);
         pthread_join(pool->thread_ids[i], NULL);
     }
 
     if (pool->task_queue->size != 0)
     {
+        PRINT_DEBUG("%d tasks unfinished!", pool->task_queue->size);
         LOG_WARNING("ThreadPool", "%d tasks unfinished!", pool->task_queue->size);
     }
     destroyTaskQueue(pool->task_queue);
@@ -70,6 +71,7 @@ void destroyThreadPool(ThreadPool_t *pool)
     free(pool->thread_ids);
     free(pool);
 
+    PRINT_INFO("ThreadPool destroyed!");
     LOG_INFO("ThreadPool", "ThreadPool destroyed!");
 }
 
@@ -104,7 +106,7 @@ void *threadWorker(void *arg)
         if (pool->shutdown)
         {
             LOG_DEBUG("ThreadPool", "son thread-%lu exit", pthread_self());
-            PRINT_DEBUG("son thread-%lu exit", pthread_self());
+            // PRINT_DEBUG("son thread-%lu exit", pthread_self());
             pthread_mutex_unlock(&pool->lock);
             pthread_exit(NULL);
         }

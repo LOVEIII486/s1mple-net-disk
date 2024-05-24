@@ -191,6 +191,8 @@ void logMessage(LogLevel_t level, const char *module, const char *format, ...)
 // 关闭日志系统
 void closeLog()
 {
+    logMessage(LOG_LEVEL_INFO, "Logger", "Logger system closed");
+    logMessage(LOG_LEVEL_INFO, "Logger", "Server will be stopped...");
     pthread_mutex_lock(&log_mutex);
     if (log_fp != NULL)
     {

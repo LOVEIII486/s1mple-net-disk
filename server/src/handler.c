@@ -67,3 +67,59 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     }
     return 0;
 }
+
+void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, ClientList_t *client_list)
+{
+    epollAdd(epoll_fd, server->socket_fd);
+    epollAdd(epoll_fd, STDIN_FILENO);
+    while (1)
+    {
+        struct epoll_event events[5];
+        int event_num = epoll_wait(epoll_fd, events, 5, 10);
+        for (int i = 0; i < event_num; i++)
+        {
+            int cfd = events[i].data.fd;  // 就绪fd
+            if (cfd == server->socket_fd) // 接收新连接
+            {
+                for (int n = 0; n < server->max_connections; n++)
+                {
+                    // 找到一个空的客户端结构体接收连接
+                    if (client_list->clients[n].socket_fd == -1)
+                    {
+                        acceptConnection(server, &client_list->clients[n]);
+                        epollAdd(epoll_fd, client_list->clients[n].socket_fd);
+                        break;
+                    }
+                }
+            }
+            else if (cfd == STDIN_FILENO)
+            {
+                char input[256];
+                fgets(input, sizeof(input), stdin);
+                input[strcspn(input, "\n")] = '\0'; // 移除换行符
+                if (strcmp(input, "shutdown") == 0)
+                {
+                    PRINT_INFO("Server shutting down...");
+                    LOG_INFO("handleEpollEvent", "Server shutting down...");
+                    return;
+                }
+            }
+            else // 说明有客户端的socket就绪
+            {
+                for (int n = 0; n < server->max_connections; n++)
+                {
+                    // 找到对应的客户端信息结构体
+                    if (cfd == client_list->clients[n].socket_fd)
+                    {
+                        if (handleCommand(pool, &client_list->clients[n]) != 0)
+                        {
+                            epollDel(epoll_fd, cfd);
+                            closeConnection(&client_list->clients[n]);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+    }
+}
