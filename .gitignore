@@ -3,6 +3,7 @@
 
 # Sever config
 server/config/server.conf
+server/config/server_config.json
 !server/config/.gitkeep
 
 # Doxygen docs
