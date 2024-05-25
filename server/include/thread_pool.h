@@ -1,7 +1,7 @@
 #ifndef __THREAD_POOL_H
 #define __THREAD_POOL_H
 
-#include "DS/task_queue.h"
+#include "ds/task_queue.h"
 #include <pthread.h>
 
 /**
