@@ -30,7 +30,7 @@ void initLog(const char *log_file);
  * @param format 格式化字符串
  * @param ... 可变参数
  */
-void logMessage(LogLevel_t level, const char *module, const char *format, ...);
+void logMessage(LogLevel_t level, const char *func, const char *module, const char *format, ...);
 
 /**
  * @brief 关闭日志系统
@@ -38,12 +38,12 @@ void logMessage(LogLevel_t level, const char *module, const char *format, ...);
  */
 void closeLog();
 
-#define LOG_INFO(module, format, ...) logMessage(LOG_LEVEL_INFO, module, format, ##__VA_ARGS__)
-#define LOG_WARNING(module, format, ...) logMessage(LOG_LEVEL_WARNING, module, format, ##__VA_ARGS__)
-#define LOG_ERROR(module, format, ...) logMessage(LOG_LEVEL_ERROR, module, format, ##__VA_ARGS__)
+#define LOG_INFO(module, format, ...) logMessage(LOG_LEVEL_INFO, __func__, module, format, ##__VA_ARGS__)
+#define LOG_WARNING(module, format, ...) logMessage(LOG_LEVEL_WARNING, __func__, module, format, ##__VA_ARGS__)
+#define LOG_ERROR(module, format, ...) logMessage(LOG_LEVEL_ERROR, __func__, module, format, ##__VA_ARGS__)
 
 #ifdef DEBUG
-#define LOG_DEBUG(module, format, ...) logMessage(LOG_LEVEL_DEBUG, module, format, ##__VA_ARGS__)
+#define LOG_DEBUG(module, format, ...) logMessage(LOG_LEVEL_DEBUG, __func__, module, format, ##__VA_ARGS__)
 #else
 #define LOG_DEBUG(module, format, ...)
 #endif

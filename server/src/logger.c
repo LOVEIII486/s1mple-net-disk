@@ -138,11 +138,11 @@ void initLog(const char *log_file)
 
     pthread_mutex_unlock(&log_mutex);
 
-    logMessage(LOG_LEVEL_INFO, "Logger", "Logger system initialized!");
+    //logMessage(LOG_LEVEL_INFO, "Logger", "Logger system initialized!");
 }
 
 // 记录日志
-void logMessage(LogLevel_t level, const char *module, const char *format, ...)
+void logMessage(LogLevel_t level, const char *func, const char *module, const char *format, ...)
 {
     if (log_fp == NULL)
     {
@@ -173,10 +173,10 @@ void logMessage(LogLevel_t level, const char *module, const char *format, ...)
 
 #ifndef USE_LWP_ID
     pthread_t thread_id = pthread_self();
-    fprintf(log_fp, "[%s] [%s] [Thread-%lu] [%s] ", timestamp, level_str, (unsigned long)thread_id, module);
+    fprintf(log_fp, "[%s] [%s] [Thread-%lu] [%s] %s():", timestamp, level_str, (unsigned long)thread_id, module, func);
 #else
     pid_t thread_pid = getThreadId();
-    fprintf(log_fp, "[%s] [%s] [Thread-%d] [%s] ", timestamp, level_str, thread_pid, module);
+    fprintf(log_fp, "[%s] [%s] [Thread-%d] [%s] %s(): ", timestamp, level_str, thread_pid, module, func);
 #endif
 
     va_list args;
@@ -193,8 +193,8 @@ void logMessage(LogLevel_t level, const char *module, const char *format, ...)
 // 关闭日志系统
 void closeLog()
 {
-    logMessage(LOG_LEVEL_INFO, "Logger", "Logger system closed");
-    logMessage(LOG_LEVEL_INFO, "Logger", "Server will be stopped...");
+    //logMessage(LOG_LEVEL_INFO, "Logger", "Logger system closed");
+    //logMessage(LOG_LEVEL_INFO, "Logger", "Server will be stopped...");
     pthread_mutex_lock(&log_mutex);
     if (log_fp != NULL)
     {
