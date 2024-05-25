@@ -3,7 +3,7 @@
 
 #include "network.h"
 #include "utils.h"
-#include "command.h"
+#include "handler/command.h"
 
 typedef struct
 {

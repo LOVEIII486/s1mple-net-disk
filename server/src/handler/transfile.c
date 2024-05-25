@@ -1,6 +1,6 @@
-#include "transfile.h"
+#include "handler/transfile.h"
 #include "logger.h"
-#include "command.h"
+#include "handler/command.h"
 #include "network.h"
 
 #include <sys/types.h>

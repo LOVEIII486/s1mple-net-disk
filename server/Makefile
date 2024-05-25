@@ -24,11 +24,11 @@ OBJS := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
 # CC:指定C编译器 CFLAGS:C编译器选项
 CC := gcc
-CFLAGS := -Wall -g -pthread -I$(INCLUDE_DIR)
+CFLAGS := -Wall -g -I$(INCLUDE_DIR)
 DEFINES :=
 
 # 链接选项，添加mysql和yyjson库
-LIBS := -L$(LIB_DIR) -lmysqlclient -lyyjson -lssl -lcrypto
+LIBS := -L$(LIB_DIR) -pthread -lmysqlclient -lyyjson -lssl -lcrypto
 
 # 最终目标
 all: $(TARGET)
