@@ -1,6 +1,4 @@
-#include "database/db.h"
-
-
+#include "db/db.h"
 
 void exitError(MYSQL *conn)
 {
