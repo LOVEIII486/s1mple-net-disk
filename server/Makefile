@@ -1,12 +1,14 @@
 # 对应的项目目录结构如下
 # - include/
-#     - /DS/*.h
+#     - /ds/*.h
 #     - *.h
+# - lib/
+#     - lib*.a
 # - src/
-#     - /DS/*.c
+#     - /ds/*.c
 #     - *.c
 # - obj/
-#     -/DS/*.o
+#     -/ds/*.o
 #     - *.o
 # - TARGET(main)
 # - Makefile
@@ -17,12 +19,12 @@ LIB_DIR := ./lib
 SRC_DIR := ./src
 OBJ_DIR := ./obj
 
-# TARGET即最终可执行文件
+# TARGET即最终可执行文件 可以寻找src文件夹下子文件夹内的源文件
 TARGET := server
 SRCS := $(shell find $(SRC_DIR) -name '*.c')
 OBJS := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
-# CC:指定C编译器 CFLAGS:C编译器选项
+# CC:指定C编译器 CFLAGS:C编译器选项 DEFINES:宏定义
 CC := gcc
 CFLAGS := -Wall -g -I$(INCLUDE_DIR)
 DEFINES :=

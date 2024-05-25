@@ -113,7 +113,7 @@ void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, Client
                 if (strcmp(input, "shutdown") == 0)
                 {
                     PRINT_INFO("Server shutting down...");
-                    LOG_INFO("handleEpollEvent", "Server shutting down...");
+                    LOG_INFO("Handler", "Server shutting down...");
                     return;
                 }
                 else

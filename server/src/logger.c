@@ -115,7 +115,7 @@ void initLog(const char *log_file)
     char *last_slash = strrchr(dir_path, '/');
     if (last_slash != NULL)
     {
-        *last_slash = '\0'; // 截断路径至文件夹部分
+        *last_slash = '\0';
     }
     // 创建日志文件夹
     if (createDirectory(dir_path) == -1)
@@ -138,7 +138,7 @@ void initLog(const char *log_file)
 
     pthread_mutex_unlock(&log_mutex);
 
-    //logMessage(LOG_LEVEL_INFO, "Logger", "Logger system initialized!");
+    logMessage(LOG_LEVEL_INFO, __func__, "Logger", "Logger system initialized!");
 }
 
 // 记录日志
@@ -149,20 +149,20 @@ void logMessage(LogLevel_t level, const char *func, const char *module, const ch
         return;
     }
 
-    const char *level_str = NULL;
+    const char *log_level = NULL;
     switch (level)
     {
     case LOG_LEVEL_INFO:
-        level_str = "INFO";
+        log_level = "INFO";
         break;
     case LOG_LEVEL_WARNING:
-        level_str = "WARNING";
+        log_level = "WARNING";
         break;
     case LOG_LEVEL_ERROR:
-        level_str = "ERROR";
+        log_level = "ERROR";
         break;
     case LOG_LEVEL_DEBUG:
-        level_str = "DEBUG";
+        log_level = "DEBUG";
         break;
     }
 
@@ -173,10 +173,10 @@ void logMessage(LogLevel_t level, const char *func, const char *module, const ch
 
 #ifndef USE_LWP_ID
     pthread_t thread_id = pthread_self();
-    fprintf(log_fp, "[%s] [%s] [Thread-%lu] [%s] %s():", timestamp, level_str, (unsigned long)thread_id, module, func);
+    fprintf(log_fp, "[%s] [%s] [Thread-%lu] [%s] %s():", timestamp, log_level, (unsigned long)thread_id, module, func);
 #else
     pid_t thread_pid = getThreadId();
-    fprintf(log_fp, "[%s] [%s] [Thread-%d] [%s] %s(): ", timestamp, level_str, thread_pid, module, func);
+    fprintf(log_fp, "[%s] [%s] [Thread-%d] [%s] %s(): ", timestamp, log_level, thread_pid, module, func);
 #endif
 
     va_list args;
@@ -193,8 +193,8 @@ void logMessage(LogLevel_t level, const char *func, const char *module, const ch
 // 关闭日志系统
 void closeLog()
 {
-    //logMessage(LOG_LEVEL_INFO, "Logger", "Logger system closed");
-    //logMessage(LOG_LEVEL_INFO, "Logger", "Server will be stopped...");
+    logMessage(LOG_LEVEL_INFO, __func__, "Logger", "Logger system closed");
+    logMessage(LOG_LEVEL_INFO, __func__, "Logger", "Server will be stopped...");
     pthread_mutex_lock(&log_mutex);
     if (log_fp != NULL)
     {
