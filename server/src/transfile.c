@@ -1,8 +1,9 @@
 #include "transfile.h"
 #include "logger.h"
+#include "command.h"
+#include "network.h"
 
 #include <sys/types.h>
-#include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/sendfile.h>
 #include <sys/mman.h>
@@ -33,20 +34,27 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     file_info->offset = 0;
     file_info->is_complete = false;
 
-    memset(file_info->md5,0,sizeof(file_info->md5)); // 未来实现计算文件MD5
+    memset(file_info->md5, 0, sizeof(file_info->md5)); // 未来实现计算文件MD5
 
     return 0;
 }
 
+void clientUploadFile(void *arg)
+{
+
+}
+
+void clientDownloadFile(void *arg)
+{
+
+}
+
 void recvFile(void *arg)
 {
-    char buffer[BUFFER_SIZE];
     ssize_t bytes_received, bytes_written;
-    int file_fd;
     FileInfo_t file_info;
-
     Command_t *cmd = (Command_t *)arg;
-
+    
     bytes_received = recv(cmd->client_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
     if (bytes_received != sizeof(FileInfo_t))
     {
@@ -58,13 +66,14 @@ void recvFile(void *arg)
     LOG_INFO("recvFile", "FileName: %s FileSize: %lu",
              file_info.file_name, file_info.file_size);
 
-    file_fd = open(cmd->arg2, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    int file_fd = open(cmd->arg2, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (file_fd == -1)
     {
         PRINT_ERROR("open file");
         return;
     }
 
+    char buffer[BUFFER_SIZE];
     off_t remaining_bytes = file_info.file_size;
     while (remaining_bytes > 0)
     {

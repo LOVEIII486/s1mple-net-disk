@@ -13,7 +13,15 @@ Command_t parseCommand(const char *input)
     sscanf(input, "%10s %255[^\n ] %255[^\n]", cmd, command.arg1, command.arg2); // 中间255后的空格必须留着
     strcpy(command.name, cmd);
 
-    if (strcmp(cmd, "ls") == 0)
+    if (strcmp(cmd, "login") == 0)
+    {
+        command.type = CMD_LOGIN;
+    }
+    else if (strcmp(cmd, "quit") == 0)
+    {
+        command.type = CMD_QUIT;
+    }
+    else if (strcmp(cmd, "ls") == 0)
     {
         command.type = CMD_LS;
     }
@@ -58,6 +66,8 @@ bool isValidCommand(CommandType_t cmd_type)
 {
     switch (cmd_type)
     {
+    case CMD_LOGIN:    
+    case CMD_QUIT:
     case CMD_LS:
     case CMD_CD:
     case CMD_PWD:

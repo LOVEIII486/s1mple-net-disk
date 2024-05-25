@@ -30,9 +30,14 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
                    cmd->name, cmd->arg1, cmd->arg2);
         LOG_INFO("handleCommand", "Received command from client: %s %s %s",
                  cmd->name, cmd->arg1, cmd->arg2);
-
         switch (cmd->type)
         {
+        case CMD_LOGIN:
+            printf("Executing login command.\n");
+            break;
+        case CMD_QUIT:
+            printf("Executing quit command.\n");
+            break;
         case CMD_LS:
             printf("Executing ls command.\n");
             break;
@@ -58,7 +63,6 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
         case CMD_UPLOAD:
             PRINT_INFO("recvfile from client");
             submitTask(pool, recvFile, (void *)cmd);
-            sleep(5);
             break;
         default:
             PRINT_INFO("invalid command, how can client send that?!");

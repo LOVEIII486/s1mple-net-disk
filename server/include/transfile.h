@@ -2,7 +2,6 @@
 #define __TRANSFILE_H
 
 #include "utils.h"
-#include "command.h"
 
 #define BUFFER_SIZE 4096
 

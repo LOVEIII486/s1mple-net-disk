@@ -18,6 +18,12 @@ void handleCommand(int socket_fd)
             send(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
             switch (command.type)
             {
+            case CMD_LOGIN:
+                printf("Executing login command.\n");
+                break;
+            case CMD_QUIT:
+                printf("Executing quit command.\n"); // 直接返回
+                return;
             case CMD_LS:
                 printf("Executing ls command.\n");
                 break;

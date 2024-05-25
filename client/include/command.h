@@ -7,6 +7,8 @@
 
 typedef enum
 {
+    CMD_LOGIN,
+    CMD_QUIT,
     CMD_LS,
     CMD_CD,
     CMD_PWD,

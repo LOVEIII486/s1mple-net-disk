@@ -80,6 +80,7 @@ ClientList_t *initClientList(int max_clients)
     for (int i = 0; i < max_clients; i++)
     {
         client_list->clients[i].socket_fd = -1; // 全部置为-1标记位
+        strcpy(client_list->clients[i].user_info.pwd, "."); // 工作目录设为当前路径
     }
     client_list->count = 0;
     client_list->max_clients = max_clients;

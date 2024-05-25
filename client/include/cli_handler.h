@@ -8,9 +8,9 @@
 typedef struct
 {
     bool if_success;
-    char pwd[256];
-    char msg[512];
-} Respond_t;
+    char pwd[512];
+    char rsp_msg[512];
+} Response_t;
 
 int epollAdd(int epoll_fd, int add_fd);
 int epollDel(int epoll_fd, int del_fd);

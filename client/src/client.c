@@ -29,6 +29,7 @@ int main(int argc, char *argv[])
     handleCommand(socket_fd);
 
     closeClientTcp(socket_fd);
+    PRINT_INFO("Bye!");
 
     return 0;
 }
