@@ -4,7 +4,7 @@
 
 void handleCommand(int socket_fd)
 {
-    char cmd_line[1024] = "~";
+    char cmd_line[512] = {0};
     int len = ARR_LEN(cmd_line);
     while (1)
     {
@@ -15,18 +15,33 @@ void handleCommand(int socket_fd)
         input[strcspn(input, "\n")] = '\0'; // 移除换行符
 
         Command_t command = parseCommand(input);
-
         if (isValidCommand(command.type))
         {
             Response_t resp;
+            memset(&resp, 0, sizeof(Response_t));
             send(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
-            recv(socket_fd, &resp, sizeof(resp), 0);
+
+            if (recv(socket_fd, &resp, sizeof(resp), 0) == 0)
+            {
+                PRINT_INFO("Server close connection");
+                break;
+            }
             if (!resp.if_success)
             {
                 PRINT_INFO("Command excute failed!");
                 puts(resp.msg);
                 continue;
             }
+
+            if (command.type == CMD_DOWNLOAD)
+            {
+                downloadFile(socket_fd, command.arg2);
+            }
+            else if (command.type == CMD_UPLOAD)
+            {
+                uploadFile(socket_fd, command.arg1, command.arg2);
+            }
+
             switch (command.type)
             {
             case CMD_LOGIN:
@@ -45,22 +60,9 @@ void handleCommand(int socket_fd)
                 puts(resp.pwd);
                 break;
             case CMD_REMOVE:
-                printf("Executing remove command with argument: %s\n", command.arg1);
-                break;
             case CMD_MV:
-                printf("Executing mv command with argument: %s\n", command.arg1);
-                break;
             case CMD_MKDIR:
-                printf("Executing mkdir command with argument: %s\n", command.arg1);
-                break;
-            case CMD_DOWNLOAD:
-                printf("Executing download command with argument: %s\n", command.arg1);
-                downloadFile(socket_fd, command.arg2);
-                break;
-            case CMD_UPLOAD:
-                printf("Executing upload command with argument: %s %s\n", command.arg1, command.arg2);
-                uploadFile(socket_fd, command.arg1, command.arg2);
-                break;
+                puts(resp.msg);
             default:
                 break;
             }

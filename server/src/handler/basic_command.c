@@ -1,5 +1,6 @@
 #include "handler/basic_command.h"
 #include "ds/path_stack.h"
+
 #include <sys/mman.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -7,58 +8,8 @@
 #include "utils.h"
 #include <dirent.h>
 
-void mkdirCmd(Response_t *resp, char *dirname, Client_t cli)
-{
-    mode_t mode = 0777;
-
-    char des_path[256];
-    // 错误处理
-    strcpy(des_path, cli.cur_path);
-    // 错误处理
-    strcat(des_path, "/");
-    strcat(des_path, dirname);
-    int ret = mkdir(des_path, mode);
-    if (ret == -1)
-    {
-        perror("mkdir");
-        // strcpy(resp->msg, "dir is already exited!");
-        return;
-    }
-    mkdir(des_path, mode);
-    resp->if_success = 1;
-    strcpy(resp->pwd, cli.cur_path);
-}
-
-void pwdCmd(Response_t *resp, Client_t cli)
-{
-    resp->if_success = 1;
-    strcpy(resp->pwd, cli.cur_path);
-}
-
-void lsCmd(Response_t *resp, Client_t cli)
-{
-    DIR *dirp = opendir(cli.cur_path);
-    if (dirp == NULL)
-    {
-        perror("opendir");
-        return;
-    }
-    // dirent结构体指针，用于存放目录项信息
-    struct dirent *pdirent;
-    // 读取目录中的每个目录项
-    while ((pdirent = readdir(dirp)) != NULL)
-    {
-        if (strcmp(pdirent->d_name, ".") != 0 && strcmp(pdirent->d_name, "..") != 0)
-        {
-            strcat(resp->msg, pdirent->d_name);
-            strcat(resp->msg, "\t");
-        }
-    }
-    resp->if_success = 1;
-}
-
 // 在字符串前面拼接指定字符串的函数
-void prependString(char *original, const char *toPrepend)
+static void prependString(char *original, const char *toPrepend)
 {
     if (toPrepend == NULL)
     {
@@ -73,12 +24,36 @@ void prependString(char *original, const char *toPrepend)
     // 将要拼接的字符串复制到原始字符串的开头
     memcpy(original, toPrepend, toPrepend_len);
 }
+
+int lsCmd(Response_t *resp, Client_t *cli)
+{
+    DIR *dirp = opendir(cli->cur_path);
+    if (dirp == NULL)
+    {
+        perror("opendir");
+        return -1;
+    }
+    // dirent结构体指针，用于存放目录项信息
+    struct dirent *pdirent;
+    // 读取目录中的每个目录项
+    while ((pdirent = readdir(dirp)) != NULL)
+    {
+        if (strcmp(pdirent->d_name, ".") != 0 && strcmp(pdirent->d_name, "..") != 0)
+        {
+            strcat(resp->msg, pdirent->d_name);
+            strcat(resp->msg, "\t");
+        }
+    }
+    resp->if_success = true;
+    return 0;
+}
+
 // 未做路径不存在情况的处理，因为现在的路径和后期数据库的路径可能处理方式不同
-void cdCmd(Response_t *resp, char *dirpath, Client_t *cli)
+int cdCmd(Response_t *resp, char *dir_path, Client_t *cli)
 {
     char *p_curr_path;
     char *p_cli_path;
-    p_cli_path = strtok(dirpath, "/");
+    p_cli_path = strtok(dir_path, "/");
     puts(p_cli_path);
     if (!strcmp(p_cli_path, ".."))
     {
@@ -89,7 +64,7 @@ void cdCmd(Response_t *resp, char *dirpath, Client_t *cli)
             stack_push(stack, p_curr_path);
             p_curr_path = strtok(NULL, "/");
         }
-        p_cli_path = strtok(dirpath, "/");
+        p_cli_path = strtok(dir_path, "/");
         while (p_cli_path)
         {
             if (!strcmp(p_cli_path, ".."))
@@ -129,20 +104,54 @@ void cdCmd(Response_t *resp, char *dirpath, Client_t *cli)
     else
     {
         strcat(cli->cur_path, "/");
-        strcat(cli->cur_path, dirpath);
+        strcat(cli->cur_path, dir_path);
         strcpy(resp->pwd, cli->cur_path);
     }
     // 做两次strtok是因为存的当前路径开头以“/”开头
-    resp->if_success = 1;
+    resp->if_success = true;
+    return 0;
 }
 
-void removeCmd(Response_t *resp, Command_t *cmd, Client_t cli)
+int pwdCmd(Response_t *resp, Client_t *cli)
 {
-    char path[128] = "rmdir -r ";
-    strcat(path, cli.cur_path);
+    strcpy(resp->pwd, cli->cur_path);
+    resp->if_success = true;
+    return 0;
+}
+
+int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli)
+{
+    char path[256] = "rmdir ";
+    strcat(path, cli->cur_path);
     strcat(path, "/");
     strcat(path, cmd->arg1);
     puts(path);
     system(path);
-    resp->if_success = 1;
+
+    sprintf(resp->msg, "rmdir %s successed!", cmd->arg1);
+    resp->if_success = true;
+    return 0;
+}
+
+int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli)
+{
+    mode_t mode = 0777;
+
+    char des_path[256];
+    // 错误处理
+    strcpy(des_path, cli->cur_path);
+    // 错误处理
+    strcat(des_path, "/");
+    strcat(des_path, dir_name);
+    if (mkdir(des_path, mode) == -1)
+    {
+        PRINT_ERROR("mkdir");
+        // strcpy(resp->msg, "dir is already exited!");
+        return -1;
+    }
+    strcpy(resp->pwd, cli->cur_path);
+
+    sprintf(resp->msg, "mkdir %s successed!", des_path);
+    resp->if_success = true;
+    return 0;
 }

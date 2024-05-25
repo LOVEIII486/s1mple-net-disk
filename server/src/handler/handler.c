@@ -10,66 +10,70 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     int bytes_received;
     // 设置MSG_NOSIGNAL避免客户端断开导致服务端结束，设置MSG_WAITALL确保完整接收到了指令结构体
     bytes_received = recv(client->socket_fd, cmd, sizeof(Command_t), MSG_NOSIGNAL | MSG_WAITALL);
-    // 设置命令结构体里用于记录对应客户端socket_fd，要放在recv后面
-    cmd->client_fd = client->socket_fd;
-
-    Response_t resp;
-    memset(&resp, 0, sizeof(Response_t));
-
     if (bytes_received < 0)
     {
         PRINT_ERROR("Error in recv");
         LOG_WARNING("handleCommand", "Error in recv");
         return -1;
     }
-    else if (bytes_received == 0)
+    if (bytes_received == 0)
     {
         PRINT_INFO("Client disconnected");
         LOG_INFO("handleCommand", "Client disconnected");
         return -1;
     }
+
+    // 设置命令结构体里用于记录对应客户端socket_fd，要放在recv后面
+    cmd->client_fd = client->socket_fd;
+
+    PRINT_DEBUG("Received command from client: %s %s %s",
+               cmd->name, cmd->arg1, cmd->arg2);
+    LOG_DEBUG("Handler", "Received command from client: %s %s %s",
+             cmd->name, cmd->arg1, cmd->arg2);
+
+    if (cmd->type == CMD_DOWNLOAD)
+    {
+        PRINT_INFO("sendfile to client");
+        submitTask(pool, sendFile, (void *)cmd);
+    }
+    else if (cmd->type == CMD_UPLOAD)
+    {
+        PRINT_INFO("recvfile from client");
+        submitTask(pool, recvFile, (void *)cmd);
+    }
     else
     {
-        PRINT_INFO("Received command from client: %s %s %s",
-                   cmd->name, cmd->arg1, cmd->arg2);
-        LOG_INFO("handleCommand", "Received command from client: %s %s %s",
-                 cmd->name, cmd->arg1, cmd->arg2);
+        Response_t resp;
+        memset(&resp, 0, sizeof(Response_t));
         switch (cmd->type)
         {
         case CMD_LOGIN:
             printf("Executing login command.\n");
             break;
         case CMD_QUIT:
-            printf("Executing quit command.\n");
+            closeConnection(client);
             break;
         case CMD_LS:
-            lsCmd(&resp, *client);
+            lsCmd(&resp, client);
             break;
         case CMD_CD:
             cdCmd(&resp, cmd->arg1, client);
             break;
         case CMD_PWD:
-            pwdCmd(&resp, *client);
+            pwdCmd(&resp, client);
             break;
         case CMD_REMOVE:
-            removeCmd(&resp, cmd, *client);
+            removeCmd(&resp, cmd, client);
             break;
         case CMD_MV:
             printf("Executing mv command with argument: %s\n", cmd->arg1);
             break;
         case CMD_MKDIR:
-            mkdirCmd(&resp, cmd->arg1, *client);
-            break;
-        case CMD_DOWNLOAD:
-            PRINT_INFO("sendfile to client");
-            submitTask(pool, sendFile, (void *)cmd);
-            break;
-        case CMD_UPLOAD:
-            PRINT_INFO("recvfile from client");
-            submitTask(pool, recvFile, (void *)cmd);
+            mkdirCmd(&resp, cmd->arg1, client);
             break;
         default:
             PRINT_INFO("invalid command, how can client send that?!");
+            resp.if_success = false;
             break;
         }
         send(cmd->client_fd, &resp, sizeof(resp), 0);
@@ -101,7 +105,7 @@ void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, Client
                     }
                 }
             }
-            else if (cfd == STDIN_FILENO)
+            else if (cfd == STDIN_FILENO) // 接收服务端输入指令
             {
                 char input[256];
                 fgets(input, sizeof(input), stdin);
