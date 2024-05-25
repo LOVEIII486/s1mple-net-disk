@@ -2,7 +2,7 @@
 #define __HASH_H
 
 #include <stdlib.h>
-#include <openssl/md5.h>
+#include <openssl/sha.h>
 #include <stdio.h>
 #include <string.h>
 

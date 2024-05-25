@@ -2,10 +2,10 @@
 
 
 void hashMD5(const char *filename, char* md5) {
-    unsigned char c[MD5_DIGEST_LENGTH];
+    unsigned char c[SHA256_DIGEST_LENGTH];
     int i;
     FILE *file;
-    MD5_CTX mdContext;
+    SHA256_CTX mdContext;
     int bytes;
     unsigned char data[1024];
 
@@ -17,28 +17,28 @@ void hashMD5(const char *filename, char* md5) {
     }
 
     // 初始化 MD5 上下文
-    MD5_Init(&mdContext);
+    SHA256_Init(&mdContext);
 
     // 读取文件数据并更新 MD5 上下文
     while ((bytes = fread(data, 1, 1024, file)) != 0) 
     {
-        MD5_Update(&mdContext, data, bytes);
+        SHA256_Update(&mdContext, data, bytes);
     }
 
     // 计算最终的 MD5 哈希值
-    MD5_Final(c, &mdContext);
+    SHA256_Final(c, &mdContext);
 
     // 打印 MD5 哈希值
     printf("MD5 of %s: ", filename);
-    char buf[33] ={0};
-    for (i = 0; i < MD5_DIGEST_LENGTH; i++) {
+    char buf[SHA256_DIGEST_LENGTH] ={0};
+    for (i = 0; i < SHA256_DIGEST_LENGTH; i++) {
         //printf("%02x", c[i]);
         if(i==0){
             sprintf(buf,"%02x",c[i]);
             
            continue;
         }
-        char buf2[33]={0};
+        char buf2[SHA256_DIGEST_LENGTH]={0};
         sprintf(buf2,"%02x",c[i]);
         strcat(buf,buf2);
         
