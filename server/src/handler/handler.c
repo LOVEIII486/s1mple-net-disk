@@ -41,6 +41,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
             break;
         case CMD_QUIT:
             printf("Executing quit command.\n");
+            closeConnection(client);
             break;
         case CMD_LS:
             lsCmd(&resp, *client);

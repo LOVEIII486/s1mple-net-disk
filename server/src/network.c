@@ -28,7 +28,7 @@ int initServer(Server_t *server, const ServerConfig_t *config)
     chdir(config->storage_path); // 修改工作目录到服务器存储文件的目录
 
     char cwd[1024];
-    LOG_DEBUG("Network", "Current working directory: %s", getcwd(cwd, sizeof(cwd)));
+    LOG_DEBUG("Network", "Server PWD: %s", getcwd(cwd, sizeof(cwd)));
 
     return 0;
 }
