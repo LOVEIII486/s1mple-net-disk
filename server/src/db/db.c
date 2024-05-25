@@ -7,9 +7,9 @@ void exitError(MYSQL *conn)
     exit(1);
 }
 
-void initDB(MYSQL *conn, const ServerConfig_t *config)
+MYSQL *initDB(const ServerConfig_t *config)
 {
-    conn = mysql_init(conn);
+    MYSQL *conn = mysql_init(NULL);
 
     if (conn == NULL)
     {
@@ -17,8 +17,18 @@ void initDB(MYSQL *conn, const ServerConfig_t *config)
         exit(1);
     }
 
-    mysql_real_connect(conn, "127.0.0.1", "netdisk",
-                       "netdiskwangdao", "simple_netdisk", 0, NULL, 0);
+    if (mysql_real_connect(conn, config->ip, config->mysql_user,
+                           config->mysql_password, config->mysql_db,
+                           config->mysql_port, NULL, 0) == NULL)
+    {
+        exitError(conn);
+    }
+    else
+    {
+        printf("connected to mysql\n");
+    }
+
+    return conn;
 }
 
 void closeDB(MYSQL *conn)
@@ -40,4 +50,41 @@ void insertUsers(MYSQL *conn)
             exitError(conn);
         }
     }
+}
+
+void selectUsers(MYSQL *conn)
+{
+    if (mysql_query(conn, "SELECT user_id, username, email, created_time FROM users"))
+    {
+        exitError(conn);
+    }
+
+    MYSQL_RES *result = mysql_store_result(conn);
+    if (result == NULL)
+    {
+        exitError(conn);
+    }
+
+    int num_fields = mysql_num_fields(result);
+    MYSQL_ROW row;
+    MYSQL_FIELD *fields = mysql_fetch_fields(result);
+
+    // Print column names
+    for (int i = 0; i < num_fields; i++)
+    {
+        printf("%s ", fields[i].name);
+    }
+    printf("\n");
+
+    // Print rows
+    while ((row = mysql_fetch_row(result)))
+    {
+        for (int i = 0; i < num_fields; i++)
+        {
+            printf("%s ", row[i] ? row[i] : "NULL");
+        }
+        printf("\n");
+    }
+
+    mysql_free_result(result);
 }

@@ -4,9 +4,10 @@
 #include "utils.h"
 #include <mysql/mysql.h>
 
-void initDB(MYSQL *conn, const ServerConfig_t *config);
+MYSQL *initDB(const ServerConfig_t *config);
 void closeDB(MYSQL *conn);
 void insertUsers(MYSQL *conn);
 void exitError(MYSQL *conn);
+void selectUsers(MYSQL *conn);
 
 #endif /* __DB_H */

@@ -5,7 +5,7 @@
 
 int getHashSHA256(const char *file_name, char *sha256)
 {
-    /* unsigned char c[EVP_MAX_MD_SIZE];
+    unsigned char c[EVP_MAX_MD_SIZE];
     unsigned int md_len;
     int i;
     FILE *file;
@@ -61,14 +61,14 @@ int getHashSHA256(const char *file_name, char *sha256)
     for (i = 0; i < md_len; i++)
     {
         sprintf(&sha256[i * 2], "%02x", c[i]);
-    } */
+    }
 
     return 0;
 }
 
 int getHashMD5(const char *file_name, char *md5)
 {
-    /* unsigned char c[EVP_MAX_MD_SIZE];
+    unsigned char c[EVP_MAX_MD_SIZE];
     unsigned int md_len;
     int i;
     FILE *file;
@@ -124,7 +124,7 @@ int getHashMD5(const char *file_name, char *md5)
     for (i = 0; i < md_len; i++)
     {
         sprintf(&md5[i * 2], "%02x", c[i]);
-    } */
+    }
 
     return 0;
 }
