@@ -12,6 +12,10 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     bytes_received = recv(client->socket_fd, cmd, sizeof(Command_t), MSG_NOSIGNAL | MSG_WAITALL);
     // 设置命令结构体里用于记录对应客户端socket_fd，要放在recv后面
     cmd->client_fd = client->socket_fd;
+
+    Response_t resp;
+    memset(&resp, 0, sizeof(Response_t));
+
     if (bytes_received < 0)
     {
         PRINT_ERROR("Error in recv");
@@ -39,22 +43,22 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
             printf("Executing quit command.\n");
             break;
         case CMD_LS:
-            printf("Executing ls command.\n");
+            lsCmd(&resp, *client);
             break;
         case CMD_CD:
-            printf("Executing cd command with argument: %s \n", cmd->arg1);
+            cdCmd(&resp, cmd->arg1, client);
             break;
         case CMD_PWD:
-            printf("Executing pwd command.\n");
+            pwdCmd(&resp, *client);
             break;
         case CMD_REMOVE:
-            printf("Executing remove command with argument: %s\n", cmd->arg1);
+            removeCmd(&resp, cmd, *client);
             break;
         case CMD_MV:
             printf("Executing mv command with argument: %s\n", cmd->arg1);
             break;
         case CMD_MKDIR:
-            printf("Executing mkdir command with argument: %s\n", cmd->arg1);
+            mkdirCmd(&resp, cmd->arg1, *client);
             break;
         case CMD_DOWNLOAD:
             PRINT_INFO("sendfile to client");
@@ -68,6 +72,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
             PRINT_INFO("invalid command, how can client send that?!");
             break;
         }
+        send(cmd->client_fd, &resp, sizeof(resp), 0);
     }
     return 0;
 }
