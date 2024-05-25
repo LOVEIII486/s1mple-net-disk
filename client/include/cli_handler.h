@@ -8,8 +8,8 @@
 typedef struct
 {
     bool if_success;
-    char pwd[512];
-    char rsp_msg[512];
+    char pwd[MAX_PATH_LEN];
+    char msg[512];
 } Response_t;
 
 int epollAdd(int epoll_fd, int add_fd);

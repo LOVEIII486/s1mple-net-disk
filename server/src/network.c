@@ -1,6 +1,9 @@
 #include "network.h"
 #include "logger.h"
 
+#include <sys/stat.h>
+#include <sys/types.h>
+
 int initServer(Server_t *server, const ServerConfig_t *config)
 {
     if (server == NULL)
@@ -79,7 +82,7 @@ ClientList_t *initClientList(int max_clients)
 
     for (int i = 0; i < max_clients; i++)
     {
-        client_list->clients[i].socket_fd = -1; // 全部置为-1标记位
+        client_list->clients[i].socket_fd = -1;             // 全部置为-1标记位
         strcpy(client_list->clients[i].user_info.pwd, "."); // 工作目录设为当前路径
     }
     client_list->count = 0;
@@ -115,6 +118,10 @@ int acceptConnection(Server_t *server, Client_t *client)
 
     PRINT_INFO("Client connected: %s:%d", client->ip, client->port);
     LOG_INFO("acceptConnection", "Client connected: %s:%d", client->ip, client->port);
+
+    // 更新当前路径并创建对应目录
+    mkdir("thb", 0777);
+    strcpy(client->cur_path, "thb");
 
     return 0;
 }

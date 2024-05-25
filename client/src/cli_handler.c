@@ -4,10 +4,13 @@
 
 void handleCommand(int socket_fd)
 {
+    char cmd_line[1024] = "~";
+    int len = ARR_LEN(cmd_line);
     while (1)
     {
         char input[512];
-        printf("> ");
+        printf("%.*s", len, cmd_line);
+        printf("$ ");
         fgets(input, sizeof(input), stdin);
         input[strcspn(input, "\n")] = '\0'; // 移除换行符
 
@@ -15,7 +18,15 @@ void handleCommand(int socket_fd)
 
         if (isValidCommand(command.type))
         {
+            Response_t resp;
             send(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
+            recv(socket_fd, &resp, sizeof(resp), 0);
+            if (!resp.if_success)
+            {
+                PRINT_INFO("Command excute failed!");
+                puts(resp.msg);
+                continue;
+            }
             switch (command.type)
             {
             case CMD_LOGIN:
@@ -25,13 +36,13 @@ void handleCommand(int socket_fd)
                 printf("Executing quit command.\n"); // 直接返回
                 return;
             case CMD_LS:
-                printf("Executing ls command.\n");
+                puts(resp.msg);
                 break;
             case CMD_CD:
-                printf("Executing cd command with argument: %s \n", command.arg1);
+                strcpy(cmd_line, resp.pwd);
                 break;
             case CMD_PWD:
-                printf("Executing pwd command.\n");
+                puts(resp.pwd);
                 break;
             case CMD_REMOVE:
                 printf("Executing remove command with argument: %s\n", command.arg1);

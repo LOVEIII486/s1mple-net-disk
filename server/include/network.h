@@ -19,6 +19,7 @@ typedef struct client_s
     int port;            /**< 端口 */
     int socket_fd;           /**< 套接字文件描述符 */
     time_t last_active_time; /**< 最后活跃时间 */
+    char cur_path[256];
     UserInfo_t user_info;
 } Client_t;
 
