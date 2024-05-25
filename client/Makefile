@@ -23,7 +23,8 @@ OBJS := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
 # CC:指定C编译器 CFLAGS:C编译器选项
 CC := gcc
-CFLAGS := -Wall -g -pthread -I$(INCLUDE_DIR) -DOPENSSL_API_COMPAT=0x3000 -lssl -lcrypto
+CFLAGS := -Wall -g -pthread -I$(INCLUDE_DIR)
+DEFINES :=
 
 # 最终目标
 all: $(TARGET)
@@ -32,9 +33,10 @@ all: $(TARGET)
 # $@ 表示此规则目标文件
 # $^ 表示所有依赖文件
 $(TARGET) : $(OBJS)
-	$(CC) $(CFLAGS) $^ -o $@ $(LIBS)
+	$(CC) $(CFLAGS) $(DEFINES) $^ -o $@
 
 $(OBJ_DIR)/%.o : $(SRC_DIR)/%.c | $(OBJ_DIR)
+	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # 伪目标 clean rebuild
