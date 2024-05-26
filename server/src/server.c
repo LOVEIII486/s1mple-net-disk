@@ -17,7 +17,6 @@ int main(int argc, char *argv[])
     Server_t server; // 初始化服务器参数结构体
     initServer(&server, &config);
     MYSQL *conn = initDB(&config); // 初始化数据库连接
-    selectUsers(conn);
 
     // 创建线程池
     ThreadPool_t *pool = createThreadPool(config.thread_pool_size);

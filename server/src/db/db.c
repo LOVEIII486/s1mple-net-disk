@@ -1,11 +1,5 @@
 #include "db/db.h"
-
-void exitError(MYSQL *conn)
-{
-    fprintf(stderr, "%s\n", mysql_error(conn));
-    mysql_close(conn);
-    exit(1);
-}
+#include "logger.h"
 
 MYSQL *initDB(const ServerConfig_t *config)
 {
@@ -13,8 +7,9 @@ MYSQL *initDB(const ServerConfig_t *config)
 
     if (conn == NULL)
     {
-        fprintf(stderr, "mysql_init() failed\n");
-        exit(1);
+        PRINT_ERROR("initDB failed");
+        LOG_ERROR("MYSQL", "initDB failed");
+        exit(EXIT_FAILURE);
     }
 
     if (mysql_real_connect(conn, config->ip, config->mysql_user,
@@ -25,7 +20,8 @@ MYSQL *initDB(const ServerConfig_t *config)
     }
     else
     {
-        printf("connected to mysql\n");
+        PRINT_INFO("Connected to mysql: %s", config->mysql_db);
+        LOG_INFO("MYSQL", "Connected to mysql: %s", config->mysql_db);
     }
 
     return conn;
@@ -34,6 +30,14 @@ MYSQL *initDB(const ServerConfig_t *config)
 void closeDB(MYSQL *conn)
 {
     mysql_close(conn);
+}
+
+void exitError(MYSQL *conn)
+{
+    PRINT_ERROR(mysql_error(conn));
+    LOG_ERROR("MYSQL", "%s", mysql_error(conn));
+    mysql_close(conn);
+    exit(EXIT_FAILURE);
 }
 
 void insertUsers(MYSQL *conn)
@@ -69,14 +73,12 @@ void selectUsers(MYSQL *conn)
     MYSQL_ROW row;
     MYSQL_FIELD *fields = mysql_fetch_fields(result);
 
-    // Print column names
     for (int i = 0; i < num_fields; i++)
     {
         printf("%s ", fields[i].name);
     }
     printf("\n");
 
-    // Print rows
     while ((row = mysql_fetch_row(result)))
     {
         for (int i = 0; i < num_fields; i++)

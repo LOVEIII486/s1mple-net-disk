@@ -4,10 +4,18 @@
 #include "utils.h"
 #include <mysql/mysql.h>
 
+/**
+ * @brief 初始化数据库连接
+ * 
+ * @param config 服务器配置信息，用于设置数据库连接参数
+ * @return MYSQL* 返回一个指向MYSQL结构体的指针，表示成功创建的数据库连接
+ */
 MYSQL *initDB(const ServerConfig_t *config);
 void closeDB(MYSQL *conn);
-void insertUsers(MYSQL *conn);
 void exitError(MYSQL *conn);
+
+void insertUsers(MYSQL *conn);
+
 void selectUsers(MYSQL *conn);
 
 #endif /* __DB_H */
