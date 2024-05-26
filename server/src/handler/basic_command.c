@@ -284,7 +284,6 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli)
     puts(path);
     system(path);
 
-    sprintf(resp->resp, "rmdir %s successed!", cmd->arg1);
     resp->if_success = true;
     return 0;
 }
@@ -307,7 +306,6 @@ int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli)
     }
     strcpy(resp->pwd, cli->cur_path);
 
-    sprintf(resp->resp, "mkdir %s successed!", des_path);
     resp->if_success = true;
     return 0;
 }
