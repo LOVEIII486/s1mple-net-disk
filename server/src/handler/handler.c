@@ -1,7 +1,17 @@
 #include "handler/handler.h"
 #include "logger.h"
+#include "db/user_manager.h"
 
 #include <sys/socket.h>
+
+void recvuser(UserInfo_t *user, Client_t *cli)
+{
+    recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
+    PRINT_INFO("username = %s userpass = %s", user->name, user->password);
+    // 更新当前路径并创建对应目录
+    mkdir(user->name, 0777);
+    strcpy(cli->cur_path, user->name);
+}
 
 int handleCommand(ThreadPool_t *pool, Client_t *client)
 {
@@ -111,6 +121,8 @@ void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, Client
                     if (client_list->clients[n].socket_fd == -1)
                     {
                         acceptConnection(server, &client_list->clients[n]);
+                        UserInfo_t user;
+                        recvuser(&user, &client_list->clients[n]);
                         epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         break;
                     }

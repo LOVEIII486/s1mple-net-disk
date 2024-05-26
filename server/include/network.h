@@ -16,7 +16,7 @@ typedef struct client_s
     struct sockaddr_in addr; /**< socket地址 */
     socklen_t addr_len;      /**< socket地址长度 */
     char ip[16];             /**< ip地址 */
-    int port;            /**< 端口 */
+    int port;                /**< 端口 */
     int socket_fd;           /**< 套接字文件描述符 */
     time_t last_active_time; /**< 最后活跃时间 */
     char cur_path[256];
@@ -104,5 +104,7 @@ void updateActiveTime(Client_t *client);
 
 ssize_t sendAll(int sockfd, const void *buffer, size_t length, int flags);
 ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags);
+
+
 
 #endif /* __NETWORK_H */

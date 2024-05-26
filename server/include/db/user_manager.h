@@ -2,6 +2,7 @@
 #define __USER_MANAGER_H
 
 #include "utils.h"
+#include "network.h"
 
 typedef struct
 {
@@ -9,5 +10,7 @@ typedef struct
     char name[256];
     char password[256];
 } UserInfo_t;
+
+void recvuser(UserInfo_t *user, Client_t *cli);
 
 #endif /* __USER_MANAGER_H */

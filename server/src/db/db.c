@@ -42,20 +42,21 @@ void exitError(MYSQL *conn)
     exit(EXIT_FAILURE);
 }
 
-void insertUsers(MYSQL *conn)
+void insertUsers(MYSQL *conn, UserInfo_t *user)
 {
-    const char *queries[] = {
-        "INSERT INTO users (username, password_hash, salt, email) VALUES('alice', 'hash_of_alice_password', 'alice_salt', 'alice@example.com')",
-        "INSERT INTO users (username, password_hash, salt, email) VALUES('bob', 'hash_of_bob_password', 'bob_salt', 'bob@example.com')",
-        "INSERT INTO users (username, password_hash, salt, email) VALUES('charlie', 'hash_of_charlie_password', 'charlie_salt', 'charlie@example.com')"};
-
-    for (int i = 0; i < 3; i++)
+    char *queries;
+    char *salt;
+    generateSalt(salt, salt_len);
+    char std_salt[12];
+    sprintf(std_salt, "$6$%s$", salt);
+    char *encrypted = crypt(user->password, salt);
+    if (encrypted == NULL)
     {
-        if (mysql_query(conn, queries[i]))
-        {
-            exitError(conn);
-        }
+        perror("计算失败 \n");
+        return 0;
     }
+    sprintf(queries, "insert into user (username, password_hash, salt) values ( %s, %s, %s)", user->name, encrypted, salt);
+    mysql_query(conn, queries);
 }
 
 void selectUsers(MYSQL *conn)

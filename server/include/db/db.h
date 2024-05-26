@@ -3,6 +3,9 @@
 
 #include "utils.h"
 #include <mysql/mysql.h>
+#include "user_manager.h"
+
+#define salt_len 8
 
 /**
  * @brief 初始化数据库连接
@@ -14,7 +17,7 @@ MYSQL *initDB(const ServerConfig_t *config);
 void closeDB(MYSQL *conn);
 void exitError(MYSQL *conn);
 
-void insertUsers(MYSQL *conn);
+void insertUsers(MYSQL *conn, UserInfo_t *user);
 
 void selectUsers(MYSQL *conn);
 

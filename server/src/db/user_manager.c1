@@ -1,0 +1,29 @@
+#include "db/user_manager.h"
+#include <sys/random.h>
+
+void recvuser(UserInfo_t *user, Client_t *cli)
+{
+    recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
+    PRINT_INFO("username = %s userpass = %s", user->name, user->password);
+    // 更新当前路径并创建对应目录
+    mkdir(user->name, 0777);
+    strcpy(cli->cur_path, user->name);
+}
+void generateSalt(char *salt, size_t length)
+{
+    const char charset[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    size_t charsetSize = sizeof(charset) - 1;
+
+    unsigned char randBytes[length];
+    if (getrandom(randBytes, length, 0) == -1)
+    {
+        perror("getrandom");
+        exit(EXIT_FAILURE);
+    }
+
+    for (size_t i = 0; i < length; ++i)
+    {
+        salt[i] = charset[randBytes[i] % charsetSize];
+    }
+    salt[length] = '\0';
+}
