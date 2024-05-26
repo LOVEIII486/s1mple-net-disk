@@ -18,6 +18,9 @@ int signup(UserInfo_t *new_user)
         {
             strcpy(new_user->password, pass1);
             printf("注册成功！\n");
+            char c;
+            while ((c = getchar()) != '\n')
+                ;
             return 0;
         }
         else
@@ -35,6 +38,9 @@ int login(UserInfo_t *user)
     printf("请输入密码： \n");
     scanf("%50s", pass);
     strcpy(user->password, pass);
+    char c;
+    while ((c = getchar()) != '\n')
+        ;
     return 0;
 }
 
@@ -53,12 +59,12 @@ void authMenu(int socket_fd, UserInfo_t *user)
             recvAll(socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
             if (resp.if_success)
             {
-                printf("登录成功！");
+                printf("登录成功！\n");
                 break;
             }
             else
             {
-                printf("登录失败！");
+                printf("登录失败！\n");
                 continue;
             }
         }
@@ -70,12 +76,12 @@ void authMenu(int socket_fd, UserInfo_t *user)
             recvAll(socket_fd, &resp, sizeof(Response_t), 0);
             if (resp.if_success)
             {
-                printf("注册成功！");
+                printf("注册成功！\n");
                 continue;
             }
             else
             {
-                printf("注册失败！");
+                printf("注册失败！\n");
                 continue;
             }
         }

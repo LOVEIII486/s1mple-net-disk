@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
     UserInfo_t user;
     authMenu(socket_fd, &user);
 
-    handleCommand(socket_fd);
+    handleCommand(&user, socket_fd);
 
     closeClientTcp(socket_fd);
     PRINT_INFO("Bye!");
