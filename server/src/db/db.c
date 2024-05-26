@@ -1,6 +1,7 @@
 #include "db/db.h"
 #include "logger.h"
 
+
 MYSQL *initDB(const ServerConfig_t *config)
 {
     MYSQL *conn = mysql_init(NULL);
@@ -40,23 +41,6 @@ void exitError(MYSQL *conn)
     LOG_ERROR("MYSQL", "%s", mysql_error(conn));
     mysql_close(conn);
     exit(EXIT_FAILURE);
-}
-
-void insertUsers(MYSQL *conn, UserInfo_t *user)
-{
-    char *queries;
-    char *salt;
-    generateSalt(salt, salt_len);
-    char std_salt[12];
-    sprintf(std_salt, "$6$%s$", salt);
-    char *encrypted = crypt(user->password, salt);
-    if (encrypted == NULL)
-    {
-        perror("计算失败 \n");
-        return 0;
-    }
-    sprintf(queries, "insert into user (username, password_hash, salt) values ( %s, %s, %s)", user->name, encrypted, salt);
-    mysql_query(conn, queries);
 }
 
 void selectUsers(MYSQL *conn)

@@ -48,44 +48,44 @@ void authMenu(int socket_fd, UserInfo_t *user)
         if (choice == 1)
         {
             login(user);
-        }
-        else if (choice == 2)
-        {
-            signup(user);
-        }
-        else
-        {
-            printf("输入错误，请重新输入");
-            continue;
-        }
-        sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
-        Response_t resp;
-        recvAll(socket_fd, &resp, sizeof(Response_t), 0);
-        if (resp.if_success)
-        {
-            if (strcmp(resp.resp, "login"))
+            sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
+            Response_t resp;
+            recvAll(socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+            if (resp.if_success)
             {
                 printf("登录成功！");
                 break;
             }
-            else if (strcmp(resp.resp, "signup"))
+            else
+            {
+                printf("登录失败！");
+                continue;
+            }
+        }
+        else if (choice == 2)
+        {
+            signup(user);
+            sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
+            Response_t resp;
+            recvAll(socket_fd, &resp, sizeof(Response_t), 0);
+            if (resp.if_success)
             {
                 printf("注册成功！");
+                continue;
+            }
+            else
+            {
+                printf("注册失败！");
                 continue;
             }
         }
         else
         {
-            if (strcmp(resp.resp, "login"))
-            {
-                printf("登录失败！");
-                continue;
-            }
-            else if (strcmp(resp.resp, "signup"))
-            {
-                printf("注册失败！");
-                continue;
-            }
+            printf("输入错误，请重新输入\n");
+            char c;
+            while ((c = getchar()) != '\n')
+                ;
+            continue;
         }
     }
 }
