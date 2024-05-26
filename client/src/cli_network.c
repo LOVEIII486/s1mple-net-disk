@@ -92,3 +92,31 @@ ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags)
 
     return total_received;
 }
+
+int connectTunnel(int socket_fd)
+{
+    struct sockaddr_in *tunnel_addr = CALLOC(struct sockaddr_in, 1);
+    recvAll(socket_fd, (void *)tunnel_addr, sizeof(struct sockaddr_in), 0);
+    int tunnel_fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (tunnel_fd < 0)
+    {
+        PRINT_ERROR("Tunnel creation failed");
+        exit(EXIT_FAILURE);
+    }
+
+    // 连接到服务器
+    if (connect(tunnel_fd, (struct sockaddr *)&tunnel_addr, sizeof(tunnel_addr)) < 0)
+    {
+        PRINT_ERROR("Connection to tunnel failed");
+        close(tunnel_fd);
+        exit(EXIT_FAILURE);
+    }
+
+    char tunnel_ip[INET_ADDRSTRLEN];
+    inet_ntop(AF_INET, &(tunnel_addr->sin_addr), tunnel_ip, INET_ADDRSTRLEN);
+    int tunnel_port = ntohs(tunnel_addr->sin_port);
+
+    PRINT_INFO("Connected to tunnel: %s:%d", tunnel_ip, tunnel_port);
+
+    return tunnel_fd;
+}

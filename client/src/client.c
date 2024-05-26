@@ -23,11 +23,13 @@ int main(int argc, char *argv[])
 #endif
 
     int socket_fd = initClientTcp(server_ip, server_port);
+    int tunnel_fd = connectTunnel(socket_fd);
 
     chdir("./storage");
 
     handleCommand(socket_fd);
 
+    closeClientTcp(tunnel_fd);  
     closeClientTcp(socket_fd);
     PRINT_INFO("Bye!");
 

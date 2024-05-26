@@ -10,4 +10,6 @@ void closeClientTcp(int socket_fd);
 ssize_t sendAll(int sockfd, const void *buffer, size_t length, int flags);
 ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags);
 
+int connectTunnel(int socket_fd);
+
 #endif /* __CLI_NETWORK_H */

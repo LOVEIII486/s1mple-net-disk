@@ -192,3 +192,8 @@ ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags)
 
     return total_received;
 }
+
+int createTunnel(Server_t *server, Client_t *client)
+{
+    
+}

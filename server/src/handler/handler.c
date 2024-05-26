@@ -111,6 +111,7 @@ void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, Client
                     if (client_list->clients[n].socket_fd == -1)
                     {
                         acceptConnection(server, &client_list->clients[n]);
+                        
                         epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         break;
                     }
