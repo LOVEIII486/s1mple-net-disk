@@ -10,6 +10,7 @@ typedef enum
     CMD_LOGIN,
     CMD_QUIT,
     CMD_LS,
+    CMD_LL,
     CMD_CD,
     CMD_PWD,
     CMD_REMOVE,

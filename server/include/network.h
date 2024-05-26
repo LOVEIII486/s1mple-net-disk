@@ -102,4 +102,7 @@ void closeConnection(Client_t *client);
  */
 void updateActiveTime(Client_t *client);
 
+ssize_t sendAll(int sockfd, const void *buffer, size_t length, int flags);
+ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags);
+
 #endif /* __NETWORK_H */

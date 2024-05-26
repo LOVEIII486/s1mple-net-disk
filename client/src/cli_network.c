@@ -38,3 +38,57 @@ void closeClientTcp(int socket_fd)
         PRINT_INFO("Closed client tcp");
     }
 }
+
+ssize_t sendAll(int sockfd, const void *buffer, size_t length, int flags)
+{
+    size_t total_sent = 0;
+    const char *buf = (const char *)buffer;
+
+    while (total_sent < length)
+    {
+        ssize_t bytes_sent = send(sockfd, buf + total_sent, length - total_sent, flags);
+        if (bytes_sent == -1)
+        {
+            if (errno == EINTR)
+            {
+                continue;
+            }
+            else
+            {
+                return -1;
+            }
+        }
+        total_sent += bytes_sent;
+    }
+
+    return total_sent;
+}
+
+ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags)
+{
+    size_t total_received = 0;
+    char *buf = (char *)buffer;
+
+    while (total_received < length)
+    {
+        ssize_t bytes_received = recv(sockfd, buf + total_received, length - total_received, flags);
+        if (bytes_received == -1)
+        {
+            if (errno == EINTR)
+            {
+                continue;
+            }
+            else
+            {
+                return -1;
+            }
+        }
+        else if (bytes_received == 0)
+        {
+            break; // 连接关闭
+        }
+        total_received += bytes_received;
+    }
+
+    return total_received;
+}

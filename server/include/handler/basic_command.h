@@ -9,10 +9,12 @@ typedef struct
 {
     bool if_success;
     char pwd[MAX_PATH_LEN];
-    char msg[512];
+    int resp_len;
+    char *resp;
 } Response_t;
 
 int lsCmd(Response_t *resp, Client_t *cli);
+int llCmd(Response_t *resp, Client_t *cli);
 
 /**
  * @brief 

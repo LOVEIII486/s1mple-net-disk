@@ -9,7 +9,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     Command_t *cmd = CALLOC(Command_t, 1); // 接收客户端发送的命令
     int bytes_received;
     // 设置MSG_NOSIGNAL避免客户端断开导致服务端结束，设置MSG_WAITALL确保完整接收到了指令结构体
-    bytes_received = recv(client->socket_fd, cmd, sizeof(Command_t), MSG_NOSIGNAL | MSG_WAITALL);
+    bytes_received = recvAll(client->socket_fd, cmd, sizeof(Command_t), MSG_NOSIGNAL);
     if (bytes_received < 0)
     {
         PRINT_ERROR("Error in recv");
@@ -27,9 +27,9 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     cmd->client_fd = client->socket_fd;
 
     PRINT_DEBUG("Received command from client: %s %s %s",
-               cmd->name, cmd->arg1, cmd->arg2);
+                cmd->name, cmd->arg1, cmd->arg2);
     LOG_DEBUG("Handler", "Received command from client: %s %s %s",
-             cmd->name, cmd->arg1, cmd->arg2);
+              cmd->name, cmd->arg1, cmd->arg2);
 
     if (cmd->type == CMD_DOWNLOAD)
     {
@@ -56,6 +56,9 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
         case CMD_LS:
             lsCmd(&resp, client);
             break;
+        case CMD_LL:
+            llCmd(&resp, client);
+            break;
         case CMD_CD:
             cdCmd(&resp, cmd->arg1, client);
             break;
@@ -76,7 +79,15 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
             resp.if_success = false;
             break;
         }
-        send(cmd->client_fd, &resp, sizeof(resp), 0);
+        // 分别发送response结构体的固定部分和可变大小部分
+        sendAll(cmd->client_fd, &resp, sizeof(resp) - sizeof(char *), 0);
+        sendAll(cmd->client_fd, resp.resp, resp.resp_len, 0);
+        // 发送完信息后记得释放可变长度的结构体成员
+        if (resp.resp != NULL)
+        {
+            free(resp.resp);
+            resp.resp = NULL;
+        }
     }
     return 0;
 }
