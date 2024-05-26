@@ -12,7 +12,9 @@ MYSQL *initDB(const ServerConfig_t *config)
         exit(EXIT_FAILURE);
     }
 
-    if (mysql_real_connect(conn, config->ip, config->mysql_user,
+    unsigned int timeout = 5; // 设置超时时间
+    mysql_options(conn, MYSQL_OPT_CONNECT_TIMEOUT, &timeout);
+    if (mysql_real_connect(conn, config->mysql_host, config->mysql_user,
                            config->mysql_password, config->mysql_db,
                            config->mysql_port, NULL, 0) == NULL)
     {
@@ -20,8 +22,8 @@ MYSQL *initDB(const ServerConfig_t *config)
     }
     else
     {
-        PRINT_INFO("Connected to mysql: %s", config->mysql_db);
-        LOG_INFO("MYSQL", "Connected to mysql: %s", config->mysql_db);
+        PRINT_INFO("Connected to mysql %s:%s", config->mysql_host, config->mysql_db);
+        LOG_INFO("MYSQL", "Connected to mysql %s:%s", config->mysql_host, config->mysql_db);
     }
 
     return conn;

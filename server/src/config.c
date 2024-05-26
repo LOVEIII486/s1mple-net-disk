@@ -9,7 +9,7 @@ int loadServerConfig(const char *file_path, ServerConfig_t *config)
     if (!file)
     {
         perror("Unable to open config file");
-        return -1;
+        exit(EXIT_FAILURE);
     }
 
     fseek(file, 0, SEEK_END);
@@ -28,7 +28,7 @@ int loadServerConfig(const char *file_path, ServerConfig_t *config)
     if (!doc)
     {
         fprintf(stderr, "Error parsing JSON\n");
-        return -1;
+        exit(EXIT_FAILURE);
     }
 
     yyjson_val *root = yyjson_doc_get_root(doc);
@@ -36,7 +36,7 @@ int loadServerConfig(const char *file_path, ServerConfig_t *config)
     {
         fprintf(stderr, "Invalid JSON format\n");
         yyjson_doc_free(doc);
-        return -1;
+        exit(EXIT_FAILURE);
     }
 
     yyjson_val *ip = yyjson_obj_get(root, "ip");
@@ -54,7 +54,7 @@ int loadServerConfig(const char *file_path, ServerConfig_t *config)
     {
         fprintf(stderr, "Invalid JSON format\n");
         yyjson_doc_free(doc);
-        return -1;
+        exit(EXIT_FAILURE);
     }
 
     strncpy(config->ip, yyjson_get_str(ip), sizeof(config->ip) - 1);
@@ -76,7 +76,7 @@ int loadServerConfig(const char *file_path, ServerConfig_t *config)
     {
         fprintf(stderr, "Invalid MySQL JSON format\n");
         yyjson_doc_free(doc);
-        return -1;
+        exit(EXIT_FAILURE);
     }
 
     strncpy(config->mysql_host, yyjson_get_str(mysql_host), sizeof(config->mysql_host) - 1);
