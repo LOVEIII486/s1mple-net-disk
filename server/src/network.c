@@ -123,6 +123,29 @@ int acceptConnection(Server_t *server, Client_t *client)
     return 0;
 }
 
+int acceptTunnelConnection(Tunnel_t *tunnel, Client_t *client)
+{
+    //client->addr_len = sizeof(client->addr);
+    client->tunnel_fd = accept(tunnel->socket_fd, (struct sockaddr *)&client->addr, &client->addr_len);
+    if (client->tunnel_fd == -1)
+    {
+        PRINT_ERROR("accept failed");
+        LOG_ERROR("acceptConnection", "accept failed");
+        return -1;
+    }
+
+    /* strcpy(client->ip, inet_ntoa(client->addr.sin_addr));
+    client->port = ntohs(client->addr.sin_port); */
+
+    client->last_active_time = time(NULL);
+
+    PRINT_INFO("Client connected to tunnel: %s:%d", client->ip, client->port);
+    LOG_INFO("Network", "Client connected to tunnel: %s:%d", client->ip, client->port);
+
+
+    return 0;
+}
+
 void closeConnection(Client_t *client)
 {
     close(client->socket_fd);

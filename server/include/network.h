@@ -24,6 +24,7 @@ typedef struct client_s
     char ip[16];             /**< ip地址 */
     int port;                /**< 端口 */
     int socket_fd;           /**< 套接字文件描述符 */
+    int tunnel_fd;           /**< 套接字文件描述符 */
     time_t last_active_time; /**< 最后活跃时间 */
     char cur_path[256];
     UserInfo_t user_info;
@@ -71,8 +72,7 @@ typedef struct
  *  @retval -1 加载失败
  *  @retval 0 成功
  */
-int
-initServer(Server_t *server, const ServerConfig_t *config);
+int initServer(Server_t *server, const ServerConfig_t *config);
 
 /**
  * @brief 初始化TCP连接
@@ -105,6 +105,7 @@ void freeClientList(ClientList_t *client_list);
  * @return int 返回 -1 连接失败
  */
 int acceptConnection(Server_t *server, Client_t *client);
+int acceptTunnelConnection(Tunnel_t *tunnel, Client_t *client);
 
 /**
  * @brief 关闭客户端连接

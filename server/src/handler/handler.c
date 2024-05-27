@@ -131,12 +131,16 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                         insertUsers(conn, &user);
                         inserthome(conn, &client_list->clients[n]);
 
-                        // 发送新的隧道连接，现在默认发送第一个隧道
+                        // 判断登录是否成功
                         Response_t resp;
                         memset(&resp, 0, sizeof(Response_t));
                         resp.if_success = true;
                         sendAll(client_list->clients[n].socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+                        
+                        // 发送新的隧道连接，现在默认发送第一个隧道
                         sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(cluster->tunnel[0]), 0);
+                        // 接收隧道连接
+                        acceptTunnelConnection(&cluster->tunnel[0], &client_list->clients[n]);
 
                         epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         break;
@@ -177,57 +181,5 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
             }
         }
 
-        struct epoll_event tunnel_events[5];
-        int tunnel_event_num = epoll_wait(tunnel_epoll_fd, tunnel_events, 5, 10);
-        for (int i = 0; i < tunnel_event_num; i++)
-        {
-            int tfd = tunnel_events[i].data.fd;
-            /* for (int i = 0; i < cluster->tunnel_count; i++)
-            {
-                // 隧道就绪
-                if (tfd == cluster->tunnel[i].socket_fd)
-                {
-                    for (int n = 0; n < server->max_connections; n++)
-                    {
-                        // 找到一个空的客户端结构体接收连接
-                        if (client_list->clients[n].socket_fd == -1)
-                        {
-                            acceptConnection(&cluster->tunnel[i], &client_list->clients[n]);
-                            break;
-                        }
-                    }
-                }
-            } */
-
-            // 隧道就绪，目前暂定只是用第一个隧道
-            if (tfd == cluster->tunnel[0].socket_fd)
-            {
-                for (int n = 0; n < server->max_connections; n++)
-                {
-                    // 找到一个空的客户端结构体接收连接
-                    if (client_list->clients[n].socket_fd == -1)
-                    {
-                        acceptConnection(&cluster->tunnel[i], &client_list->clients[n]);
-                        break;
-                    }
-                }
-            }
-            else // 说明有客户端的socket就绪
-            {
-                for (int n = 0; n < server->max_connections; n++)
-                {
-                    // 找到对应的客户端信息结构体
-                    if (tfd == client_list->clients[n].socket_fd)
-                    {
-                        if (handleCommand(pool, &client_list->clients[n], conn) != 0)
-                        {
-                            epollDel(epoll_fd, tfd);
-                            closeConnection(&client_list->clients[n]);
-                        }
-                        break;
-                    }
-                }
-            }
-        }
     }
 }
