@@ -119,9 +119,7 @@ int acceptConnection(Server_t *server, Client_t *client)
     PRINT_INFO("Client connected: %s:%d", client->ip, client->port);
     LOG_INFO("acceptConnection", "Client connected: %s:%d", client->ip, client->port);
 
-    // 更新当前路径并创建对应目录
-    mkdir("thb", 0777);
-    strcpy(client->cur_path, "thb");
+    //strcpy(client->cur_path, ".");
 
     return 0;
 }
@@ -193,7 +191,57 @@ ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags)
     return total_received;
 }
 
-int createTunnel(Server_t *server, Client_t *client)
+static int createTunnel(Tunnel_t *tunnel, const ServerConfig_t *config)
 {
-    
+    if (tunnel == NULL)
+    {
+        PRINT_ERROR("failed to create tunnel");
+        LOG_ERROR("Network", "failed to create tunnel");
+        return -1;
+    }
+
+    for (int i = 0; i < config->tunnel_count; i++)
+    {
+        strcpy(tunnel->ip, config->tunnels->ip);
+        tunnel->port = config->tunnels[i].port;
+
+        tunnel->addr.sin_family = AF_INET;
+        tunnel->addr.sin_addr.s_addr = inet_addr(config->tunnels->ip);
+        tunnel->addr.sin_port = htons(config->tunnels[i].port);
+        tunnel->addr_len = sizeof(tunnel->addr);
+
+        tunnel->socket_fd = -1;
+        tunnel->max_connections = config->max_connections;
+
+        tunnel->if_reuse = 1;
+
+        initTcpSocket(tunnel);
+    }
+
+    return 0;
+}
+
+ServerCluster_t *initServerCluster(const ServerConfig_t *config)
+{
+    ServerCluster_t *cluster = CALLOC(ServerCluster_t, 1);
+    initServer(&cluster->server, config);
+    initTcpSocket(&cluster->server);
+    // 申请指定数量的隧道内存空间
+    cluster->tunnel = CALLOC(Tunnel_t, config->tunnel_count);
+
+    createTunnel(cluster->tunnel, config);
+
+    return cluster;
+}
+
+void freeServerCluster(ServerCluster_t *cluster)
+{
+    // 释放隧道数组的内存
+    if (cluster->tunnel)
+    {
+        free(cluster->tunnel);
+    }
+
+    // 释放ServerCluster_t结构体的内存
+    free(cluster);
 }

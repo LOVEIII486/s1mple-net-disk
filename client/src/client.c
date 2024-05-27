@@ -24,16 +24,18 @@ int main(int argc, char *argv[])
 #endif
 
     int socket_fd = initClientTcp(server_ip, server_port);
-    int tunnel_fd = connectTunnel(socket_fd);
 
     chdir("./storage");
 
     UserInfo_t user;
-    authMenu(socket_fd, &user);
+    Tunnel_t tunnel;
+    authMenu(socket_fd, &user, &tunnel);
+
+    int tunnel_fd = initClientTcp(server_ip, "8081");
 
     handleCommand(&user, socket_fd);
 
-    closeClientTcp(tunnel_fd);  
+    closeClientTcp(tunnel_fd);
     closeClientTcp(socket_fd);
     PRINT_INFO("Bye!");
 

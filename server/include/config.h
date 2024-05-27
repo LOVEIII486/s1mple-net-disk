@@ -6,6 +6,7 @@
 #define MAX_LOG_FILES 10 /// 最大日志文件数
 #define USE_LWP_ID       /// 日志中使用轻量级线程ID
 #define MAX_PATH_LEN 256
+#define MAX_TUNNELS 10 /// 最大隧道数量
 
 /**
  * @brief 服务器配置信息结构体，用于存储服务器的配置信息。
@@ -20,11 +21,19 @@ typedef struct
     int task_queue_size;             /**< 服务器任务队列上限 */
     char log_path[MAX_PATH_LEN];     /**< 服务器日志存储路径 */
     char storage_path[MAX_PATH_LEN]; /**< 用户文件存储根路径 */
+
     char mysql_host[256];
     int mysql_port;
     char mysql_db[256];
     char mysql_user[256];
     char mysql_password[256];
+
+    int tunnel_count;
+    struct
+    {
+        char ip[16];
+        int port;
+    } tunnels[MAX_TUNNELS];
 } ServerConfig_t;
 
 /**

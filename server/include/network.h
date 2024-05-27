@@ -49,7 +49,18 @@ typedef struct server_s
     int socket_fd;           /**< 套接字文件描述符 */
     int max_connections;     /**< 最大连接数 */
     int if_reuse;            /**< 是否可重用端口 */
-} Server_t;
+} Server_t, Tunnel_t;
+
+/**
+ * @brief 服务器列表结构体
+ *  存储主服务器server及其他用于上传下载的服务器tunnel
+ */
+typedef struct
+{
+    Server_t server;
+    int tunnel_count;
+    Tunnel_t *tunnel;
+} ServerCluster_t;
 
 /**
  * @brief 初始化服务器信息结构体
@@ -60,7 +71,8 @@ typedef struct server_s
  *  @retval -1 加载失败
  *  @retval 0 成功
  */
-int initServer(Server_t *server, const ServerConfig_t *config);
+int
+initServer(Server_t *server, const ServerConfig_t *config);
 
 /**
  * @brief 初始化TCP连接
@@ -110,5 +122,7 @@ void updateActiveTime(Client_t *client);
 
 ssize_t sendAll(int sockfd, const void *buffer, size_t length, int flags);
 ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags);
+ServerCluster_t *initServerCluster(const ServerConfig_t *config);
+void freeServerCluster(ServerCluster_t *cluster);
 
 #endif /* __NETWORK_H */
