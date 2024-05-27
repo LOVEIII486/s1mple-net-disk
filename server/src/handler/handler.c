@@ -84,6 +84,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
         // 分别发送response结构体的固定部分和可变大小部分
         sendAll(cmd->client_fd, &resp, sizeof(resp) - sizeof(char *), 0);
         sendAll(cmd->client_fd, resp.resp, resp.resp_len, 0);
+        PRINT_INFO("resp = %d", resp.if_success);
         // 发送完信息后记得释放可变长度的结构体成员
         if (resp.resp != NULL)
         {

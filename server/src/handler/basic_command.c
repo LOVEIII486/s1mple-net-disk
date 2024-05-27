@@ -202,27 +202,8 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
     char *p_curr_path;
     char *p_cli_path;
 
-    // 判断路径是否存在
-    MYSQL_RES *result = NULL;
-    char sql[512] = {0};
-    sprintf(sql, "select * from files where file_path = '%s/%s'", cli->cur_path, dir_path);
-    result = excutesql(sql, conn);
-    if (result == NULL)
-    {
-        char *res = (char *)calloc(128, 1);
-        strcpy(res, "path is not exit!");
-        resp->resp = res;
-        return -1;
-    }
-
-    // 虽然路径存在但已经删除
-    MYSQL_ROW row;
-    row = mysql_fetch_row(result);
-    int is_del = atoi(row[9]);
-    if (is_del)
-        return -1;
-
     p_cli_path = strtok(dir_path, "/");
+    puts(p_cli_path);
     if (!strcmp(p_cli_path, ".."))
     {
         Stack *stack = stack_create();
@@ -271,6 +252,27 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
     }
     else
     {
+        // 判断路径是否存在
+        MYSQL_RES *result = NULL;
+        MYSQL_ROW row;
+        char sql[512] = {0};
+        sprintf(sql, "select is_del from files where file_path = '%s/%s'", cli->cur_path, dir_path);
+        puts(sql);
+        result = excutesql(sql, conn);
+        memset(&row, 0, sizeof(MYSQL_ROW));
+        row = mysql_fetch_row(result);
+        if (row == NULL)
+        {
+            char *res = (char *)calloc(128, 1);
+            strcpy(res, "path is not exit!");
+            resp->resp = res;
+            return -1;
+        }
+
+        // 虽然路径存在但已经删除
+        int is_del = atoi(row[0]); // row[10]是 is_del 暂时写死
+        if (is_del)
+            return -1;
         strcat(cli->cur_path, "/");
         strcat(cli->cur_path, dir_path);
         strcpy(resp->pwd, cli->cur_path);
