@@ -3,7 +3,7 @@
 
 #include <sys/socket.h>
 
-int handleCommand(ThreadPool_t *pool, Client_t *client)
+int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
 {
 
     Command_t *cmd = CALLOC(Command_t, 1); // 接收客户端发送的命令
@@ -34,11 +34,13 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     if (cmd->type == CMD_DOWNLOAD)
     {
         PRINT_INFO("sendfile to client");
+        //在此构造一个file_info结构体作为参数传入
         submitTask(pool, sendFile, (void *)cmd);
     }
     else if (cmd->type == CMD_UPLOAD)
     {
         PRINT_INFO("recvfile from client");
+        //在此构造一个file_info结构体作为参数传入
         submitTask(pool, recvFile, (void *)cmd);
     }
     else
@@ -54,25 +56,25 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
             closeConnection(client);
             break;
         case CMD_LS:
-            lsCmd(&resp, client);
+            lsCmd(&resp, client, conn);
             break;
         case CMD_LL:
             llCmd(&resp, client);
             break;
         case CMD_CD:
-            cdCmd(&resp, cmd->arg1, client);
+            cdCmd(&resp, cmd->arg1, client, conn);
             break;
         case CMD_PWD:
             pwdCmd(&resp, client);
             break;
         case CMD_REMOVE:
-            removeCmd(&resp, cmd, client);
+            removeCmd(&resp, cmd, client, conn);
             break;
         case CMD_MV:
             printf("Executing mv command with argument: %s\n", cmd->arg1);
             break;
         case CMD_MKDIR:
-            mkdirCmd(&resp, cmd->arg1, client);
+            mkdirCmd(&resp, cmd->arg1, client, conn);
             break;
         default:
             PRINT_INFO("invalid command, how can client send that?!");
@@ -122,7 +124,9 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
 
                         UserInfo_t user;
                         recvuser(&user, &client_list->clients[n]);
-                        // insertUsers(conn, &user);
+                        memcpy(&client_list->clients[n].user_info, &user, sizeof(UserInfo_t));
+                        insertUsers(conn, &user);
+                        inserthome(conn, &client_list->clients[n]);
 
                         Response_t resp;
                         memset(&resp, 0, sizeof(Response_t));
@@ -158,7 +162,7 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     // 找到对应的客户端信息结构体
                     if (cfd == client_list->clients[n].socket_fd)
                     {
-                        if (handleCommand(pool, &client_list->clients[n]) != 0)
+                        if (handleCommand(pool, &client_list->clients[n], conn) != 0)
                         {
                             epollDel(epoll_fd, cfd);
                             closeConnection(&client_list->clients[n]);
