@@ -2,6 +2,7 @@
 #define __DB_H
 
 #include "utils.h"
+#include "network.h"
 #include <mysql/mysql.h>
 
 /**
@@ -13,8 +14,9 @@
 MYSQL *initDB(const ServerConfig_t *config);
 void closeDB(MYSQL *conn);
 void exitError(MYSQL *conn);
+void recvuser(UserInfo_t *user, Client_t *cli);
 
-void insertUsers(MYSQL *conn);
+void insertUsers(MYSQL *conn, UserInfo_t *user);
 
 void selectUsers(MYSQL *conn);
 

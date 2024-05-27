@@ -1,6 +1,7 @@
 #include "db/db.h"
 #include "logger.h"
 
+
 MYSQL *initDB(const ServerConfig_t *config)
 {
     MYSQL *conn = mysql_init(NULL);
@@ -40,22 +41,6 @@ void exitError(MYSQL *conn)
     LOG_ERROR("MYSQL", "%s", mysql_error(conn));
     mysql_close(conn);
     exit(EXIT_FAILURE);
-}
-
-void insertUsers(MYSQL *conn)
-{
-    const char *queries[] = {
-        "INSERT INTO users (username, password_hash, salt, email) VALUES('alice', 'hash_of_alice_password', 'alice_salt', 'alice@example.com')",
-        "INSERT INTO users (username, password_hash, salt, email) VALUES('bob', 'hash_of_bob_password', 'bob_salt', 'bob@example.com')",
-        "INSERT INTO users (username, password_hash, salt, email) VALUES('charlie', 'hash_of_charlie_password', 'charlie_salt', 'charlie@example.com')"};
-
-    for (int i = 0; i < 3; i++)
-    {
-        if (mysql_query(conn, queries[i]))
-        {
-            exitError(conn);
-        }
-    }
 }
 
 void selectUsers(MYSQL *conn)

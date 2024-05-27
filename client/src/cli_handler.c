@@ -2,9 +2,10 @@
 #include "cli_network.h"
 #include <sys/socket.h>
 
-void handleCommand(int socket_fd)
+void handleCommand(UserInfo_t *user , int socket_fd)
 {
     char cmd_line[512] = {0};
+    strcpy(cmd_line, user->name);
     int len = sizeof(cmd_line);
     while (1)
     {

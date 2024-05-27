@@ -2,10 +2,16 @@
 #define __NETWORK_H
 
 #include "utils.h"
-#include "db/user_manager.h"
 #include <sys/socket.h> // 套接字 API
 #include <netinet/in.h> // Internet 地址族
 #include <arpa/inet.h>  // 定义 inet_addr
+
+typedef struct
+{
+    char pwd[MAX_PATH_LEN];
+    char name[256];
+    char password[256];
+} UserInfo_t;
 
 /**
  * @brief 客户端信息结构体
@@ -16,7 +22,7 @@ typedef struct client_s
     struct sockaddr_in addr; /**< socket地址 */
     socklen_t addr_len;      /**< socket地址长度 */
     char ip[16];             /**< ip地址 */
-    int port;            /**< 端口 */
+    int port;                /**< 端口 */
     int socket_fd;           /**< 套接字文件描述符 */
     time_t last_active_time; /**< 最后活跃时间 */
     char cur_path[256];

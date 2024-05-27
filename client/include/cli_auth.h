@@ -1,5 +1,5 @@
-#ifndef __USER_MANAGER_H
-#define __USER_MANAGER_H
+#ifndef __CLI_AUTH_H
+#define __CLI_AUTH_H
 
 #include "utils.h"
 
@@ -10,4 +10,6 @@ typedef struct
     char password[256];
 } UserInfo_t;
 
-#endif /* __USER_MANAGER_H */
+void authMenu(int socket_fd, UserInfo_t *user);
+
+#endif /* __CLI_AUTH_H */

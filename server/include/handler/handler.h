@@ -8,10 +8,10 @@
 #include "handler/transfile.h"
 #include "handler/epoll.h"
 #include "handler/basic_command.h"
-
-
+#include "db/db.h"
+#include "db/user.h"
 
 int handleCommand(ThreadPool_t *pool, Client_t *client);
-void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, ClientList_t *client_list);
+void handleEpollEvent(int epoll_fd, MYSQL *conn, ThreadPool_t *pool, Server_t *server, ClientList_t *client_list);
 
 #endif /* __HANDLE_H */

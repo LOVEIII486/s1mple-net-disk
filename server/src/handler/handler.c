@@ -92,7 +92,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client)
     return 0;
 }
 
-void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, ClientList_t *client_list)
+void handleEpollEvent(int epoll_fd, MYSQL *conn, ThreadPool_t *pool, Server_t *server, ClientList_t *client_list)
 {
     epollAdd(epoll_fd, server->socket_fd);
     epollAdd(epoll_fd, STDIN_FILENO);
@@ -111,7 +111,16 @@ void handleEpollEvent(int epoll_fd, ThreadPool_t *pool, Server_t *server, Client
                     if (client_list->clients[n].socket_fd == -1)
                     {
                         acceptConnection(server, &client_list->clients[n]);
-                        
+
+                        UserInfo_t user;
+                        recvuser(&user, &client_list->clients[n]);
+                        insertUsers(conn, &user);
+
+                        Response_t resp;
+                        memset(&resp, 0, sizeof(Response_t));
+                        resp.if_success = true;
+                        sendAll(client_list->clients[n].socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+
                         epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         break;
                     }

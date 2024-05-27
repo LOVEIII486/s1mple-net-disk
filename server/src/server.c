@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
 
     // 服务端开始处理新的连接
     int epoll_fd = epoll_create(1);
-    handleEpollEvent(epoll_fd, pool, &server, client_list);
+    handleEpollEvent(epoll_fd, conn, pool, &server, client_list);
 
     closeDB(conn);               // 关闭数据库
     freeClientList(client_list); // 释放客户端列表结构体

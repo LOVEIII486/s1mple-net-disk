@@ -3,6 +3,7 @@
 #include "cli_network.h"
 #include "cli_transfile.h"
 #include "cli_handler.h"
+#include "cli_auth.h"
 
 #define TEST
 
@@ -27,7 +28,10 @@ int main(int argc, char *argv[])
 
     chdir("./storage");
 
-    handleCommand(socket_fd);
+    UserInfo_t user;
+    authMenu(socket_fd, &user);
+
+    handleCommand(&user, socket_fd);
 
     closeClientTcp(tunnel_fd);  
     closeClientTcp(socket_fd);

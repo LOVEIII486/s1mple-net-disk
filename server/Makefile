@@ -30,7 +30,7 @@ CFLAGS := -Wall -g -I$(INCLUDE_DIR)
 DEFINES :=
 
 # 链接选项，添加mysql和yyjson库
-LIBS := -L$(LIB_DIR) -pthread -lmysqlclient -lyyjson -lcrypto
+LIBS := -L$(LIB_DIR) -pthread -lmysqlclient -lyyjson -lcrypto -lcrypt
 
 # 最终目标
 all: $(TARGET)
