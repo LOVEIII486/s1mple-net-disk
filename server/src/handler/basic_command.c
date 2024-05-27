@@ -201,9 +201,9 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
 {
     char *p_curr_path;
     char *p_cli_path;
-
-    p_cli_path = strtok(dir_path, "/");
-    puts(p_cli_path);
+    char str_cpy[256] = {0};
+    strcpy(str_cpy, dir_path);
+    p_cli_path = strtok(str_cpy, "/");
     if (!strcmp(p_cli_path, ".."))
     {
         Stack *stack = stack_create();
@@ -230,11 +230,13 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         char dest[256] = {0};
         while (1)
         {
+            prependString(dest, "/");
+            if (is_empty(stack))
+            {
+                break;
+            }
             char *tmp = stack_pop(stack);
             prependString(dest, tmp);
-            if (is_empty(stack))
-                break;
-            prependString(dest, "/");
         }
         stack_destroy(stack);
         strcpy(cli->cur_path, dest);
@@ -256,7 +258,7 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         MYSQL_RES *result = NULL;
         MYSQL_ROW row;
         char sql[512] = {0};
-        sprintf(sql, "select is_del from files where file_path = '%s/%s'", cli->cur_path, dir_path);
+        sprintf(sql, "select is_del from files where file_path = '%s%s/'", cli->cur_path, dir_path);
         puts(sql);
         result = excutesql(sql, conn);
         memset(&row, 0, sizeof(MYSQL_ROW));
@@ -270,11 +272,11 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         }
 
         // 虽然路径存在但已经删除
-        int is_del = atoi(row[0]); // row[10]是 is_del 暂时写死
+        int is_del = atoi(row[0]);
         if (is_del)
             return -1;
-        strcat(cli->cur_path, "/");
         strcat(cli->cur_path, dir_path);
+        strcat(cli->cur_path, "/");
         strcpy(resp->pwd, cli->cur_path);
     }
     // 做两次strtok是因为存的当前路径开头以“/”开头
@@ -334,7 +336,7 @@ int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
     printf("parent_id: %d\n", parent_id);
     // 获取文件路径
     char path[512] = {0};
-    sprintf(path, "%s/%s", cli->cur_path, dir_name);
+    sprintf(path, "%s%s/", cli->cur_path, dir_name);
 
     sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)",
             user_id, parent_id, dir_name, path, 1);
