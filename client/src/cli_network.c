@@ -1,7 +1,7 @@
 #include "cli_network.h"
 #include "utils.h"
 
-int initClientTcp(const char *server_ip, const char *server_port)
+int initClientTcp(const char *server_ip, int server_port)
 {
     struct sockaddr_in server_addr;
     int socket_fd;
@@ -14,7 +14,7 @@ int initClientTcp(const char *server_ip, const char *server_port)
     }
 
     server_addr.sin_family = AF_INET;
-    server_addr.sin_port = htons(atoi(server_port));
+    server_addr.sin_port = htons(server_port);
     server_addr.sin_addr.s_addr = inet_addr(server_ip);
 
     // 连接到服务器
@@ -25,7 +25,7 @@ int initClientTcp(const char *server_ip, const char *server_port)
         exit(EXIT_FAILURE);
     }
 
-    PRINT_INFO("Connected to server: %s:%s", server_ip, server_port);
+    PRINT_INFO("Connected to server: %s:%d", server_ip, server_port);
     return socket_fd;
 }
 
@@ -93,30 +93,10 @@ ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags)
     return total_received;
 }
 
-int connectTunnel(int socket_fd)
+int connectTunnel(int socket_fd, Tunnel_t *tunnel)
 {
-    struct sockaddr_in *tunnel_addr = CALLOC(struct sockaddr_in, 1);
-    recvAll(socket_fd, (void *)tunnel_addr, sizeof(struct sockaddr_in), 0);
-    int tunnel_fd = socket(AF_INET, SOCK_STREAM, 0);
-    if (tunnel_fd < 0)
-    {
-        PRINT_ERROR("Tunnel creation failed");
-        exit(EXIT_FAILURE);
-    }
-
-    // 连接到服务器
-    if (connect(tunnel_fd, (struct sockaddr *)&tunnel_addr, sizeof(tunnel_addr)) < 0)
-    {
-        PRINT_ERROR("Connection to tunnel failed");
-        close(tunnel_fd);
-        exit(EXIT_FAILURE);
-    }
-
-    char tunnel_ip[INET_ADDRSTRLEN];
-    inet_ntop(AF_INET, &(tunnel_addr->sin_addr), tunnel_ip, INET_ADDRSTRLEN);
-    int tunnel_port = ntohs(tunnel_addr->sin_port);
-
-    PRINT_INFO("Connected to tunnel: %s:%d", tunnel_ip, tunnel_port);
-
+    recvAll(socket_fd, tunnel, sizeof(Tunnel_t), 0);
+    int tunnel_fd = initClientTcp(tunnel->ip, tunnel->port);
+    PRINT_INFO("连接到服务器隧道 %s:%d", tunnel->ip, tunnel->port);
     return tunnel_fd;
 }

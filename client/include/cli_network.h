@@ -16,11 +16,12 @@ typedef struct
     int if_reuse;            /**< 是否可重用端口 */
 } Tunnel_t;
 
-int initClientTcp(const char *server_ip, const char *server_port);
+int initClientTcp(const char *server_ip, int server_port);
 void closeClientTcp(int socket_fd);
+
 ssize_t sendAll(int sockfd, const void *buffer, size_t length, int flags);
 ssize_t recvAll(int sockfd, void *buffer, size_t length, int flags);
 
-int connectTunnel(int socket_fd);
+int connectTunnel(int socket_fd, Tunnel_t *tunnel);
 
 #endif /* __CLI_NETWORK_H */

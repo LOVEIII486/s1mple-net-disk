@@ -34,13 +34,13 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     if (cmd->type == CMD_DOWNLOAD)
     {
         PRINT_INFO("sendfile to client");
-        //在此构造一个file_info结构体作为参数传入
+        // 在此构造一个file_info结构体作为参数传入
         submitTask(pool, sendFile, (void *)cmd);
     }
     else if (cmd->type == CMD_UPLOAD)
     {
         PRINT_INFO("recvfile from client");
-        //在此构造一个file_info结构体作为参数传入
+        // 在此构造一个file_info结构体作为参数传入
         submitTask(pool, recvFile, (void *)cmd);
     }
     else
@@ -84,7 +84,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
         // 分别发送response结构体的固定部分和可变大小部分
         sendAll(cmd->client_fd, &resp, sizeof(resp) - sizeof(char *), 0);
         sendAll(cmd->client_fd, resp.resp, resp.resp_len, 0);
-        PRINT_INFO("resp = %d", resp.if_success);
+        LOG_DEBUG("Handler", "resp.if_success = %d", resp.if_success);
         // 发送完信息后记得释放可变长度的结构体成员
         if (resp.resp != NULL)
         {
@@ -121,14 +121,17 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     // 找到一个空的客户端结构体接收连接
                     if (client_list->clients[n].socket_fd == -1)
                     {
+                        // 接收新连接
                         acceptConnection(server, &client_list->clients[n]);
 
+                        // 创建用户
                         UserInfo_t user;
                         recvuser(&user, &client_list->clients[n]);
                         memcpy(&client_list->clients[n].user_info, &user, sizeof(UserInfo_t));
                         insertUsers(conn, &user);
                         inserthome(conn, &client_list->clients[n]);
 
+                        // 发送新的隧道连接，现在默认发送第一个隧道
                         Response_t resp;
                         memset(&resp, 0, sizeof(Response_t));
                         resp.if_success = true;
@@ -179,7 +182,7 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
         for (int i = 0; i < tunnel_event_num; i++)
         {
             int tfd = tunnel_events[i].data.fd;
-            for (int i = 0; i < cluster->tunnel_count; i++)
+            /* for (int i = 0; i < cluster->tunnel_count; i++)
             {
                 // 隧道就绪
                 if (tfd == cluster->tunnel[i].socket_fd)
@@ -192,6 +195,36 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                             acceptConnection(&cluster->tunnel[i], &client_list->clients[n]);
                             break;
                         }
+                    }
+                }
+            } */
+
+            // 隧道就绪，目前暂定只是用第一个隧道
+            if (tfd == cluster->tunnel[0].socket_fd)
+            {
+                for (int n = 0; n < server->max_connections; n++)
+                {
+                    // 找到一个空的客户端结构体接收连接
+                    if (client_list->clients[n].socket_fd == -1)
+                    {
+                        acceptConnection(&cluster->tunnel[i], &client_list->clients[n]);
+                        break;
+                    }
+                }
+            }
+            else // 说明有客户端的socket就绪
+            {
+                for (int n = 0; n < server->max_connections; n++)
+                {
+                    // 找到对应的客户端信息结构体
+                    if (tfd == client_list->clients[n].socket_fd)
+                    {
+                        if (handleCommand(pool, &client_list->clients[n], conn) != 0)
+                        {
+                            epollDel(epoll_fd, tfd);
+                            closeConnection(&client_list->clients[n]);
+                        }
+                        break;
                     }
                 }
             }

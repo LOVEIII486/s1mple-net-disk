@@ -11,6 +11,6 @@ typedef struct
     char password[256];
 } UserInfo_t;
 
-void authMenu(int socket_fd, UserInfo_t *user, Tunnel_t *tunnel);
+void authMenu(int socket_fd, UserInfo_t *user);
 
 #endif /* __CLI_AUTH_H */

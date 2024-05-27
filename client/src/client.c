@@ -20,18 +20,18 @@ int main(int argc, char *argv[])
     const char *server_port = argv[2];
 #else
     const char *server_ip = "127.0.0.1";
-    const char *server_port = "8080";
+    int server_port = 8080;
 #endif
-
-    int socket_fd = initClientTcp(server_ip, server_port);
 
     chdir("./storage");
 
-    UserInfo_t user;
-    Tunnel_t tunnel;
-    authMenu(socket_fd, &user, &tunnel);
+    int socket_fd = initClientTcp(server_ip, server_port);
 
-    int tunnel_fd = initClientTcp(server_ip, "8081");
+    UserInfo_t user;
+    authMenu(socket_fd, &user);
+
+    Tunnel_t tunnel;
+    int tunnel_fd = connectTunnel(socket_fd, &tunnel);
 
     handleCommand(&user, socket_fd);
 

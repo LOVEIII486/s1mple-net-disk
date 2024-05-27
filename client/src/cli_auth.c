@@ -17,7 +17,7 @@ int signup(UserInfo_t *new_user)
         if (strcmp(pass1, pass2) == 0)
         {
             strcpy(new_user->password, pass1);
-            printf("注册成功！\n");
+            printf("正在验证身份请稍后...\n");
             char c;
             while ((c = getchar()) != '\n')
                 ;
@@ -44,7 +44,7 @@ int login(UserInfo_t *user)
     return 0;
 }
 
-void authMenu(int socket_fd, UserInfo_t *user,Tunnel_t*tunnel)
+void authMenu(int socket_fd, UserInfo_t *user)
 {
     while (1)
     {
@@ -54,6 +54,7 @@ void authMenu(int socket_fd, UserInfo_t *user,Tunnel_t*tunnel)
         if (choice == 1)
         {
             login(user);
+
             sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
             Response_t resp;
             recvAll(socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
@@ -71,6 +72,7 @@ void authMenu(int socket_fd, UserInfo_t *user,Tunnel_t*tunnel)
         else if (choice == 2)
         {
             signup(user);
+
             sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
             Response_t resp;
             recvAll(socket_fd, &resp, sizeof(Response_t), 0);
@@ -95,6 +97,5 @@ void authMenu(int socket_fd, UserInfo_t *user,Tunnel_t*tunnel)
         }
     }
 
-    recvAll(socket_fd, tunnel, sizeof(Tunnel_t), 0);
-    PRINT_INFO("%s:%d", tunnel->ip, tunnel->port);
+
 }
