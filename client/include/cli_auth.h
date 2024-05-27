@@ -2,6 +2,7 @@
 #define __CLI_AUTH_H
 
 #include "utils.h"
+#include "cli_network.h"
 
 typedef struct
 {
@@ -10,6 +11,6 @@ typedef struct
     char password[256];
 } UserInfo_t;
 
-void authMenu(int socket_fd, UserInfo_t *user);
+void authMenu(int socket_fd, UserInfo_t *user, Tunnel_t *tunnel);
 
 #endif /* __CLI_AUTH_H */

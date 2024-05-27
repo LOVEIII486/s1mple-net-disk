@@ -94,10 +94,18 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     return 0;
 }
 
-void handleEpollEvent(int epoll_fd, MYSQL *conn, ThreadPool_t *pool, Server_t *server, ClientList_t *client_list)
+void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *client_list, MYSQL *conn, ThreadPool_t *pool)
 {
+    int epoll_fd = epoll_create(1);
     epollAdd(epoll_fd, server->socket_fd);
     epollAdd(epoll_fd, STDIN_FILENO);
+
+    int tunnel_epoll_fd = epoll_create(1);
+    for (int i = 0; i < cluster->tunnel_count; i++)
+    {
+        epollAdd(tunnel_epoll_fd, cluster->tunnel->socket_fd);
+    }
+
     while (1)
     {
         struct epoll_event events[5];
@@ -124,6 +132,7 @@ void handleEpollEvent(int epoll_fd, MYSQL *conn, ThreadPool_t *pool, Server_t *s
                         memset(&resp, 0, sizeof(Response_t));
                         resp.if_success = true;
                         sendAll(client_list->clients[n].socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+                        sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(cluster->tunnel[0]), 0);
 
                         epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         break;
@@ -159,6 +168,29 @@ void handleEpollEvent(int epoll_fd, MYSQL *conn, ThreadPool_t *pool, Server_t *s
                             closeConnection(&client_list->clients[n]);
                         }
                         break;
+                    }
+                }
+            }
+        }
+
+        struct epoll_event tunnel_events[5];
+        int tunnel_event_num = epoll_wait(tunnel_epoll_fd, tunnel_events, 5, 10);
+        for (int i = 0; i < tunnel_event_num; i++)
+        {
+            int tfd = tunnel_events[i].data.fd;
+            for (int i = 0; i < cluster->tunnel_count; i++)
+            {
+                // 隧道就绪
+                if (tfd == cluster->tunnel[i].socket_fd)
+                {
+                    for (int n = 0; n < server->max_connections; n++)
+                    {
+                        // 找到一个空的客户端结构体接收连接
+                        if (client_list->clients[n].socket_fd == -1)
+                        {
+                            acceptConnection(&cluster->tunnel[i], &client_list->clients[n]);
+                            break;
+                        }
                     }
                 }
             }

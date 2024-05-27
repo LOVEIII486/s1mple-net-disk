@@ -44,7 +44,7 @@ int login(UserInfo_t *user)
     return 0;
 }
 
-void authMenu(int socket_fd, UserInfo_t *user)
+void authMenu(int socket_fd, UserInfo_t *user,Tunnel_t*tunnel)
 {
     while (1)
     {
@@ -94,4 +94,7 @@ void authMenu(int socket_fd, UserInfo_t *user)
             continue;
         }
     }
+
+    recvAll(socket_fd, tunnel, sizeof(Tunnel_t), 0);
+    PRINT_INFO("%s:%d", tunnel->ip, tunnel->port);
 }

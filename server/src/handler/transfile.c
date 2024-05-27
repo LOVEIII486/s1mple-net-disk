@@ -39,14 +39,14 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     return 0;
 }
 
-void clientUploadFile(void *arg)
+int clientUploadFile(Client_t *client)
 {
-
+    return 0;
 }
 
-void clientDownloadFile(void *arg)
+int clientDownloadFile(void *arg)
 {
-
+    return 0;
 }
 
 
@@ -56,7 +56,7 @@ void recvFile(void *arg)
     ssize_t bytes_received, bytes_written;
     FileInfo_t file_info;
     Command_t *cmd = (Command_t *)arg;
-    
+
     bytes_received = recv(cmd->client_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
     if (bytes_received != sizeof(FileInfo_t))
     {
