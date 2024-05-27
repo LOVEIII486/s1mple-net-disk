@@ -5,7 +5,7 @@
 void handleCommand(UserInfo_t *user , int socket_fd)
 {
     char cmd_line[512] = {0};
-    strcpy(cmd_line, user->name);
+    strcpy(cmd_line, "/");
     int len = sizeof(cmd_line);
     while (1)
     {

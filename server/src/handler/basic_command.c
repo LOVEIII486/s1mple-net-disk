@@ -201,28 +201,9 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
 {
     char *p_curr_path;
     char *p_cli_path;
-
-    // 判断路径是否存在
-    MYSQL_RES *result = NULL;
-    char sql[512] = {0};
-    sprintf(sql, "select * from files where file_path = '%s/%s'", cli->cur_path, dir_path);
-    result = excutesql(sql, conn);
-    if (result == NULL)
-    {
-        char *res = (char *)calloc(128, 1);
-        strcpy(res, "path is not exit!");
-        resp->resp = res;
-        return -1;
-    }
-
-    // 虽然路径存在但已经删除
-    MYSQL_ROW row;
-    row = mysql_fetch_row(result);
-    int is_del = atoi(row[9]);
-    if (is_del)
-        return -1;
-
-    p_cli_path = strtok(dir_path, "/");
+    char str_cpy[256] = {0};
+    strcpy(str_cpy, dir_path);
+    p_cli_path = strtok(str_cpy, "/");
     if (!strcmp(p_cli_path, ".."))
     {
         Stack *stack = stack_create();
@@ -249,11 +230,13 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         char dest[256] = {0};
         while (1)
         {
+            prependString(dest, "/");
+            if (is_empty(stack))
+            {
+                break;
+            }
             char *tmp = stack_pop(stack);
             prependString(dest, tmp);
-            if (is_empty(stack))
-                break;
-            prependString(dest, "/");
         }
         stack_destroy(stack);
         strcpy(cli->cur_path, dest);
@@ -271,8 +254,29 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
     }
     else
     {
-        strcat(cli->cur_path, "/");
+        // 判断路径是否存在
+        MYSQL_RES *result = NULL;
+        MYSQL_ROW row;
+        char sql[512] = {0};
+        sprintf(sql, "select is_del from files where file_path = '%s%s/'", cli->cur_path, dir_path);
+        puts(sql);
+        result = excutesql(sql, conn);
+        memset(&row, 0, sizeof(MYSQL_ROW));
+        row = mysql_fetch_row(result);
+        if (row == NULL)
+        {
+            char *res = (char *)calloc(128, 1);
+            strcpy(res, "path is not exit!");
+            resp->resp = res;
+            return -1;
+        }
+
+        // 虽然路径存在但已经删除
+        int is_del = atoi(row[0]);
+        if (is_del)
+            return -1;
         strcat(cli->cur_path, dir_path);
+        strcat(cli->cur_path, "/");
         strcpy(resp->pwd, cli->cur_path);
     }
     // 做两次strtok是因为存的当前路径开头以“/”开头
@@ -311,21 +315,6 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
 
 int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
 {
-    // mode_t mode = 0777;
-
-    // char des_path[256];
-    // // 错误处理
-    // strcpy(des_path, cli->cur_path);
-    // // 错误处理
-    // strcat(des_path, "/");
-    // strcat(des_path, dir_name);
-    // if (mkdir(des_path, mode) == -1)
-    // {
-    //     PRINT_ERROR("mkdir");
-    //     // strcpy(resp->msg, "dir is already exited!");
-    //     return -1;
-    // }
-    // strcpy(resp->pwd, cli->cur_path);
     char sql_select[512] = {0};
     char sql_insert[1024] = {0};
     MYSQL_RES *result = NULL;
@@ -347,7 +336,7 @@ int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
     printf("parent_id: %d\n", parent_id);
     // 获取文件路径
     char path[512] = {0};
-    sprintf(path, "%s/%s", cli->cur_path, dir_name);
+    sprintf(path, "%s%s/", cli->cur_path, dir_name);
 
     sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)",
             user_id, parent_id, dir_name, path, 1);

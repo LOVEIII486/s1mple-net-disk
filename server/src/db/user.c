@@ -8,7 +8,7 @@ void recvuser(UserInfo_t *user, Client_t *cli)
     recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
     PRINT_INFO("username = %s userpass = %s", user->name, user->password);
     // 更新当前路径并创建对应目录
-    strcpy(cli->cur_path, user->name);
+    strcpy(cli->cur_path, "/");
 }
 
 void inserthome(MYSQL *conn, Client_t *cli)
@@ -18,23 +18,26 @@ void inserthome(MYSQL *conn, Client_t *cli)
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
 
-    //拿到user_id
+    // 拿到user_id
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
 
-    //判断路径是否存在
+    // 判断路径是否存在
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select * from files where file_path = '%s'", cli->user_info.name);
+    sprintf(sql_select, "select * from files where user_id = %d", user_id);
+
     result = excutesql(sql_select, conn);
-    if(result != NULL)
+    memset(&row, 0, sizeof(MYSQL_ROW));
+    row = mysql_fetch_row(result);
+    if (row != NULL)
     {
-        return ;
+        return;
     }
 
-    sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)", 
-    user_id, -1, cli->user_info.name, cli->user_info.name, 1);
+    sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '/', %d)",
+            user_id, -1, cli->user_info.name, 1);
     excutesql(sql_insert, conn);
 }
 
@@ -71,6 +74,5 @@ void insertUsers(MYSQL *conn, UserInfo_t *user)
         return;
     }
     sprintf(queries, "insert into users (username, password_hash, salt) values ( '%.50s', '%s', '%s' )", user->name, encrypted, std_salt);
-    PRINT_INFO("queries = %s", queries);
     mysql_query(conn, queries);
 }
