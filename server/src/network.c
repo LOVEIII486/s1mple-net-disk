@@ -119,9 +119,6 @@ int acceptConnection(Server_t *server, Client_t *client)
     PRINT_INFO("Client connected: %s:%d", client->ip, client->port);
     LOG_INFO("acceptConnection", "Client connected: %s:%d", client->ip, client->port);
 
-    // 更新当前路径并创建对应目录
-    mkdir("thb", 0777);
-    strcpy(client->cur_path, "thb");
 
     return 0;
 }

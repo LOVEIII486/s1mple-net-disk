@@ -4,6 +4,7 @@
 #include "network.h"
 #include "utils.h"
 #include "handler/command.h"
+#include "db/db.h"
 
 typedef struct
 {
@@ -13,7 +14,7 @@ typedef struct
     char *resp;
 } Response_t;
 
-int lsCmd(Response_t *resp, Client_t *cli);
+int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
 int llCmd(Response_t *resp, Client_t *cli);
 
 /**
@@ -25,7 +26,7 @@ int llCmd(Response_t *resp, Client_t *cli);
  * @param cli 
  * @return int 
  */
-int cdCmd(Response_t *resp, char *dir_path, Client_t *cli);
+int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn);
 int pwdCmd(Response_t *resp, Client_t *cli);
 /**
  * @brief 
@@ -36,7 +37,7 @@ int pwdCmd(Response_t *resp, Client_t *cli);
  * @param cli 
  * @return int 
  */
-int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli);
-int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli);
+int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli,  MYSQL *conn);
+int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn);
 
 #endif /* __BASIC_COMMAND_H */

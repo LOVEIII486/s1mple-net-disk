@@ -56,48 +56,40 @@ static char *time_to_str(time_t mtime, char str[12])
     return str;
 }
 
-int lsCmd(Response_t *resp, Client_t *cli)
+int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 {
-    DIR *dirp = opendir(cli->cur_path);
-    if (dirp == NULL)
-    {
-        PRINT_ERROR("opendir");
-        return -1;
-    }
-
-    struct dirent *pdirent;
+    char sql_select[512] = {0};
     size_t capacity = 1024; // 初始容量，按需扩展
-    resp->resp = (char *)malloc(capacity);
+    resp->resp = (char *)calloc(1, capacity);
     if (resp->resp == NULL)
     {
-        PRINT_ERROR("malloc resp");
-        closedir(dirp);
+        PRINT_ERROR("calloc resp");
         return -1;
     }
-    resp->resp[0] = '\0'; // 初始化为空字符串
 
-    while ((pdirent = readdir(dirp)) != NULL)
+    // 获取父目录id
+    MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
+    sprintf(sql_select, "select file_id from files where file_path = '%s'", cli->cur_path);
+    result = excutesql(sql_select, conn);
+
+    row = mysql_fetch_row(result);
+    int parent_id = atoi(row[0]);
+
+    // 查询当前目录的所有文件
+    memset(sql_select, 0, sizeof(sql_select));
+    sprintf(sql_select, "select file_name from files where parent_id = %d", parent_id);
+    result = excutesql(sql_select, conn);
+
+    // 判空处理
+    if (result != NULL)
     {
-        if (strcmp(pdirent->d_name, ".") != 0 && strcmp(pdirent->d_name, "..") != 0)
+        while ((row = mysql_fetch_row(result)))
         {
-            size_t name_len = strlen(pdirent->d_name) + 1; // 包括一个制表符
-            if (strlen(resp->resp) + name_len >= capacity)
-            {
-                capacity *= 2;
-                resp->resp = (char *)realloc(resp->resp, capacity);
-                if (resp->resp == NULL)
-                {
-                    PRINT_ERROR("realloc resp");
-                    closedir(dirp);
-                    return -1;
-                }
-            }
-            strcat(resp->resp, pdirent->d_name);
+            strcat(resp->resp, row[0]);
             strcat(resp->resp, "\t");
         }
     }
-
-    closedir(dirp);
 
     resp->if_success = true;
     resp->resp_len = strlen(resp->resp); // 重新计算长度
@@ -205,11 +197,31 @@ int llCmd(Response_t *resp, Client_t *cli)
     return 0;
 }
 
-// 未做路径不存在情况的处理，因为现在的路径和后期数据库的路径可能处理方式不同
-int cdCmd(Response_t *resp, char *dir_path, Client_t *cli)
+int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
 {
     char *p_curr_path;
     char *p_cli_path;
+
+    // 判断路径是否存在
+    MYSQL_RES *result = NULL;
+    char sql[512] = {0};
+    sprintf(sql, "select * from files where file_path = '%s/%s'", cli->cur_path, dir_path);
+    result = excutesql(sql, conn);
+    if (result == NULL)
+    {
+        char *res = (char *)calloc(128, 1);
+        strcpy(res, "path is not exit!");
+        resp->resp = res;
+        return -1;
+    }
+
+    // 虽然路径存在但已经删除
+    MYSQL_ROW row;
+    row = mysql_fetch_row(result);
+    int is_del = atoi(row[9]);
+    if (is_del)
+        return -1;
+
     p_cli_path = strtok(dir_path, "/");
     if (!strcmp(p_cli_path, ".."))
     {
@@ -275,37 +287,72 @@ int pwdCmd(Response_t *resp, Client_t *cli)
     return 0;
 }
 
-int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli)
+int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
 {
-    char path[256] = "rmdir ";
-    strcat(path, cli->cur_path);
-    strcat(path, "/");
-    strcat(path, cmd->arg1);
-    puts(path);
-    system(path);
+    char sql_select[512] = {0};
+    char sql_update[512] = {0};
+    MYSQL_RES *result = NULL;
+
+    sprintf(sql_select, "select * from files where file_path = '%s'", cmd->arg1);
+    result = excutesql(sql_select, conn);
+    if (result == NULL)
+    {
+        char *res = (char *)calloc(128, 1);
+        strcpy(res, "path is not exit!");
+        resp->resp = res;
+        return 0;
+    }
+
+    sprintf(sql_update, "update files set is_del = 1 where file_path = '%s'", cmd->arg1);
 
     resp->if_success = true;
     return 0;
 }
 
-int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli)
+int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
 {
-    mode_t mode = 0777;
+    // mode_t mode = 0777;
 
-    char des_path[256];
-    // 错误处理
-    strcpy(des_path, cli->cur_path);
-    // 错误处理
-    strcat(des_path, "/");
-    strcat(des_path, dir_name);
-    if (mkdir(des_path, mode) == -1)
-    {
-        PRINT_ERROR("mkdir");
-        // strcpy(resp->msg, "dir is already exited!");
-        return -1;
-    }
-    strcpy(resp->pwd, cli->cur_path);
+    // char des_path[256];
+    // // 错误处理
+    // strcpy(des_path, cli->cur_path);
+    // // 错误处理
+    // strcat(des_path, "/");
+    // strcat(des_path, dir_name);
+    // if (mkdir(des_path, mode) == -1)
+    // {
+    //     PRINT_ERROR("mkdir");
+    //     // strcpy(resp->msg, "dir is already exited!");
+    //     return -1;
+    // }
+    // strcpy(resp->pwd, cli->cur_path);
+    char sql_select[512] = {0};
+    char sql_insert[1024] = {0};
+    MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
 
+    // 拿到user_id
+    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+    printf("user_id: %d\n", user_id);
+
+    // 拿到parent_id
+    memset(sql_select, 0, sizeof(sql_select));
+    sprintf(sql_select, "select file_id from files where file_path = '%s'", cli->cur_path);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int parent_id = atoi(row[0]);
+    printf("parent_id: %d\n", parent_id);
+    // 获取文件路径
+    char path[512] = {0};
+    sprintf(path, "%s/%s", cli->cur_path, dir_name);
+
+    sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)",
+            user_id, parent_id, dir_name, path, 1);
+    puts(sql_insert);
+    excutesql(sql_insert, conn);
     resp->if_success = true;
     return 0;
 }

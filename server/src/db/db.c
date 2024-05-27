@@ -1,7 +1,6 @@
 #include "db/db.h"
 #include "logger.h"
 
-
 MYSQL *initDB(const ServerConfig_t *config)
 {
     MYSQL *conn = mysql_init(NULL);
@@ -76,4 +75,16 @@ void selectUsers(MYSQL *conn)
     }
 
     mysql_free_result(result);
+}
+
+MYSQL_RES *excutesql(const char *sel, MYSQL *conn)
+{
+    MYSQL_RES *result;
+    if (mysql_query(conn, sel))
+    {
+        exitError(conn);
+        return NULL;
+    }
+    result = mysql_store_result(conn);
+    return result;
 }

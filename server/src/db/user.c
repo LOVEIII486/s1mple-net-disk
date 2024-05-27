@@ -8,8 +8,34 @@ void recvuser(UserInfo_t *user, Client_t *cli)
     recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
     PRINT_INFO("username = %s userpass = %s", user->name, user->password);
     // 更新当前路径并创建对应目录
-    mkdir(user->name, 0777);
     strcpy(cli->cur_path, user->name);
+}
+
+void inserthome(MYSQL *conn, Client_t *cli)
+{
+    char sql_select[512] = {0};
+    char sql_insert[1024] = {0};
+    MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
+
+    //拿到user_id
+    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+
+    //判断路径是否存在
+    memset(sql_select, 0, sizeof(sql_select));
+    sprintf(sql_select, "select * from files where file_path = '%s'", cli->user_info.name);
+    result = excutesql(sql_select, conn);
+    if(result != NULL)
+    {
+        return ;
+    }
+
+    sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)", 
+    user_id, -1, cli->user_info.name, cli->user_info.name, 1);
+    excutesql(sql_insert, conn);
 }
 
 void generateSalt(char *salt, size_t length)

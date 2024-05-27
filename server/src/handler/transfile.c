@@ -49,6 +49,8 @@ void clientDownloadFile(void *arg)
 
 }
 
+
+//在该函数中插入tranfiles_info信息
 void recvFile(void *arg)
 {
     ssize_t bytes_received, bytes_written;

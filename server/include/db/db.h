@@ -16,8 +16,7 @@ void closeDB(MYSQL *conn);
 void exitError(MYSQL *conn);
 void recvuser(UserInfo_t *user, Client_t *cli);
 
-void insertUsers(MYSQL *conn, UserInfo_t *user);
-
 void selectUsers(MYSQL *conn);
 
+MYSQL_RES *excutesql(const char *sel, MYSQL *conn);
 #endif /* __DB_H */
