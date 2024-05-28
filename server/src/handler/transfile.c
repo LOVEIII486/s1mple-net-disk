@@ -32,17 +32,45 @@ void clientUploadFile(void *arg)
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
     MYSQL *conn = threadConnectDB();
-    sprintf(sql_select, "select hash from files group by hash having hash = '%s'", file_info.md5);
+
+    // 获取用户id
+    sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
-    if (row != NULL)
+    int user_id = atoi(row[0]);
+
+    sprintf(sql_select, "select user_id, file_name, hash, is_del from files where hash = '%s'", file_info.md5);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    if (row == NULL)
     {
+        recvFile(&file_info, client->tunnel_fd);
         insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
     }
     else
     {
-        recvFile(&file_info, client->tunnel_fd);
-        insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+        while(row != NULL)
+        {
+            if(atoi(row[0]) == user_id && atoi(row[3]) == 0);
+            {
+                break;
+            }
+            if(atoi(row[0]) == user_id && atoi(row[3]) == 1)
+            {
+                //修改对应is_del
+                char sql_update[1024] = {0};
+                char path[512] = {0};
+                sprintf(path, "%s%s", client->cur_path, file_info.file_name);
+                sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, path);
+                result = excutesql(sql_select, conn);
+            }
+            row = mysql_fetch_row(result);
+        }
+        if(row == NULL)
+        {
+            insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+        }
+        
     }
     closeDB(conn);
     return;
