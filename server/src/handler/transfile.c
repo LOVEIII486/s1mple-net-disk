@@ -39,8 +39,10 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     return 0;
 }
 
-int clientUploadFile(Client_t *client)
+int clientUploadFile(void *arg)
 {
+    // Client_t *client = (Client_t *)arg;
+    // 这里要建立数据库连接还需要额外的传入config参数，如何使用一个arg传入？
     return 0;
 }
 
@@ -49,14 +51,12 @@ int clientDownloadFile(void *arg)
     return 0;
 }
 
-
-//在该函数中插入tranfiles_info信息
+// 在该函数中插入tranfiles_info信息
 void recvFile(void *arg)
 {
     ssize_t bytes_received, bytes_written;
     FileInfo_t file_info;
     Command_t *cmd = (Command_t *)arg;
-
     bytes_received = recv(cmd->client_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
     if (bytes_received != sizeof(FileInfo_t))
     {

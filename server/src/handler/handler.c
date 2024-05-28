@@ -2,6 +2,20 @@
 #include "logger.h"
 
 #include <sys/socket.h>
+#include <sys/time.h>
+
+static void set_socket_timeout(int sockfd, int timeout_sec, int timeout_usec)
+{
+    struct timeval timeout;
+    timeout.tv_sec = timeout_sec;
+    timeout.tv_usec = timeout_usec;
+
+    if (setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) < 0)
+    {
+        perror("setsockopt failed");
+        exit(EXIT_FAILURE);
+    }
+}
 
 int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
 {
@@ -49,11 +63,11 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
         memset(&resp, 0, sizeof(Response_t));
         switch (cmd->type)
         {
-        case CMD_LOGIN:
-            printf("Executing login command.\n");
-            break;
         case CMD_QUIT:
+            // PRINT_INFO("quit");
+            // sleep(1);
             closeConnection(client);
+            resp.if_success = true;
             break;
         case CMD_LS:
             lsCmd(&resp, client, conn);
@@ -95,6 +109,53 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     return 0;
 }
 
+int handleUser(Client_t *client, MYSQL *conn)
+{
+    Response_t resp;
+    memset(&resp, 0, sizeof(Response_t));
+
+    // 创建用户
+    UserInfo_t user;
+
+    // 超时断开
+    if (recvuser(&user, client) == -1)
+    {
+        resp.if_success = false;
+        sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+        return -1;
+    }
+
+    if (user.if_login)
+    {
+        int ret_auth = authUser(conn, &user);
+        // -1 验证失败：找不到对应用户、密码错误
+        if (ret_auth == -1 || ret_auth == -2)
+        {
+            resp.if_success = false;
+            sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+            return -1;
+        }
+    }
+    else
+    {
+        int ret_insert = insertUsers(conn, &user);
+        // -2 注册失败
+        if (ret_insert != 0)
+        {
+            resp.if_success = false;
+            sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+            return -2;
+        }
+        memcpy(&client->user_info, &user, sizeof(UserInfo_t));
+        inserthome(conn, client);
+    }
+
+    resp.if_success = true;
+    sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+
+    return 0;
+}
+
 void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *client_list, MYSQL *conn, ThreadPool_t *pool)
 {
     int epoll_fd = epoll_create(1);
@@ -123,26 +184,22 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     {
                         // 接收新连接
                         acceptConnection(server, &client_list->clients[n]);
+                        // 设置超时时间为15s
+                        set_socket_timeout(client_list->clients[n].socket_fd, 15, 0);
 
-                        // 创建用户
-                        UserInfo_t user;
-                        recvuser(&user, &client_list->clients[n]);
-                        memcpy(&client_list->clients[n].user_info, &user, sizeof(UserInfo_t));
-                        insertUsers(conn, &user);
-                        inserthome(conn, &client_list->clients[n]);
+                        if (handleUser(&client_list->clients[n], conn) == 0)
+                        {
+                            // 发送新的隧道连接，现在默认发送第一个隧道
+                            sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(Tunnel_t), 0);
+                            // 接收隧道连接
+                            acceptTunnelConnection(&cluster->tunnel[0], &client_list->clients[n]);
+                            epollAdd(epoll_fd, client_list->clients[n].socket_fd);
+                        }
+                        else
+                        {
+                            // closeConnection(&client_list->clients[n]);
+                        }
 
-                        // 判断登录是否成功
-                        Response_t resp;
-                        memset(&resp, 0, sizeof(Response_t));
-                        resp.if_success = true;
-                        sendAll(client_list->clients[n].socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
-                        
-                        // 发送新的隧道连接，现在默认发送第一个隧道
-                        sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(cluster->tunnel[0]), 0);
-                        // 接收隧道连接
-                        acceptTunnelConnection(&cluster->tunnel[0], &client_list->clients[n]);
-
-                        epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         break;
                     }
                 }
@@ -150,17 +207,29 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
             else if (cfd == STDIN_FILENO) // 接收服务端输入指令
             {
                 char input[256];
-                fgets(input, sizeof(input), stdin);
-                input[strcspn(input, "\n")] = '\0'; // 移除换行符
-                if (strcmp(input, "shutdown") == 0)
+                if (fgets(input, sizeof(input), stdin) != NULL)
                 {
-                    PRINT_INFO("Server shutting down...");
-                    LOG_INFO("Handler", "Server shutting down...");
-                    return;
+                    // 去除换行符
+                    size_t len = strlen(input);
+                    if (len > 0 && input[len - 1] == '\n')
+                    {
+                        input[len - 1] = '\0';
+                    }
+
+                    if (strcmp(input, "shutdown") == 0)
+                    {
+                        PRINT_INFO("Server shutting down...");
+                        LOG_INFO("Handler", "Server shutting down...");
+                        return;
+                    }
+                    else
+                    {
+                        PRINT_INFO("Invalid command! %s", input);
+                    }
                 }
                 else
                 {
-                    PRINT_INFO("Invalid command!");
+                    perror("Error reading input");
                 }
             }
             else // 说明有客户端的socket就绪
@@ -180,6 +249,5 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                 }
             }
         }
-
     }
 }

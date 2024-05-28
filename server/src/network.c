@@ -107,7 +107,7 @@ int acceptConnection(Server_t *server, Client_t *client)
     if (client->socket_fd == -1)
     {
         PRINT_ERROR("accept failed");
-        LOG_ERROR("acceptConnection", "accept failed");
+        LOG_ERROR("Network", "accept failed");
         return -1;
     }
 
@@ -117,7 +117,7 @@ int acceptConnection(Server_t *server, Client_t *client)
     client->last_active_time = time(NULL);
 
     PRINT_INFO("Client connected: %s:%d", client->ip, client->port);
-    LOG_INFO("acceptConnection", "Client connected: %s:%d", client->ip, client->port);
+    LOG_INFO("Network", "Client connected: %s:%d", client->ip, client->port);
 
 
     return 0;
@@ -130,7 +130,7 @@ int acceptTunnelConnection(Tunnel_t *tunnel, Client_t *client)
     if (client->tunnel_fd == -1)
     {
         PRINT_ERROR("accept failed");
-        LOG_ERROR("acceptConnection", "accept failed");
+        LOG_ERROR("Network", "accept failed");
         return -1;
     }
 
@@ -149,9 +149,11 @@ int acceptTunnelConnection(Tunnel_t *tunnel, Client_t *client)
 void closeConnection(Client_t *client)
 {
     close(client->socket_fd);
+    close(client->tunnel_fd);
     client->socket_fd = -1;
+    client->tunnel_fd = -1;
     PRINT_INFO("Close connection to %s:%d", client->ip, client->port);
-    LOG_INFO("closeConnection", "close connection to %s:%d", client->ip, client->port);
+    LOG_INFO("Network", "close connection to %s:%d", client->ip, client->port);
 }
 
 void updateActiveTime(Client_t *client)

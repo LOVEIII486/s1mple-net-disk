@@ -11,6 +11,7 @@ typedef struct
     char pwd[MAX_PATH_LEN];
     char name[256];
     char password[256];
+    bool if_login;
 } UserInfo_t;
 
 /**

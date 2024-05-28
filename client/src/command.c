@@ -70,7 +70,7 @@ bool isValidCommand(CommandType_t cmd_type)
 {
     switch (cmd_type)
     {
-    case CMD_LOGIN:    
+    //case CMD_LOGIN:
     case CMD_QUIT:
     case CMD_LS:
     case CMD_LL:

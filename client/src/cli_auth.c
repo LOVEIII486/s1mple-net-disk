@@ -4,6 +4,7 @@
 
 int signup(UserInfo_t *new_user)
 {
+    new_user->if_login = false;
     while (1)
     {
         printf("请输入用户名：\n");
@@ -32,6 +33,7 @@ int signup(UserInfo_t *new_user)
 
 int login(UserInfo_t *user)
 {
+    user->if_login = true;
     printf("请输入用户名：\n");
     scanf("%50s", user->name);
     char pass[51] = {0};
@@ -44,7 +46,7 @@ int login(UserInfo_t *user)
     return 0;
 }
 
-void authMenu(int socket_fd, UserInfo_t *user)
+int authMenu(int socket_fd, UserInfo_t *user)
 {
     while (1)
     {
@@ -66,7 +68,7 @@ void authMenu(int socket_fd, UserInfo_t *user)
             else
             {
                 printf("登录失败！\n");
-                continue;
+                return -1;
             }
         }
         else if (choice == 2)
@@ -75,16 +77,16 @@ void authMenu(int socket_fd, UserInfo_t *user)
 
             sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
             Response_t resp;
-            recvAll(socket_fd, &resp, sizeof(Response_t), 0);
+            recvAll(socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
             if (resp.if_success)
             {
                 printf("注册成功！\n");
-                continue;
+                break;
             }
             else
             {
                 printf("注册失败！\n");
-                continue;
+                return -2;
             }
         }
         else
@@ -96,6 +98,5 @@ void authMenu(int socket_fd, UserInfo_t *user)
             continue;
         }
     }
-
-
+    return 0;
 }

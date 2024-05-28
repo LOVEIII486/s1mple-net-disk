@@ -6,7 +6,11 @@
 #include <mysql/mysql.h>
 #include "db.h"
 
-void recvuser(UserInfo_t *user, Client_t *cli);
-void insertUsers(MYSQL *conn, UserInfo_t *user);
+int recvuser(UserInfo_t *user, Client_t *cli);
+
+int insertUsers(MYSQL *conn, UserInfo_t *user);
+
 void inserthome(MYSQL *conn, Client_t *cli);
+
+int authUser(MYSQL *conn, UserInfo_t *user);
 #endif /* __USER_H */
