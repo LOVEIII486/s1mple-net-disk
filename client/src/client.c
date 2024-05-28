@@ -17,7 +17,7 @@ int main(int argc, char *argv[])
         return 1;
     }
     const char *server_ip = argv[1];
-    const char *server_port = argv[2];
+    int server_port = atoi(argv[2]);
 #else
     const char *server_ip = "127.0.0.1";
     int server_port = 8080;
@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
     if (authMenu(socket_fd, &user) == 0)
     {
         tunnel_fd = connectTunnel(socket_fd, &tunnel);
-        handleCommand(&user, socket_fd);
+        handleCommand(&user, socket_fd, tunnel_fd);
     }
 
     closeClientTcp(socket_fd);

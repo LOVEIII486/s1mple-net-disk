@@ -16,7 +16,10 @@ typedef struct
     long offset; // 不知道为什么不能用off_t类型
 } FileInfo_t;
 
-void recvFile(void *arg);
+void clientUploadFile(void *arg);
+void clientDownloadFile(void *arg);
 
-void sendFile(FileInfo_t *file_info, int tunnel_fd, MYSQL *conn);
+void recvFile(FileInfo_t *file_info, int tunnel_fd);
+void sendFile(FileInfo_t *file_info, int tunnel_fd);
+
 #endif /* __TRANSFILE_H */

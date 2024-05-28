@@ -50,13 +50,13 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
         PRINT_INFO("sendfile to client");
         // 在此构造一个file_info结构体作为参数传入,传入client结构体而不是cmd结构体
         
-        // submitTask(pool, sendFile, (void *)client);
+        submitTask(pool, clientDownloadFile, (void *)client);
     }
     else if (cmd->type == CMD_UPLOAD)
     {
         PRINT_INFO("recvfile from client");
         // 在此构造一个file_info结构体作为参数传入
-        // submitTask(pool, recvFile, (void *)client);
+        submitTask(pool, clientUploadFile, (void *)client);
     }
     else
     {

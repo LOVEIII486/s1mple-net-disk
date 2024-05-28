@@ -1,4 +1,5 @@
 #include "cli_transfile.h"
+#include "get_hash.h"
 
 #include <sys/types.h>
 #include <sys/socket.h>
@@ -31,8 +32,9 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     file_info->file_size = file_stat.st_size;
     file_info->offset = 0;
     file_info->is_complete = false;
-    
-    memset(file_info->md5,0,sizeof(file_info->md5)); // 未来实现计算文件MD5
+
+    memset(file_info->md5, 0, sizeof(file_info->md5)); // 未来实现计算文件MD5
+    getHashMD5(file_path, file_info->md5);
 
     return 0;
 }
@@ -50,7 +52,7 @@ int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
     getFileInfo(fd, file_path, dest_path, &file_info);
 
     // 发送文件信息结构体
-    if (write(socket_fd, &file_info, sizeof(file_info)) != sizeof(file_info))
+    if (send(socket_fd, &file_info, sizeof(file_info), 0) != sizeof(file_info))
     {
         PRINT_ERROR("failed to send file info");
         close(fd);

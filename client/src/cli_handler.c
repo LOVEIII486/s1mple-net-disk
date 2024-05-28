@@ -2,7 +2,7 @@
 #include "cli_network.h"
 #include <sys/socket.h>
 
-void handleCommand(UserInfo_t *user, int socket_fd)
+void handleCommand(UserInfo_t *user, int socket_fd , int tunnel_fd)
 {
     char cmd_line[512] = {0};
     strcpy(cmd_line, "/");
@@ -22,19 +22,20 @@ void handleCommand(UserInfo_t *user, int socket_fd)
             continue;
         }
 
+        sendAll(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
+
         if (command.type == CMD_DOWNLOAD)
         {
-            downloadFile(socket_fd, command.arg2);
+            downloadFile(tunnel_fd, command.arg2);
         }
         else if (command.type == CMD_UPLOAD)
         {
-            uploadFile(socket_fd, command.arg1, command.arg2);
+            uploadFile(tunnel_fd, command.arg1, command.arg2);
         }
         else
         {
             Response_t resp;
             memset(&resp, 0, sizeof(Response_t));
-            sendAll(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
 
             if (recvAll(socket_fd, &resp, sizeof(resp) - sizeof(char *), 0) == 0)
             {

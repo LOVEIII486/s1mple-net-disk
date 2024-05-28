@@ -6,7 +6,6 @@
 #include "cli_transfile.h"
 #include "cli_auth.h"
 
-
 typedef struct
 {
     bool if_success;
@@ -17,6 +16,6 @@ typedef struct
 
 int epollAdd(int epoll_fd, int add_fd);
 int epollDel(int epoll_fd, int del_fd);
-void handleCommand(UserInfo_t *user , int socket_fd);
+void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd);
 
 #endif /* __CLI_HANDLER_H */

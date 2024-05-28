@@ -79,11 +79,11 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_name from files where parent_id = %d", parent_id);
+    sprintf(sql_select, "select file_name from files where parent_id = %d and is_del = 0", parent_id);
     result = excutesql(sql_select, conn);
 
-    //后期记得改成用row进行判空处理
-    // 判空处理
+    // 后期记得改成用row进行判空处理
+    //  判空处理
     if (result != NULL)
     {
         while ((row = mysql_fetch_row(result)))
@@ -298,19 +298,25 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     char sql_select[512] = {0};
     char sql_update[512] = {0};
     MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
 
-    sprintf(sql_select, "select * from files where file_path = '%s'", cmd->arg1);
+    sprintf(sql_select, "select file_id from files where file_name = '%s'", cmd->arg1);
+    puts(sql_select);
     result = excutesql(sql_select, conn);
-    if (result == NULL)
+    memset(&row, 0, sizeof(MYSQL_ROW));
+    row = mysql_fetch_row(result);
+    if (row == NULL)
     {
+
         char *res = (char *)calloc(128, 1);
         strcpy(res, "path is not exit!");
+        puts(res);
         resp->resp = res;
         return 0;
     }
 
-    sprintf(sql_update, "update files set is_del = 1 where file_path = '%s'", cmd->arg1);
-
+    sprintf(sql_update, "update files set is_del = 1 where file_name = '%s'", cmd->arg1);
+    excutesql(sql_update, conn);
     resp->if_success = true;
     return 0;
 }

@@ -23,7 +23,7 @@ OBJS := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
 # CC:指定C编译器 CFLAGS:C编译器选项
 CC := gcc
-CFLAGS := -Wall -g -pthread -I$(INCLUDE_DIR)
+CFLAGS := -Wall -g -pthread -I$(INCLUDE_DIR) 
 DEFINES :=
 
 # 最终目标
@@ -33,7 +33,7 @@ all: $(TARGET)
 # $@ 表示此规则目标文件
 # $^ 表示所有依赖文件
 $(TARGET) : $(OBJS)
-	$(CC) $(CFLAGS) $(DEFINES) $^ -o $@
+	$(CC) $(CFLAGS) $(DEFINES) $^ -o $@ -lcrypto -lcrypt
 
 $(OBJ_DIR)/%.o : $(SRC_DIR)/%.c | $(OBJ_DIR)
 	mkdir -p $(dir $@)
