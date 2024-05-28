@@ -59,6 +59,9 @@ static char *time_to_str(time_t mtime, char str[12])
 
 int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 {
+    char cur_path[256] = {0};
+    strcpy(cur_path, cli->cur_path);
+
     char sql_select[512] = {0};
     size_t capacity = 1024; // 初始容量，按需扩展
     resp->resp = (char *)calloc(1, capacity);
@@ -73,35 +76,47 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 获取用户id
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
     PRINT_DEBUG("sql = %s", sql_select);
+
+    //PRINT_DEBUG("before sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
     result = excutesql(sql_select, conn);
+    //PRINT_DEBUG("after sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
+
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
+    mysql_free_result(result);
 
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_id from files where file_path = '%s'", cli->cur_path);
+    sprintf(sql_select, "select file_id from files where file_path = '%s'", cur_path);
     result = excutesql(sql_select, conn);
+
     row = mysql_fetch_row(result);
     int parent_id = atoi(row[0]);
+    mysql_free_result(result);
 
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_name from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
     result = excutesql(sql_select, conn);
+    if (result == NULL)
+    {
+        exitError(conn);
+    }
 
     // 后期记得改成用row进行判空处理
     //  判空处理
-    if (result != NULL)
+    while ((row = mysql_fetch_row(result)))
     {
-        while ((row = mysql_fetch_row(result)))
-        {
-            strcat(resp->resp, row[0]);
-            strcat(resp->resp, "\t");
-        }
+        strcat(resp->resp, row[0]);
+        strcat(resp->resp, "\t");
     }
 
+    mysql_free_result(result);
     resp->if_success = true;
     resp->resp_len = strlen(resp->resp); // 重新计算长度
+
+    strcpy(cli->cur_path, cur_path);
+    //PRINT_INFO("clipath = %s", cli->cur_path);
 
     return 0;
 }

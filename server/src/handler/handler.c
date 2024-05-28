@@ -28,12 +28,14 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     {
         PRINT_ERROR("Error in recv");
         LOG_WARNING("handleCommand", "Error in recv");
+        free(cmd);
         return -1;
     }
     if (bytes_received == 0)
     {
         PRINT_INFO("Client disconnected");
         LOG_INFO("handleCommand", "Client disconnected");
+        free(cmd);
         return -1;
     }
 
@@ -106,6 +108,8 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
             resp.resp = NULL;
         }
     }
+
+    free(cmd);
     return 0;
 }
 
@@ -150,7 +154,7 @@ int handleUser(Client_t *client, MYSQL *conn)
         memcpy(&client->user_info, &user, sizeof(UserInfo_t));
         inserthome(conn, client);
     }
-    
+
     resp.if_success = true;
     sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
 

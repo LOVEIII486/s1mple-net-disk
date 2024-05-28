@@ -78,16 +78,33 @@ int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
     return 0;
 }
 
-int downloadFile(int socket_fd, const char *save_path)
+int downloadFile(int socket_fd, const char *file_path, const char *save_path)
 {
     ssize_t bytes_received, bytes_written;
 
     // 接收文件信息结构体
     FileInfo_t file_info;
+    memset(&file_info, 1, sizeof(FileInfo_t));
+    // 目前只能下载当前一级目录下的文件
+    strcpy(file_info.file_name, file_path);
+    file_info.offset = 0;
+
+    // 发送文件信息结构体
+    if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(FileInfo_t))
+    {
+        PRINT_ERROR("failed to send file info");
+        return -1;
+    }
+
     bytes_received = recv(socket_fd, &file_info, sizeof(FileInfo_t), 0);
     if (bytes_received != sizeof(FileInfo_t))
     {
         PRINT_ERROR("failed to recv file_info");
+        return -1;
+    }
+    if (file_info.file_size == 0)
+    {
+        PRINT_ERROR("download failed!");
         return -1;
     }
 
@@ -125,5 +142,14 @@ int downloadFile(int socket_fd, const char *save_path)
     }
 
     close(file_fd);
+
+    char md5[33] = {0};
+    getHashMD5(save_path, md5);
+    if(strcmp(file_info.md5,md5)!=0)
+    {
+        PRINT_ERROR("MD5 diff!");
+        return -1;
+    }
+
     return 0;
 }

@@ -38,6 +38,7 @@ void clientUploadFile(void *arg)
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
+    mysql_free_result(result);
 
     sprintf(sql_select, "select user_id, file_name, hash, is_del from files where hash = '%s'", file_info.md5);
     result = excutesql(sql_select, conn);
@@ -49,28 +50,29 @@ void clientUploadFile(void *arg)
     }
     else
     {
-        while(row != NULL)
+        while (row != NULL)
         {
-            if(atoi(row[0]) == user_id && atoi(row[3]) == 0)
+            if (atoi(row[0]) == user_id && atoi(row[3]) == 0)
             {
                 break;
             }
-            if(atoi(row[0]) == user_id && atoi(row[3]) == 1)
+            if (atoi(row[0]) == user_id && atoi(row[3]) == 1)
             {
-                //修改对应is_del
+                // 修改对应is_del
                 char sql_update[1024] = {0};
                 char path[512] = {0};
                 sprintf(path, "%s%s", client->cur_path, file_info.file_name);
                 sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, path);
+                mysql_free_result(result);
                 result = excutesql(sql_select, conn);
             }
             row = mysql_fetch_row(result);
         }
-        if(row == NULL)
+        mysql_free_result(result);
+        if (row == NULL)
         {
             insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
         }
-        
     }
     closeDB(conn);
     return;
@@ -80,30 +82,50 @@ void clientUploadFile(void *arg)
 void clientDownloadFile(void *arg)
 {
     Client_t *client = (Client_t *)arg;
-    FileInfo_t fileinfo;
+    FileInfo_t fileinfo, fileinfo_send;
+    memset(&fileinfo_send, 0, sizeof(FileInfo_t));
     recv(client->tunnel_fd, &fileinfo, sizeof(fileinfo), MSG_WAITALL);
 
     // 查询文件表里是否有该实际文件
-    char sql_select[512] = {0};
+    char sql_select[1024] = {0};
     char sql_insert[512] = {0};
 
     MYSQL *conn = threadConnectDB();
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
-    
-    sprintf(sql_select, "select hash from files group by hash having hash = '%s'", fileinfo.md5);
+
+    char file_path[512] = {0};
+    sprintf(file_path, "%s%s", client->cur_path, fileinfo.file_name);
+    sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s'", file_path);
+    puts(sql_select);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
     {
-        //没有该文件，下载信息错误
+        // 没有该文件，下载信息错误
+        send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
+        return;
     }
     else
     {
+        fileinfo_send.file_size = atol(row[1]);
+        memcpy(fileinfo_send.md5, row[2], sizeof(fileinfo_send.md5));
+        memcpy(fileinfo.md5, row[2], sizeof(fileinfo_send.md5));
+
+        send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
+        // 获取用户id
+        memset(sql_select, 0, sizeof(sql_select));
+        sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
+        puts(sql_select);
+        result = excutesql(sql_select, conn);
+        row = mysql_fetch_row(result);
+        int user_id = atoi(row[0]);
+
         // 获取偏移值
         off_t offset;
         memset(sql_select, 0, sizeof(sql_select));
-        sprintf(sql_select, "select offset from transfile_info where hash = '%s'", fileinfo.md5);
+        sprintf(sql_select, "select offset from transfile_info where hash = '%s' and user_id = %d", fileinfo.md5, user_id);
+        puts(sql_select);
         result = excutesql(sql_select, conn);
         row = mysql_fetch_row(result);
         if (row == NULL)
@@ -119,6 +141,7 @@ void clientDownloadFile(void *arg)
         // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
         if (fileinfo.is_complete)
         {
+            PRINT_DEBUG("insert");
             insertfiles(client, conn, fileinfo.file_name, 2, fileinfo.file_size, fileinfo.md5);
         }
         else
@@ -135,7 +158,7 @@ void clientDownloadFile(void *arg)
 
 void recvFile(FileInfo_t *file_info, int tunnel_fd)
 {
-    ssize_t bytes_received,bytes_written;
+    ssize_t bytes_received, bytes_written;
     int file_fd = open(file_info->md5, O_WRONLY | O_CREAT | O_TRUNC, 0666);
     if (file_fd == -1)
     {
@@ -179,6 +202,7 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
     if (file_fd == -1)
     {
         PRINT_ERROR("open file");
+        file_info->is_complete = false;
         return;
     }
 
