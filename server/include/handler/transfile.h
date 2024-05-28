@@ -2,6 +2,7 @@
 #define __TRANSFILE_H
 
 #include "utils.h"
+#include "db/db.h"
 
 #define BUFFER_SIZE 4096
 
@@ -16,5 +17,5 @@ typedef struct
 
 void recvFile(void *arg);
 
-void sendFile(void *arg);
+void sendFile(FileInfo_t *file_info, int tunnel_fd, MYSQL *conn);
 #endif /* __TRANSFILE_H */

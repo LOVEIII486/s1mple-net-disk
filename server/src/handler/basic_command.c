@@ -1,5 +1,6 @@
 #include "handler/basic_command.h"
 #include "ds/path_stack.h"
+#include "db/file.h"
 
 #include <sys/mman.h>
 #include <string.h>
@@ -81,6 +82,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     sprintf(sql_select, "select file_name from files where parent_id = %d", parent_id);
     result = excutesql(sql_select, conn);
 
+    //后期记得改成用row进行判空处理
     // 判空处理
     if (result != NULL)
     {
@@ -315,33 +317,7 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
 
 int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
 {
-    char sql_select[512] = {0};
-    char sql_insert[1024] = {0};
-    MYSQL_RES *result = NULL;
-    MYSQL_ROW row;
-
-    // 拿到user_id
-    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
-    result = excutesql(sql_select, conn);
-    row = mysql_fetch_row(result);
-    int user_id = atoi(row[0]);
-    printf("user_id: %d\n", user_id);
-
-    // 拿到parent_id
-    memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_id from files where file_path = '%s'", cli->cur_path);
-    result = excutesql(sql_select, conn);
-    row = mysql_fetch_row(result);
-    int parent_id = atoi(row[0]);
-    printf("parent_id: %d\n", parent_id);
-    // 获取文件路径
-    char path[512] = {0};
-    sprintf(path, "%s%s/", cli->cur_path, dir_name);
-
-    sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)",
-            user_id, parent_id, dir_name, path, 1);
-    puts(sql_insert);
-    excutesql(sql_insert, conn);
+    insertfiles(cli, conn, dir_name, 1, NULL);
     resp->if_success = true;
     return 0;
 }

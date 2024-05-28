@@ -8,148 +8,158 @@
 #include <sys/sendfile.h>
 #include <sys/mman.h>
 #include <fcntl.h>
+#include "db/file.h"
 
-static int getFileInfo(int file_fd, const char *file_path, const char *dest_path, FileInfo_t *file_info)
-{
-    struct stat file_stat;
-    if (fstat(file_fd, &file_stat) == -1)
-    {
-        PRINT_ERROR("fstat");
-        return -1;
-    }
+// int clientUploadFile(void *arg)
+// {
+//     Client_t *client = (Client_t *)arg;
+//     FileInfo_t file_info;
+//     ssize_t bytes_received;
+//     bytes_received = recv(client->tunnel_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
+//     if (bytes_received != sizeof(FileInfo_t))
+//     {
+//         PRINT_ERROR("recv file_info");
+//         return;
+//     }
+//     LOG_INFO("recvFile", "Client-%d uploading file...", client->tunnel_fd);
+//     LOG_INFO("recvFile", "FileName: %s FileSize: %lu",
+//              file_info.file_name, file_info.file_size);
 
-    const char *file_name = strrchr(file_path, '/');
-    if (file_name == NULL)
-    {
-        file_name = file_path;
-    }
-    else
-    {
-        file_name++;
-    }
+//     // 查询文件表里是否有该实际文件
+//     char sql_select[512] = {0};
+//     char sql_insert[512] = {0};
+//     MYSQL_RES *result = NULL;
+//     MYSQL_ROW row;
+//     sprintf(sql_select, "select hash from files group by hash having hash = '%s'", file_info.md5);
+//     result = excutesql(sql_select, conn);
+//     row = mysql_fetch_row(result);
+//     if (row != NULL)
+//     {
+//         insertfiles(client, conn, file_info.file_name, 2, file_info.md5);
+//     }
+//     else
+//     {
+//         recvFile(&file_info, client->tunnel_fd);
+//     }
+//     return 0;
+// }
 
-    strncpy(file_info->file_name, file_name, MAX_PATH_LEN - 1);
-    file_info->file_name[MAX_PATH_LEN - 1] = '\0';
-    file_info->file_size = file_stat.st_size;
-    file_info->offset = 0;
-    file_info->is_complete = false;
+// // 在该函数中插入tranfiles_info信息
+// int clientDownloadFile(void *arg)
+// {
+//     Client_t *client = (Client_t *)arg;
+//     FileInfo_t fileinfo;
+//     recv(client->tunnel_fd, &fileinfo, sizeof(fileinfo), MSG_WAITALL);
 
-    memset(file_info->md5, 0, sizeof(file_info->md5)); // 未来实现计算文件MD5
+//     // 查询文件表里是否有该实际文件
+//     char sql_select[512] = {0};
+//     char sql_insert[512] = {0};
+//     MYSQL_RES *result = NULL;
+//     MYSQL_ROW row;
+//     sprintf(sql_select, "select hash from files group by hash having hash = '%s'", fileinfo.md5);
+//     result = excutesql(sql_select, conn);
+//     row = mysql_fetch_row(result);
+//     if (row == NULL)
+//     {
+//         //没有该文件，下载信息错误
+//     }
+//     else
+//     {
+//         // 获取偏移值
+//         off_t offset;
+//         memset(sql_select, 0, sizeof(sql_select));
+//         sprintf(sql_select, "select offset from transfile_info where hash = '%s'", fileinfo.md5);
+//         result = excutesql(sql_select, conn);
+//         row = mysql_fetch_row(result);
+//         if (row == NULL)
+//         {
+//             offset = 0;
+//         }
+//         else
+//         {
+//             offset = atol(row[0]);
+//         }
+//         fileinfo.offset = offset;
+//         sendFile(&fileinfo, client->tunnel_fd);
+//         // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
+//         if (fileinfo.is_complete)
+//         {
+//             insertfiles(client, conn, fileinfo.file_name, 2, fileinfo.md5);
+//         }
+//         else
+//         {
+//             // 在tranfiles表中保留数据
+//             sprintf(sql_insert, "insert into transfile_info (status, offset, total_size, hash) values(%d, %d, %d, '%s')",
+//                     2, fileinfo.offset, fileinfo.file_size, fileinfo.md5);
+//             excutesql(sql_insert, conn);
+//         }
+//     }
 
-    return 0;
-}
+//     return 0;
+// }
 
-int clientUploadFile(Client_t *client)
-{
-    return 0;
-}
+// void recvFile(FileInfo_t *file_info, int tunnel_fd)
+// {
+//     ssize_t bytes_received,bytes_written;
+//     int file_fd = open(file_info->md5, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+//     if (file_fd == -1)
+//     {
+//         PRINT_ERROR("open file");
+//         return;
+//     }
 
-int clientDownloadFile(void *arg)
-{
-    return 0;
-}
+//     char buffer[BUFFER_SIZE];
+//     off_t remaining_bytes = file_info->file_size;
+//     while (remaining_bytes > 0)
+//     {
+//         bytes_received = recv(tunnel_fd, buffer, BUFFER_SIZE, 0);
+//         if (bytes_received <= 0)
+//         {
+//             PRINT_ERROR("recv file buffer");
+//             close(file_fd);
+//             return;
+//         }
 
+//         bytes_written = write(file_fd, buffer, bytes_received);
+//         if (bytes_written != bytes_received)
+//         {
+//             PRINT_ERROR("write file");
+//             close(file_fd);
+//             return;
+//         }
 
-//在该函数中插入tranfiles_info信息
-void recvFile(void *arg)
-{
-    ssize_t bytes_received, bytes_written;
-    FileInfo_t file_info;
-    Command_t *cmd = (Command_t *)arg;
+//         remaining_bytes -= bytes_written;
+//     }
 
-    bytes_received = recv(cmd->client_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
-    if (bytes_received != sizeof(FileInfo_t))
-    {
-        PRINT_ERROR("recv file_info");
-        return;
-    }
+//     close(file_fd);
+//     return;
+// }
 
-    LOG_INFO("recvFile", "Client-%d uploading file...", cmd->client_fd);
-    LOG_INFO("recvFile", "FileName: %s FileSize: %lu",
-             file_info.file_name, file_info.file_size);
+// void sendFile(FileInfo_t *file_info, int tunnel_fd)
+// {
+//     ssize_t bytes_sent;
+//     int file_fd;
 
-    int file_fd = open(cmd->arg2, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (file_fd == -1)
-    {
-        PRINT_ERROR("open file");
-        return;
-    }
+//     file_fd = open(file_info->md5, O_RDONLY);
+//     if (file_fd == -1)
+//     {
+//         PRINT_ERROR("open file");
+//         return;
+//     }
 
-    char buffer[BUFFER_SIZE];
-    off_t remaining_bytes = file_info.file_size;
-    while (remaining_bytes > 0)
-    {
-        bytes_received = recv(cmd->client_fd, buffer, BUFFER_SIZE, 0);
-        if (bytes_received <= 0)
-        {
-            PRINT_ERROR("recv file buffer");
-            close(file_fd);
-            return;
-        }
+//     struct stat stat_file;
+//     fstat(file_fd, &stat_file);
 
-        bytes_written = write(file_fd, buffer, bytes_received);
-        if (bytes_written != bytes_received)
-        {
-            PRINT_ERROR("write file");
-            close(file_fd);
-            return;
-        }
+//     bytes_sent = sendfile(tunnel_fd, file_fd, file_info->offset, stat_file.st_size);
+//     if (bytes_sent != stat_file.st_size)
+//     {
+//         file_info->offset = bytes_sent;
+//         file_info->is_complete = false;
+//         return;
+//     }
 
-        remaining_bytes -= bytes_written;
-    }
-
-    LOG_INFO("recvFile", "%s uploaded!", file_info.file_name);
-    PRINT_INFO("%s uploaded!", file_info.file_name);
-
-    close(file_fd);
-    return;
-}
-void sendFile(void *arg)
-{
-    char buffer[BUFFER_SIZE];
-    ssize_t bytes_read, bytes_sent;
-    int file_fd;
-    FileInfo_t file_info;
-
-    Command_t *cmd = (Command_t *)arg;
-
-    file_fd = open(cmd->arg1, O_RDONLY);
-    if (file_fd == -1)
-    {
-        PRINT_ERROR("open file");
-        return;
-    }
-
-    getFileInfo(file_fd, cmd->arg2, ".", &file_info);
-
-    bytes_sent = send(cmd->client_fd, &file_info, sizeof(FileInfo_t), 0);
-    if (bytes_sent != sizeof(FileInfo_t))
-    {
-        PRINT_ERROR("send file info");
-        close(file_fd);
-        return;
-    }
-
-    while ((bytes_read = read(file_fd, buffer, BUFFER_SIZE)) > 0)
-    {
-        bytes_sent = send(cmd->client_fd, buffer, bytes_read, 0);
-        if (bytes_sent != bytes_read)
-        {
-            PRINT_ERROR("send file buffer");
-            close(file_fd);
-            return;
-        }
-    }
-
-    if (bytes_read == -1)
-    {
-        PRINT_ERROR("read file");
-        close(file_fd);
-        return;
-    }
-
-    LOG_INFO("sendFile", "%s sent to client!", file_info.file_name);
-    PRINT_INFO("%s downloaded!", file_info.file_name);
-
-    close(file_fd);
-}
+//     LOG_INFO("sendFile", "%s sent to client!", file_info->file_name);
+//     PRINT_INFO("%s downloaded!", file_info->file_name);
+//     file_info->is_complete = true;
+//     close(file_fd);
+// }
