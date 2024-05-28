@@ -35,11 +35,12 @@ void clientUploadFile(void *arg)
     row = mysql_fetch_row(result);
     if (row != NULL)
     {
-        insertfiles(client, conn, file_info.file_name, 2, file_info.md5);
+        insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
     }
     else
     {
         recvFile(&file_info, client->tunnel_fd);
+        insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
     }
     closeDB(conn);
     return;
@@ -88,7 +89,7 @@ void clientDownloadFile(void *arg)
         // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
         if (fileinfo.is_complete)
         {
-            insertfiles(client, conn, fileinfo.file_name, 2, fileinfo.md5);
+            insertfiles(client, conn, fileinfo.file_name, 2, fileinfo.file_size, fileinfo.md5);
         }
         else
         {

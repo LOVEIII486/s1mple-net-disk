@@ -1,6 +1,6 @@
 #include "db/file.h"
 
-void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, char *hash)
+void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, long size, char *hash)
 {
     char sql_select[512] = {0};
     char sql_insert[1024] = {0};

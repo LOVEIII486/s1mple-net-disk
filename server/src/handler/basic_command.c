@@ -68,18 +68,23 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
         return -1;
     }
 
-    // 获取父目录id
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
+    // 获取用户id
+    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+
+    // 获取父目录id
     sprintf(sql_select, "select file_id from files where file_path = '%s'", cli->cur_path);
     result = excutesql(sql_select, conn);
-
     row = mysql_fetch_row(result);
     int parent_id = atoi(row[0]);
 
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_name from files where parent_id = %d and is_del = 0", parent_id);
+    sprintf(sql_select, "select file_name from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
     result = excutesql(sql_select, conn);
 
     // 后期记得改成用row进行判空处理
@@ -259,8 +264,15 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         // 判断路径是否存在
         MYSQL_RES *result = NULL;
         MYSQL_ROW row;
+        char sql_select[512] = {0};
+        // 获取用户id
+        sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+        result = excutesql(sql_select, conn);
+        row = mysql_fetch_row(result);
+        int user_id = atoi(row[0]);
+
         char sql[512] = {0};
-        sprintf(sql, "select is_del from files where file_path = '%s%s/'", cli->cur_path, dir_path);
+        sprintf(sql, "select is_del from files where file_path = '%s%s/' and file_type = 1 and user_id = %d", cli->cur_path, dir_path, user_id);
         puts(sql);
         result = excutesql(sql, conn);
         memset(&row, 0, sizeof(MYSQL_ROW));
@@ -323,7 +335,7 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
 
 int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
 {
-    insertfiles(cli, conn, dir_name, 1, NULL);
+    insertfiles(cli, conn, dir_name, 1, 0, NULL);
     resp->if_success = true;
     return 0;
 }
