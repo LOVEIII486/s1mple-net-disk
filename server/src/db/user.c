@@ -3,12 +3,13 @@
 #include <sys/random.h>
 #include <crypt.h>
 
-void recvuser(UserInfo_t *user, Client_t *cli)
+int recvuser(UserInfo_t *user, Client_t *cli)
 {
-    recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
+    int ret = recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
     PRINT_INFO("username = %s userpass = %s", user->name, user->password);
     // 更新当前路径并创建对应目录
     strcpy(cli->cur_path, "/");
+    return ret;
 }
 
 void inserthome(MYSQL *conn, Client_t *cli)
@@ -41,7 +42,7 @@ void inserthome(MYSQL *conn, Client_t *cli)
     excutesql(sql_insert, conn);
 }
 
-void generateSalt(char *salt, size_t length)
+static void generateSalt(char *salt, size_t length)
 {
     const char charset[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
     size_t charsetSize = sizeof(charset) - 1;
@@ -60,7 +61,7 @@ void generateSalt(char *salt, size_t length)
     salt[length] = '\0';
 }
 
-void insertUsers(MYSQL *conn, UserInfo_t *user)
+int insertUsers(MYSQL *conn, UserInfo_t *user)
 {
     char queries[512] = {0};
     char salt[9] = {0}; // 这里必须是9
@@ -71,8 +72,42 @@ void insertUsers(MYSQL *conn, UserInfo_t *user)
     if (encrypted == NULL)
     {
         perror("计算失败 \n");
-        return;
+        return -1;
     }
     sprintf(queries, "insert into users (username, password_hash, salt) values ( '%s', '%s', '%s' )", user->name, encrypted, std_salt);
-    mysql_query(conn, queries);
+    int ret_query = mysql_query(conn, queries);
+    return ret_query;
+}
+
+int authUser(MYSQL *conn, UserInfo_t *user)
+{
+    char queries[512] = {0};
+    sprintf(queries, "select salt,password_hash from users where username = '%s'", user->name);
+    MYSQL_RES *result = NULL;
+    result = excutesql(queries, conn);
+    MYSQL_ROW row;
+    memset(&row, 0, sizeof(MYSQL_ROW));
+    row = mysql_fetch_row(result);
+    if (row == NULL)
+    {
+        PRINT_DEBUG("找不到对应用户：%s", user->name);
+        return -1;
+    }
+
+    char salt[13] = {0};
+    strncpy(salt, row[0], 12);
+    char password_hash[56] = {0};
+    strncpy(password_hash, row[1], 55);
+
+    char *encrypted = crypt(user->password, salt);
+    if (strcmp(password_hash, encrypted) != 0)
+    {
+        PRINT_DEBUG("密码错误：%s, %s", user->name, encrypted);
+        return -2;
+    }
+    else
+    {
+        PRINT_DEBUG("登录成功！");
+        return 0;
+    }
 }
