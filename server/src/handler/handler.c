@@ -49,7 +49,6 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     {
         PRINT_INFO("sendfile to client");
         // 在此构造一个file_info结构体作为参数传入,传入client结构体而不是cmd结构体
-        
         submitTask(pool, clientDownloadFile, (void *)client);
     }
     else if (cmd->type == CMD_UPLOAD)
@@ -147,10 +146,9 @@ int handleUser(Client_t *client, MYSQL *conn)
             sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
             return -2;
         }
-        memcpy(&client->user_info, &user, sizeof(UserInfo_t));
         inserthome(conn, client);
     }
-
+    memcpy(&client->user_info, &user, sizeof(UserInfo_t));
     resp.if_success = true;
     sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
 

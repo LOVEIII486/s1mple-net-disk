@@ -1,6 +1,6 @@
 #include "db/file.h"
 
-void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, char *hash)
+void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, long size, char *hash)
 {
     char sql_select[512] = {0};
     char sql_insert[1024] = {0};
@@ -36,8 +36,8 @@ void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, char 
     else
     {
         sprintf(path, "%s%s", client->cur_path, file_name);
-        sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type, file_hash) values(%d, %d, '%s', '%s', %d, '%s')",
-                user_id, parent_id, file_name, path, type, hash);
+        sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type, file_size, hash) values(%d, %d, '%s', '%s', %d, %ld, '%s')",
+                user_id, parent_id, file_name, path, type, size, hash);
         excutesql(sql_insert, conn);
     }
 
