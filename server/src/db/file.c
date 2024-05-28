@@ -1,0 +1,45 @@
+#include "db/file.h"
+
+void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, char *hash)
+{
+    char sql_select[512] = {0};
+    char sql_insert[1024] = {0};
+    MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
+
+    // 拿到user_id
+    sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+
+    printf("user_id: %d\n", user_id);
+
+    // 拿到parent_id
+    memset(sql_select, 0, sizeof(sql_select));
+    sprintf(sql_select, "select file_id from files where file_path = '%s'", client->cur_path);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int parent_id = atoi(row[0]);
+
+    printf("parent_id: %d\n", parent_id);
+
+    // 获取文件的虚拟路径
+    char path[512] = {0};
+    if (type == 1)
+    {
+        sprintf(path, "%s%s/", client->cur_path, file_name);
+        sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type) values(%d, %d, '%s', '%s', %d)",
+                user_id, parent_id, file_name, path, type);
+        excutesql(sql_insert, conn);
+    }
+    else
+    {
+        sprintf(path, "%s%s", client->cur_path, file_name);
+        sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type, hash) values(%d, %d, '%s', '%s', %d, '%s')",
+                user_id, parent_id, file_name, path, type, hash);
+        excutesql(sql_insert, conn);
+    }
+
+    // 插入文件信息
+}

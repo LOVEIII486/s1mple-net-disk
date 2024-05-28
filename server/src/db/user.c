@@ -26,7 +26,7 @@ void inserthome(MYSQL *conn, Client_t *cli)
 
     // 判断路径是否存在
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select * from files where user_id = %d", user_id);
+    sprintf(sql_select, "select file_path from files where user_id = %d", user_id);
 
     result = excutesql(sql_select, conn);
     memset(&row, 0, sizeof(MYSQL_ROW));
@@ -73,6 +73,6 @@ void insertUsers(MYSQL *conn, UserInfo_t *user)
         perror("计算失败 \n");
         return;
     }
-    sprintf(queries, "insert into users (username, password_hash, salt) values ( '%.50s', '%s', '%s' )", user->name, encrypted, std_salt);
+    sprintf(queries, "insert into users (username, password_hash, salt) values ( '%s', '%s', '%s' )", user->name, encrypted, std_salt);
     mysql_query(conn, queries);
 }
