@@ -4,6 +4,7 @@
 #include <pthread.h>
 
 static pthread_mutex_t mysql_mutex = PTHREAD_MUTEX_INITIALIZER;
+static ServerConfig_t mysql_config;
 
 MYSQL *initDB(const ServerConfig_t *config)
 {
@@ -30,6 +31,8 @@ MYSQL *initDB(const ServerConfig_t *config)
         LOG_INFO("MYSQL", "Connected to mysql %s:%s", config->mysql_host, config->mysql_db);
     }
 
+    memcpy(&mysql_config, config, sizeof(ServerConfig_t));
+
     return conn;
 }
 
@@ -47,21 +50,19 @@ MYSQL *threadConnectDB()
         exit(EXIT_FAILURE);
     }
 
-    ServerConfig_t config; // 临时
-
     unsigned int timeout = 5; // 设置超时时间
     mysql_options(conn, MYSQL_OPT_CONNECT_TIMEOUT, &timeout);
-    if (mysql_real_connect(conn, config.mysql_host, config.mysql_user,
-                           config.mysql_password, config.mysql_db,
-                           config.mysql_port, NULL, 0) == NULL)
+    if (mysql_real_connect(conn, mysql_config.mysql_host, mysql_config.mysql_user,
+                           mysql_config.mysql_password, mysql_config.mysql_db,
+                           mysql_config.mysql_port, NULL, 0) == NULL)
     {
         pthread_mutex_unlock(&mysql_mutex);
         exitError(conn);
     }
     else
     {
-        PRINT_INFO("Thread connected to mysql %s:%s", config.mysql_host, config.mysql_db);
-        LOG_INFO("MYSQL", "Thread connected to mysql %s:%s", config.mysql_host, config.mysql_db);
+        PRINT_INFO("Thread connected to mysql %s:%s", mysql_config.mysql_host, mysql_config.mysql_db);
+        LOG_INFO("MYSQL", "Thread connected to mysql %s:%s", mysql_config.mysql_host, mysql_config.mysql_db);
     }
 
     pthread_mutex_unlock(&mysql_mutex);

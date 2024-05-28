@@ -36,8 +36,6 @@ typedef struct
     } tunnels[MAX_TUNNELS];
 } ServerConfig_t;
 
-// ServerConfig_t config; // 定义一个全局变量config
-
 /**
  * @brief 从配置文件中加载服务器配置信息
  * 从指定路径的配置文件中读取服务器的配置信息，并将其加载到指定的服务器配置结构体中。
