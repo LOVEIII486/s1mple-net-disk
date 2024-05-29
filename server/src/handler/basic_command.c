@@ -77,9 +77,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
     PRINT_DEBUG("sql = %s", sql_select);
 
-    //PRINT_DEBUG("before sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
     result = excutesql(sql_select, conn);
-    //PRINT_DEBUG("after sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
 
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
@@ -98,17 +96,90 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_name from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
     result = excutesql(sql_select, conn);
-    if (result == NULL)
+    row = mysql_fetch_row(result);
+
+    if (row == NULL)
     {
         exitError(conn);
     }
 
     // 后期记得改成用row进行判空处理
     //  判空处理
-    while ((row = mysql_fetch_row(result)))
+    while (row != NULL)
     {
         strcat(resp->resp, row[0]);
         strcat(resp->resp, "\t");
+        row = mysql_fetch_row(result);
+    }
+    strcat(resp->resp, "\n");
+
+    mysql_free_result(result);
+    resp->if_success = true;
+    resp->resp_len = strlen(resp->resp); // 重新计算长度
+
+    strcpy(cli->cur_path, cur_path);
+    // PRINT_INFO("clipath = %s", cli->cur_path);
+
+    return 0;
+}
+
+int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
+{
+    char cur_path[256] = {0};
+    strcpy(cur_path, cli->cur_path);
+
+    char sql_select[512] = {0};
+    size_t capacity = 1024; // 初始容量，按需扩展
+    resp->resp = (char *)calloc(1, capacity);
+    if (resp->resp == NULL)
+    {
+        PRINT_ERROR("calloc resp");
+        return -1;
+    }
+
+    MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
+    // 获取用户id
+    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+    PRINT_DEBUG("sql = %s", sql_select);
+
+    result = excutesql(sql_select, conn);
+
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+    mysql_free_result(result);
+
+    // 获取父目录id
+    memset(sql_select, 0, sizeof(sql_select));
+    sprintf(sql_select, "select file_id from files where file_path = '%s'", cur_path);
+    result = excutesql(sql_select, conn);
+
+    row = mysql_fetch_row(result);
+    int parent_id = atoi(row[0]);
+    mysql_free_result(result);
+
+    // 查询当前目录的所有文件
+    memset(sql_select, 0, sizeof(sql_select));
+    sprintf(sql_select, "select file_type, file_size, created_time, file_name created_time from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
+    PRINT_DEBUG("sql: %s", sql_select);
+
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+
+    if (row == NULL)
+    {
+        exitError(conn);
+    }
+
+    while (row != NULL)
+    {
+        for(int i = 0; i < 4; i++)
+        {
+            strcat(resp->resp, row[i]);
+            strcat(resp->resp, "\t");
+        }
+        strcat(resp->resp, "\n");
+        row = mysql_fetch_row(result);
     }
 
     mysql_free_result(result);
@@ -116,107 +187,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     resp->resp_len = strlen(resp->resp); // 重新计算长度
 
     strcpy(cli->cur_path, cur_path);
-    //PRINT_INFO("clipath = %s", cli->cur_path);
-
-    return 0;
-}
-
-int llCmd(Response_t *resp, Client_t *cli)
-{
-    DIR *dirp = opendir(cli->cur_path);
-    if (dirp == NULL)
-    {
-        PRINT_ERROR("opendir");
-        return -1;
-    }
-
-    struct dirent *pdirent;
-    size_t capacity = 2048; // 初始容量，按需扩展
-    resp->resp = (char *)malloc(capacity);
-    if (resp->resp == NULL)
-    {
-        PRINT_ERROR("malloc resp");
-        closedir(dirp);
-        return -1;
-    }
-    resp->resp[0] = '\0'; // 初始化为空字符串
-
-    while ((pdirent = readdir(dirp)) != NULL)
-    {
-        if (strcmp(pdirent->d_name, ".") != 0 && strcmp(pdirent->d_name, "..") != 0)
-        {
-            char path[1024];
-            snprintf(path, sizeof(path), "%s/%s", cli->cur_path, pdirent->d_name);
-
-            struct stat statbuf;
-            if (stat(path, &statbuf) == -1)
-            {
-                PRINT_ERROR("stat");
-                closedir(dirp);
-                free(resp->resp);
-                return -1;
-            }
-
-            char time_str[20];
-            time_to_str(statbuf.st_ctime, time_str);
-
-            char file_name_with_type[1024];
-            file_type_to_str(statbuf.st_mode, pdirent->d_name, file_name_with_type);
-
-            char type[10] = {0};
-            switch (statbuf.st_mode & __S_IFMT)
-            {
-            case __S_IFDIR:
-                strcpy(type, "dir");
-                break;
-            case __S_IFLNK:
-                strcpy(type, "link");
-                break;
-            case __S_IFREG:
-                strcpy(type, "file");
-                break;
-            default:
-                strcpy(type, "unknown");
-                break;
-            }
-
-            char line[2048];
-            int line_len = snprintf(line, sizeof(line), "%s\t %6.2lfK %s %s\n",
-                                    type,
-                                    (double)statbuf.st_size / 1024,
-                                    time_str,
-                                    file_name_with_type);
-
-            if (line_len < 0 || line_len >= sizeof(line))
-            {
-                PRINT_ERROR("snprintf line");
-                closedir(dirp);
-                free(resp->resp);
-                return -1;
-            }
-
-            if (strlen(resp->resp) + line_len >= capacity)
-            {
-                capacity *= 2;
-                char *new_resp = (char *)realloc(resp->resp, capacity);
-                if (new_resp == NULL)
-                {
-                    PRINT_ERROR("realloc resp");
-                    closedir(dirp);
-                    free(resp->resp);
-                    return -1;
-                }
-                resp->resp = new_resp;
-            }
-
-            strcat(resp->resp, line);
-        }
-    }
-
-    closedir(dirp);
-
-    resp->if_success = true;
-    resp->resp_len = strlen(resp->resp); // 重新计算长度
+    // PRINT_INFO("clipath = %s", cli->cur_path);
 
     return 0;
 }

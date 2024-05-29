@@ -75,7 +75,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
             lsCmd(&resp, client, conn);
             break;
         case CMD_LL:
-            llCmd(&resp, client);
+            llCmd(&resp, client, conn);
             break;
         case CMD_CD:
             cdCmd(&resp, cmd->arg1, client, conn);

@@ -90,6 +90,7 @@ void clientDownloadFile(void *arg)
     // 查询文件表里是否有该实际文件
     char sql_select[1024] = {0};
     char sql_insert[512] = {0};
+    char sql_update[512] = {0};
 
     MYSQL *conn = threadConnectDB();
     MYSQL_RES *result = NULL;
@@ -110,7 +111,6 @@ void clientDownloadFile(void *arg)
     {
         fileinfo_send.file_size = atol(row[1]);
         memcpy(fileinfo_send.md5, row[2], sizeof(fileinfo_send.md5));
-        send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
 
         // 获取用户id
         memset(sql_select, 0, sizeof(sql_select));
@@ -137,20 +137,34 @@ void clientDownloadFile(void *arg)
             offset = atol(row[0]);
         }
         fileinfo_send.offset = offset;
+        send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
         sendFile(&fileinfo_send, client->tunnel_fd);
         // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
         if (fileinfo_send.is_complete)
         {
-            //完成发送
+            // 完成发送
             PRINT_DEBUG("insert");
-            
         }
         else
         {
-            // 在tranfiles表中保留数据
-            sprintf(sql_insert, "insert into transfile_info (status, offset, total_size, hash) values(%d, %ld, %ld, '%s')",
-                    2, fileinfo_send.offset, fileinfo_send.file_size, fileinfo_send.md5);
-            excutesql(sql_insert, conn);
+            memset(sql_select, 0, sizeof(sql_select));
+            // 查询在transfile表中是否存在上次没传完的
+            sprintf(sql_select, "select transfer_id from transfile_info where hash = '%s'", fileinfo_send.md5);
+            PRINT_DEBUG("sql: %s", sql_select);
+            result = excutesql(sql_select, conn);
+            row = mysql_fetch_row(result);
+            if (row == NULL)
+            {
+                // 在tranfiles表中保留数据
+                sprintf(sql_insert, "insert into transfile_info (status, offset, total_size, hash) values(%d, %ld, %ld, '%s')",
+                        2, fileinfo_send.offset, fileinfo_send.file_size, fileinfo_send.md5);
+                excutesql(sql_insert, conn);
+            }
+            else
+            {
+                int transfer_id = atoi(row[0]);
+                sprintf(sql_update, "update transfile_info set offset = %ld where transfer_id = %d", fileinfo_send.offset, transfer_id);
+            }
         }
     }
     closeDB(conn);
@@ -213,7 +227,7 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
     bytes_sent = sendfile(tunnel_fd, file_fd, &(file_info->offset), stat_file.st_size);
     if (bytes_sent != stat_file.st_size)
     {
-        file_info->offset = bytes_sent;
+        file_info->offset = file_info->offset + bytes_sent;
         file_info->is_complete = false;
         return;
     }

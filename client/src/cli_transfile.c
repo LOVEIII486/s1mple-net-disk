@@ -87,7 +87,6 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
     memset(&file_info, 1, sizeof(FileInfo_t));
     // 目前只能下载当前一级目录下的文件
     strcpy(file_info.file_name, file_path);
-    file_info.offset = 0;
 
     // 发送文件信息结构体
     if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(FileInfo_t))
@@ -108,15 +107,16 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
         return -1;
     }
 
+    printf("start at %ld\n", file_info.offset);
     // 打开目标文件以写入数据
     int file_fd;
-    file_fd = open(save_path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
+    file_fd = open(save_path, O_WRONLY | O_CREAT | O_APPEND, 0666);
     if (file_fd == -1)
     {
         PRINT_ERROR("failed to open file");
         return -1;
     }
-
+    
     // 接收文件内容并写入目标文件
     off_t remaining_bytes = file_info.file_size;
     char buffer[BUFFER_SIZE];

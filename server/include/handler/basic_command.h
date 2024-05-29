@@ -15,7 +15,7 @@ typedef struct
 } Response_t;
 
 int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
-int llCmd(Response_t *resp, Client_t *cli);
+int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
 
 /**
  * @brief 
