@@ -10,8 +10,9 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
     while (1)
     {
         char input[512];
-        printf("%.*s", len, cmd_line);
-        printf("$ ");
+        printf("\033[1m\033[32m%s: \033[0m", user->name);
+        printf("\033[1m\033[34m%.*s\033[0m", len, cmd_line);
+        printf("\033[1m\033[31m $ \033[0m");
         fgets(input, sizeof(input), stdin);
         input[strcspn(input, "\n")] = '\0'; // 移除换行符
 
