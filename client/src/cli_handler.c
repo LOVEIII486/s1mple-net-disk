@@ -18,7 +18,7 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
         Command_t command = parseCommand(input);
         if (!isValidCommand(command.type))
         {
-            printf("Invalid command.\n");
+            PRINT_INFO("Invalid command.");
             continue;
         }
 

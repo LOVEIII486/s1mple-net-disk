@@ -51,7 +51,7 @@ void uploadFile(void *arg)
     strcpy(file_path, command->arg1);
     strcpy(dest_path, command->arg2);
 
-    PRINT_DEBUG("filepath %s destpath %s", file_path, dest_path);
+    PRINT_INFO("uploading file: %s -> %s", file_path, dest_path);
 
     int fd = open(file_path, O_RDONLY);
     if (fd == -1)
@@ -83,10 +83,11 @@ void uploadFile(void *arg)
     {
         PRINT_ERROR("failed to send file");
         close(fd);
-        return ;
+        return;
     }
 
     close(fd);
+    PRINT_INFO("upload file success");
 }
 
 void downloadFile(void *arg)
@@ -97,6 +98,8 @@ void downloadFile(void *arg)
     char save_path[MAX_PATH_LEN];
     strcpy(file_path, command->arg1);
     strcpy(save_path, command->arg2);
+
+    PRINT_INFO("downloading file: %s -> %s", file_path, save_path);
 
     ssize_t bytes_received, bytes_written;
 
@@ -165,7 +168,9 @@ void downloadFile(void *arg)
     getHashMD5(save_path, md5);
     if (strcmp(file_info.md5, md5) != 0)
     {
-        PRINT_ERROR("MD5 diff!");
+        PRINT_INFO("MD5 diff!");
+        PRINT_DEBUG("file_info.md5: %s\nsave_file.md5: %s", file_info.md5, md5);
         return;
     }
+    PRINT_INFO("download file success");
 }

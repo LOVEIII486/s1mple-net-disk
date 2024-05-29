@@ -21,24 +21,16 @@ typedef struct
 /**
  * @brief 上传文件
  *
- * @param socket_fd 套接字
- * @param file_path 文件路径
- * @param dest_path 目标路径
- * @return int
- *  @retval 0 成功
- *  @retval -1 失败
+ * @param arg 命令结构体
+ * @return void
  */
 void uploadFile(void *arg);
 
 /**
  * @brief 下载文件
  *
- * @param socket_fd 套接字
- * @param file_path 文件路径
- * @param save_path 保存路径
- * @return int
- *  @retval 0 成功
- *  @retval -1 失败
+ * @param arg 命令结构体
+ * @return void
  */
 void downloadFile(void *arg);
 
