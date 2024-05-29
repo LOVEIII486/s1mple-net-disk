@@ -1,6 +1,6 @@
 #include "cli_handler.h"
 #include "cli_network.h"
-#include <sys/socket.h>
+#include "thread.h"
 
 void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
 {
@@ -26,11 +26,15 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
 
         if (command.type == CMD_DOWNLOAD)
         {
-            downloadFile(tunnel_fd, command.arg1, command.arg2);
+            command.client_fd = tunnel_fd;
+            // downloadFile(tunnel_fd, command.arg1, command.arg2);
+            createThread(downloadFile, &command);
         }
         else if (command.type == CMD_UPLOAD)
         {
-            uploadFile(tunnel_fd, command.arg1, command.arg2);
+            command.client_fd = tunnel_fd;
+            // uploadFile(tunnel_fd, command.arg1, command.arg2);
+            createThread(uploadFile, &command);
         }
         else
         {

@@ -28,7 +28,7 @@ typedef struct
  *  @retval 0 成功
  *  @retval -1 失败
  */
-int uploadFile(int socket_fd, const char *file_path, const char *dest_path);
+void uploadFile(void *arg);
 
 /**
  * @brief 下载文件
@@ -40,6 +40,6 @@ int uploadFile(int socket_fd, const char *file_path, const char *dest_path);
  *  @retval 0 成功
  *  @retval -1 失败
  */
-int downloadFile(int socket_fd, const char *file_path, const char *save_path);
+void downloadFile(void *arg);
 
 #endif /* __CLI_TRANSFILE_H */

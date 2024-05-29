@@ -1,4 +1,5 @@
 #include "cli_transfile.h"
+#include "command.h"
 #include "get_hash.h"
 
 #include <sys/types.h>
@@ -39,13 +40,24 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     return 0;
 }
 
-int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
+void uploadFile(void *arg)
 {
+    // command在外面是一个局部变量，这里单独保存信息
+    Command_t *command = (Command_t *)arg;
+
+    int socket_fd = command->client_fd; // 这里是tunnel_fd
+    char file_path[MAX_PATH_LEN];
+    char dest_path[MAX_PATH_LEN];
+    strcpy(file_path, command->arg1);
+    strcpy(dest_path, command->arg2);
+
+    PRINT_DEBUG("filepath %s destpath %s", file_path, dest_path);
+
     int fd = open(file_path, O_RDONLY);
     if (fd == -1)
     {
         PRINT_ERROR("failed to open file");
-        return -1;
+        return;
     }
 
     FileInfo_t file_info;
@@ -56,7 +68,7 @@ int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
     {
         PRINT_ERROR("failed to send file info");
         close(fd);
-        return -1;
+        return;
     }
 
     // 使用 sendfile 发送文件数据
@@ -71,15 +83,21 @@ int uploadFile(int socket_fd, const char *file_path, const char *dest_path)
     {
         PRINT_ERROR("failed to send file");
         close(fd);
-        return -1;
+        return ;
     }
 
     close(fd);
-    return 0;
 }
 
-int downloadFile(int socket_fd, const char *file_path, const char *save_path)
+void downloadFile(void *arg)
 {
+    Command_t *command = (Command_t *)arg;
+    int socket_fd = command->client_fd; // 这里是tunnel_fd
+    char file_path[MAX_PATH_LEN];
+    char save_path[MAX_PATH_LEN];
+    strcpy(file_path, command->arg1);
+    strcpy(save_path, command->arg2);
+
     ssize_t bytes_received, bytes_written;
 
     // 接收文件信息结构体
@@ -93,19 +111,19 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
     if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(FileInfo_t))
     {
         PRINT_ERROR("failed to send file info");
-        return -1;
+        return;
     }
 
     bytes_received = recv(socket_fd, &file_info, sizeof(FileInfo_t), 0);
     if (bytes_received != sizeof(FileInfo_t))
     {
         PRINT_ERROR("failed to recv file_info");
-        return -1;
+        return;
     }
     if (file_info.file_size == 0)
     {
         PRINT_ERROR("download failed!");
-        return -1;
+        return;
     }
 
     // 打开目标文件以写入数据
@@ -114,7 +132,7 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
     if (file_fd == -1)
     {
         PRINT_ERROR("failed to open file");
-        return -1;
+        return;
     }
 
     // 接收文件内容并写入目标文件
@@ -127,7 +145,7 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
         {
             PRINT_ERROR("failed to recv file buffer");
             close(file_fd);
-            return -1;
+            return;
         }
 
         bytes_written = write(file_fd, buffer, bytes_received);
@@ -135,7 +153,7 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
         {
             PRINT_ERROR("failed to write file");
             close(file_fd);
-            return -1;
+            return;
         }
 
         remaining_bytes -= bytes_written;
@@ -145,11 +163,9 @@ int downloadFile(int socket_fd, const char *file_path, const char *save_path)
 
     char md5[33] = {0};
     getHashMD5(save_path, md5);
-    if(strcmp(file_info.md5,md5)!=0)
+    if (strcmp(file_info.md5, md5) != 0)
     {
         PRINT_ERROR("MD5 diff!");
-        return -1;
+        return;
     }
-
-    return 0;
 }
