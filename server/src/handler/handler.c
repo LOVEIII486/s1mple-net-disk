@@ -11,7 +11,7 @@
 
 #include <sys/time.h>
 
-#define TIME_OUT 30
+#define TIME_OUT 60
 
 int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
 {

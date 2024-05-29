@@ -52,7 +52,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_id from files where file_path = '%s'", cur_path);
+    sprintf(sql_select, "select file_id from files where file_path = '%s' and user_id = %d", cur_path, user_id);
 
     PRINT_DEBUG("sql = %s", sql_select);
 
@@ -145,7 +145,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     while (row != NULL)
     {
-        for(int i = 0; i < 4; i++)
+        for (int i = 0; i < 4; i++)
         {
             strcat(resp->resp, row[i]);
             strcat(resp->resp, "\t");
