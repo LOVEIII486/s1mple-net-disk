@@ -1,11 +1,13 @@
 #include "handler/basic_command.h"
 #include "ds/path_stack.h"
 #include "db/file.h"
+#include "color.h"
 
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <dirent.h>
+#include <math.h>
 
 // 在字符串前面拼接指定字符串的函数
 static void prependString(char *original, const char *toPrepend)
@@ -24,6 +26,26 @@ static void prependString(char *original, const char *toPrepend)
     memcpy(original, toPrepend, toPrepend_len);
 }
 
+static void formatFileSize(char *buffer, size_t size, size_t file_size)
+{
+    if (file_size < 1024)
+    {
+        sprintf(buffer, "%6zu B", file_size);
+    }
+    else if (file_size < 1024 * 1024)
+    {
+        sprintf(buffer, "%6.2f K", file_size / 1024.0);
+    }
+    else if (file_size < 1024 * 1024 * 1024)
+    {
+        sprintf(buffer, "%6.2f M", file_size / (1024.0 * 1024.0));
+    }
+    else
+    {
+        sprintf(buffer, "%6.2f G", file_size / (1024.0 * 1024.0 * 1024.0));
+    }
+}
+
 int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 {
     char cur_path[256] = {0};
@@ -35,6 +57,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     if (resp->resp == NULL)
     {
         PRINT_ERROR("calloc resp");
+        resp->if_success = false;
         return -1;
     }
 
@@ -53,8 +76,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_id from files where file_path = '%s' and user_id = %d", cur_path, user_id);
-
-    PRINT_DEBUG("sql = %s", sql_select);
+    PRINT_DEBUG("pid sql = %s", sql_select);
 
     result = excutesql(sql_select, conn);
 
@@ -65,31 +87,36 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_name, file_type from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
+    PRINT_DEBUG("sql = %s", sql_select);
     result = excutesql(sql_select, conn);
-    row = mysql_fetch_row(result);
 
+    row = mysql_fetch_row(result);
     if (row == NULL)
     {
+        resp->if_success = true;
         return -1;
         // exitError(conn);
     }
 
     // 后期记得改成用row进行判空处理
     //  判空处理
-    while ((row = mysql_fetch_row(result)))
+    while (row != NULL)
     {
         if (strcmp(row[1], "dir") == 0)
         {
-            strcat(resp->resp, "\033[1m\033[34m");
+            strcat(resp->resp, COLOR_BLUE_BOLD);
             strcat(resp->resp, row[0]);
-            strcat(resp->resp, "/\t\033[0m");
+            strcat(resp->resp, "/\t");
+            strcat(resp->resp, COLOR_RESET);
         }
         else if (strcmp(row[1], "file") == 0)
         {
-            strcat(resp->resp, "\033[37m");
+            strcat(resp->resp, COLOR_WHITE);
             strcat(resp->resp, row[0]);
-            strcat(resp->resp, "\t\033[0m");
+            strcat(resp->resp, "\t");
+            strcat(resp->resp, COLOR_RESET);
         }
+        row = mysql_fetch_row(result);
     }
     strcat(resp->resp, "\n");
 
@@ -114,6 +141,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     if (resp->resp == NULL)
     {
         PRINT_ERROR("calloc resp");
+        resp->if_success = false;
         return -1;
     }
 
@@ -131,7 +159,8 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_id from files where file_path = '%s'", cur_path);
+    sprintf(sql_select, "select file_id from files where file_path = '%s' and user_id = %d", cur_path, user_id);
+    PRINT_DEBUG("sql = %s", sql_select);
     result = excutesql(sql_select, conn);
 
     row = mysql_fetch_row(result);
@@ -140,7 +169,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_type, file_size, created_time, file_name created_time from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
+    sprintf(sql_select, "select file_type, file_size, created_time, file_name, created_time from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
     PRINT_DEBUG("sql: %s", sql_select);
 
     result = excutesql(sql_select, conn);
@@ -148,17 +177,39 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     if (row == NULL)
     {
-        exitError(conn);
+        resp->if_success = true;
+        return -1;
+        // exitError(conn);
     }
 
+    char size_str[64]; // 用于存储格式化后的文件大小字符串
     while (row != NULL)
     {
-        for (int i = 0; i < 4; i++)
+        formatFileSize(size_str, sizeof(size_str), atoi(row[1]));
+
+        strcat(resp->resp, row[0]); // 文件类型
+        strcat(resp->resp, "\t");
+        strcat(resp->resp, row[2]); // 创建时间
+        strcat(resp->resp, "\t");
+        strcat(resp->resp, size_str); // 格式化文件大小
+        strcat(resp->resp, "\t");
+
+        if (strcmp(row[0], "dir") == 0)
         {
-            strcat(resp->resp, row[i]);
-            strcat(resp->resp, "\t");
+            strcat(resp->resp, COLOR_BLUE_BOLD);
+            strcat(resp->resp, row[3]); // 文件名
+            strcat(resp->resp, "/");
+            strcat(resp->resp, COLOR_RESET);
         }
+        else
+        {
+            strcat(resp->resp, COLOR_WHITE);
+            strcat(resp->resp, row[3]); // 文件名
+            strcat(resp->resp, COLOR_RESET);
+        }
+
         strcat(resp->resp, "\n");
+
         row = mysql_fetch_row(result);
     }
 

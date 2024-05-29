@@ -1,6 +1,7 @@
 #include "cli_handler.h"
 #include "cli_network.h"
 #include "thread.h"
+#include "color.h"
 
 void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
 {
@@ -9,10 +10,14 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
     int len = sizeof(cmd_line);
     while (1)
     {
+        char line[512] = {0};
+        sprintf(line, "%s%s:%s%s%.*s%s %s$%s ",
+                COLOR_GREEN_BOLD, user->name, COLOR_RESET,
+                COLOR_CYAN_BOLD, len, cmd_line, COLOR_RESET,
+                COLOR_YELLOW_BOLD, COLOR_RESET);
+        printf("%s", line);
+
         char input[512];
-        printf("\033[1m\033[32m%s: \033[0m", user->name);
-        printf("\033[1m\033[34m%.*s\033[0m", len, cmd_line);
-        printf("\033[1m\033[38;5;208m $ \033[0m");
         fgets(input, sizeof(input), stdin);
         input[strcspn(input, "\n")] = '\0'; // 移除换行符
 
