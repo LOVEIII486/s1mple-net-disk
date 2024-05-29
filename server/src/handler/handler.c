@@ -1,8 +1,14 @@
 #include "handler/handler.h"
 #include "logger.h"
+
+#include "handler/epoll.h"
+#include "handler/command.h"
+#include "handler/basic_command.h"
+#include "handler/transfile.h"
+
+#include "db/user.h"
 #include "ds/loop_queue.h"
 
-#include <sys/socket.h>
 #include <sys/time.h>
 
 #define TIME_OUT 30
@@ -110,6 +116,7 @@ int handleUser(Client_t *client, MYSQL *conn)
 
     // 创建用户
     UserInfo_t user;
+    memset(&user, 0, sizeof(UserInfo_t));
 
     // 超时断开
     if (recvuser(&user, client) == -1)
@@ -188,8 +195,9 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
             if (time_queue->array[time_seconds][i] != -1)
             {
                 // 超时断开
-                PRINT_INFO("close %d:%d", time_seconds, time_queue->array[time_seconds][i]);
-                PRINT_INFO("超时断开");
+                // PRINT_INFO("close %d:%d", time_seconds, time_queue->array[time_seconds][i]);
+                PRINT_INFO("Client-%d 超时断开", i);
+                LOG_INFO("Handler", "Client-%d 超时断开", i);
                 closeConnection(&client_list->clients[i]);
                 // 从时间轮盘中移除该客户端
                 time_queue->array[time_seconds][i] = -1;
@@ -220,7 +228,7 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                             int time_seconds = (int)current_time % 30;
                             // 将该客户端socket_fd放入时间轮盘对应的时间点
                             time_queue->array[time_seconds][n] = client_list->clients[n].socket_fd;
-                            PRINT_INFO("login %d:%d", time_seconds, time_queue->array[time_seconds][n]);
+                            // PRINT_INFO("login %d:%d", time_seconds, time_queue->array[time_seconds][n]);
 
                             epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         }
@@ -298,14 +306,14 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                                     if (time_queue->array[i][j] == cfd)
                                     {
                                         time_queue->array[i][j] = -1;
-                                        PRINT_INFO("old %d:%d", i, time_queue->array[i][j]);
+                                        // PRINT_INFO("old %d:%d", i, time_queue->array[i][j]);
                                     }
                                 }
                             }
                             time_t current_time = time(NULL);
                             int time_seconds = (int)current_time % 30;
                             time_queue->array[time_seconds][n] = cfd;
-                            PRINT_INFO("new %d:%d", time_seconds, time_queue->array[time_seconds][n]);
+                            // PRINT_INFO("new %d:%d", time_seconds, time_queue->array[time_seconds][n]);
                         }
                         break;
                     }

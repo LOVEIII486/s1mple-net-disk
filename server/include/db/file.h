@@ -1,7 +1,7 @@
 #ifndef __FILE_H
 #define __FILE_H
 
-#include "db.h"
+#include "db/db.h"
 
 /**
  * @brief 插入文件信息

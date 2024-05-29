@@ -1,6 +1,7 @@
 #include "thread_pool.h"
-#include "logger.h"
 #include "utils.h"
+#include "logger.h"
+
 
 ThreadPool_t *createThreadPool(int thread_count)
 {

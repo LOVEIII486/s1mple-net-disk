@@ -1,16 +1,14 @@
-#include "db/file.h"
 #include "handler/transfile.h"
 #include "logger.h"
-#include "handler/command.h"
 #include "network.h"
 #include "db/db.h"
+#include "db/file.h"
 
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/sendfile.h>
 #include <sys/mman.h>
 #include <fcntl.h>
-#include "db/file.h"
 
 void clientUploadFile(void *arg)
 {
@@ -141,9 +139,8 @@ void clientDownloadFile(void *arg)
         // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
         if (fileinfo_send.is_complete)
         {
-            //完成发送
+            // 完成发送
             PRINT_DEBUG("insert");
-            
         }
         else
         {

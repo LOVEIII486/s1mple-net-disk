@@ -1,9 +1,7 @@
 #ifndef __USER_H
 #define __USER_H
 
-#include "utils.h"
-#include "network.h"
-#include "db.h"
+#include "db/db.h"
 
 /**
  * @brief 接收用户信息结构体

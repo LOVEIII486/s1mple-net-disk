@@ -2,14 +2,9 @@
 #define __HANDLER_H
 
 #include "utils.h"
-#include "handler/command.h"
 #include "thread_pool.h"
 #include "network.h"
-#include "handler/transfile.h"
-#include "handler/epoll.h"
-#include "handler/basic_command.h"
 #include "db/db.h"
-#include "db/user.h"
 
 /**
  * @brief 处理客户端命令

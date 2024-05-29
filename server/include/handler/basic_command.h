@@ -1,8 +1,8 @@
 #ifndef __BASIC_COMMAND_H
 #define __BASIC_COMMAND_H
 
-#include "network.h"
 #include "utils.h"
+#include "network.h"
 #include "handler/command.h"
 #include "db/db.h"
 

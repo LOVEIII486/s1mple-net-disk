@@ -3,10 +3,8 @@
 #include "db/file.h"
 
 #include <sys/mman.h>
-#include <string.h>
 #include <sys/stat.h>
 #include <sys/types.h>
-#include "utils.h"
 #include <dirent.h>
 
 // 在字符串前面拼接指定字符串的函数
