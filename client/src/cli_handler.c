@@ -89,13 +89,13 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
             case CMD_LS:
                 if (resp.resp != NULL)
                 {
-                    puts(resp.resp);
+                    printf("%s", resp.resp);
                 }
                 break;
             case CMD_LL:
                 if (resp.resp != NULL)
                 {
-                    puts(resp.resp);
+                    printf("%s", resp.resp);
                 }
                 break;
             case CMD_CD:

@@ -38,7 +38,7 @@ void clientUploadFile(void *arg)
     int user_id = atoi(row[0]);
     mysql_free_result(result);
 
-    sprintf(sql_select, "select user_id, file_name, hash, is_del from files where hash = '%s'", file_info.md5);
+    sprintf(sql_select, "select user_id, file_name, file_path, hash, is_del from files where hash = '%s'", file_info.md5);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
@@ -48,13 +48,15 @@ void clientUploadFile(void *arg)
     }
     else
     {
+        char file_path[512] = {0};
+        sprintf(file_path, "%s%s", client->cur_path, file_info.file_name);
         while (row != NULL)
         {
-            if (atoi(row[0]) == user_id && atoi(row[3]) == 0)
+            if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[3], file_path) == 0)
             {
                 break;
             }
-            if (atoi(row[0]) == user_id && atoi(row[3]) == 1)
+            if (atoi(row[0]) == user_id && atoi(row[4]) == 1 && strcmp(row[3], file_path) == 0)
             {
                 // 修改对应is_del
                 char sql_update[1024] = {0};
@@ -63,6 +65,10 @@ void clientUploadFile(void *arg)
                 sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, path);
                 mysql_free_result(result);
                 result = excutesql(sql_select, conn);
+            }
+            if(atoi(row[0]) == user_id && strcmp(row[3], file_path) != 0)
+            {
+                insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
             }
             row = mysql_fetch_row(result);
         }
@@ -76,82 +82,50 @@ void clientUploadFile(void *arg)
     return;
 }
 
-// 在该函数中插入tranfiles_info信息
 void clientDownloadFile(void *arg)
 {
     Client_t *client = (Client_t *)arg;
-    FileInfo_t fileinfo, fileinfo_send;
-    memset(&fileinfo_send, 0, sizeof(FileInfo_t));
+    FileInfo_t fileinfo;
     recv(client->tunnel_fd, &fileinfo, sizeof(fileinfo), MSG_WAITALL);
-    memcpy(fileinfo_send.file_name, fileinfo.file_name, sizeof(fileinfo.file_name));
 
     // 查询文件表里是否有该实际文件
     char sql_select[1024] = {0};
-    char sql_insert[512] = {0};
-
     MYSQL *conn = threadConnectDB();
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
 
+    //获取用户id
+    sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+    mysql_free_result(result);
+
     char file_path[512] = {0};
-    sprintf(file_path, "%s%s", client->cur_path, fileinfo_send.file_name);
-    sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s'", file_path);
+    sprintf(file_path, "%s%s", client->cur_path, fileinfo.file_name);
+    sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s' and user_id = %d", file_path, user_id);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
     {
         // 没有该文件，下载信息错误
-        send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
+        send(client->tunnel_fd, &fileinfo, sizeof(fileinfo), 0);
         return;
     }
     else
     {
-        fileinfo_send.file_size = atol(row[1]);
-        memcpy(fileinfo_send.md5, row[2], sizeof(fileinfo_send.md5));
-        send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
+        memcpy(fileinfo.md5, row[2], sizeof(fileinfo.md5));
+        long file_size = atol(row[1]);
+        fileinfo.file_size = file_size;
 
-        // 获取用户id
-        memset(sql_select, 0, sizeof(sql_select));
-        sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
-        LOG_DEBUG("transfile", "%s", sql_select);
-        result = excutesql(sql_select, conn);
-        row = mysql_fetch_row(result);
-        int user_id = atoi(row[0]);
+        printf("file_size: %ld\n", fileinfo.file_size);
 
-        // 获取偏移值
-        off_t offset;
-        memset(sql_select, 0, sizeof(sql_select));
-        sprintf(sql_select, "select offset from transfile_info where hash = '%s' and user_id = %d", fileinfo_send.md5, user_id);
-        LOG_DEBUG("transfile", "%s", sql_select);
-
-        result = excutesql(sql_select, conn);
-        row = mysql_fetch_row(result);
-        if (row == NULL)
+        send(client->tunnel_fd, &fileinfo, sizeof(FileInfo_t), 0);
+        if (file_size != fileinfo.offset)
         {
-            offset = 0;
-        }
-        else
-        {
-            offset = atol(row[0]);
-        }
-        fileinfo_send.offset = offset;
-        sendFile(&fileinfo_send, client->tunnel_fd);
-        // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
-        if (fileinfo_send.is_complete)
-        {
-            // 完成发送
-            PRINT_DEBUG("insert");
-        }
-        else
-        {
-            // 在tranfiles表中保留数据
-            sprintf(sql_insert, "insert into transfile_info (status, offset, total_size, hash) values(%d, %ld, %ld, '%s')",
-                    2, fileinfo_send.offset, fileinfo_send.file_size, fileinfo_send.md5);
-            excutesql(sql_insert, conn);
+            sendFile(&fileinfo, client->tunnel_fd);
         }
     }
-    closeDB(conn);
-    return;
 }
 
 void recvFile(FileInfo_t *file_info, int tunnel_fd)
@@ -193,7 +167,7 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
 
 void sendFile(FileInfo_t *file_info, int tunnel_fd)
 {
-    ssize_t bytes_sent;
+    long bytes_sent = 0;
     int file_fd;
 
     file_fd = open(file_info->md5, O_RDONLY);
@@ -206,12 +180,25 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
 
     struct stat stat_file;
     fstat(file_fd, &stat_file);
-
-    bytes_sent = sendfile(tunnel_fd, file_fd, &(file_info->offset), stat_file.st_size);
-    if (bytes_sent != stat_file.st_size)
+    long size = stat_file.st_size - file_info->offset;
+    long offset = file_info->offset + bytes_sent;
+    while (size > 0)
     {
-        file_info->offset = bytes_sent;
-        file_info->is_complete = false;
+        bytes_sent = sendfile(tunnel_fd, file_fd, &offset, size);
+        if(bytes_sent == -1)
+        {
+            break;
+        }
+        sleep(1);
+        size = size - bytes_sent;
+        offset = offset + bytes_sent;
+    }
+
+    if (size > 0)
+    {
+
+        PRINT_INFO("文件传输未完成！");
+        LOG_INFO("sendfile", "文件传输未完成");
         return;
     }
 

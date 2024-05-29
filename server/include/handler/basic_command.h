@@ -37,11 +37,12 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
  * 显示当前目录下的文件详细信息
  * @param resp 响应结构体
  * @param cli 客户端信息结构体
+ * @param conn 数据库连接
  * @return int 执行结果
  *  @retval 0 成功
  *  @return -1 失败
  */
-int llCmd(Response_t *resp, Client_t *cli);
+int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
 
 /**
  * @brief cd命令

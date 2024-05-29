@@ -98,6 +98,10 @@ void downloadFile(void *arg)
     char save_path[MAX_PATH_LEN];
     strcpy(file_path, command->arg1);
     strcpy(save_path, command->arg2);
+    if(strlen(save_path) == 0)
+    {
+        strcpy(save_path, file_path);
+    }
 
     PRINT_INFO("downloading file: %s -> %s", file_path, save_path);
 
@@ -105,11 +109,22 @@ void downloadFile(void *arg)
 
     // 接收文件信息结构体
     FileInfo_t file_info;
-    memset(&file_info, 1, sizeof(FileInfo_t));
+    memset(&file_info, 0, sizeof(FileInfo_t));
     // 目前只能下载当前一级目录下的文件
     strcpy(file_info.file_name, file_path);
-    file_info.offset = 0;
 
+    int file_fd;
+    file_fd = open(save_path, O_RDWR | O_CREAT | O_APPEND, 0666);
+    if (file_fd == -1)
+    {
+        perror("open");
+    }
+    else
+    {
+        struct stat fileStat;
+        fstat(file_fd, &fileStat);
+        file_info.offset = fileStat.st_size;
+    }
     // 发送文件信息结构体
     if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(FileInfo_t))
     {
@@ -128,18 +143,10 @@ void downloadFile(void *arg)
         PRINT_ERROR("download failed!");
         return;
     }
-
-    // 打开目标文件以写入数据
-    int file_fd;
-    file_fd = open(save_path, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (file_fd == -1)
-    {
-        PRINT_ERROR("failed to open file");
-        return;
-    }
-
     // 接收文件内容并写入目标文件
-    off_t remaining_bytes = file_info.file_size;
+    long remaining_bytes = file_info.file_size-file_info.offset;
+    printf("remain size: %ld\n", remaining_bytes);
+
     char buffer[BUFFER_SIZE];
     while (remaining_bytes > 0)
     {
