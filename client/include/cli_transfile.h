@@ -15,6 +15,6 @@ typedef struct
 } FileInfo_t;
 
 int uploadFile(int socket_fd, const char *file_path, const char *dest_path);
-int downloadFile(int socket_fd, const char *file_path, const char *save_path);
+int downloadFile(int socket_fd, const char *file_path, char *save_path);
 
 #endif /* __CLI_TRANSFILE_H */
