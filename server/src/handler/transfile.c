@@ -85,6 +85,7 @@ void clientDownloadFile(void *arg)
     FileInfo_t fileinfo, fileinfo_send;
     memset(&fileinfo_send, 0, sizeof(FileInfo_t));
     recv(client->tunnel_fd, &fileinfo, sizeof(fileinfo), MSG_WAITALL);
+    memcpy(fileinfo_send.file_name, fileinfo.file_name, sizeof(fileinfo.file_name));
 
     // 查询文件表里是否有该实际文件
     char sql_select[1024] = {0};
@@ -95,9 +96,8 @@ void clientDownloadFile(void *arg)
     MYSQL_ROW row;
 
     char file_path[512] = {0};
-    sprintf(file_path, "%s%s", client->cur_path, fileinfo.file_name);
+    sprintf(file_path, "%s%s", client->cur_path, fileinfo_send.file_name);
     sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s'", file_path);
-    puts(sql_select);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
@@ -110,13 +110,12 @@ void clientDownloadFile(void *arg)
     {
         fileinfo_send.file_size = atol(row[1]);
         memcpy(fileinfo_send.md5, row[2], sizeof(fileinfo_send.md5));
-        memcpy(fileinfo.md5, row[2], sizeof(fileinfo_send.md5));
-
         send(client->tunnel_fd, &fileinfo_send, sizeof(fileinfo_send), 0);
+
         // 获取用户id
         memset(sql_select, 0, sizeof(sql_select));
         sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
-        puts(sql_select);
+        LOG_DEBUG("transfile", "%s", sql_select);
         result = excutesql(sql_select, conn);
         row = mysql_fetch_row(result);
         int user_id = atoi(row[0]);
@@ -124,8 +123,9 @@ void clientDownloadFile(void *arg)
         // 获取偏移值
         off_t offset;
         memset(sql_select, 0, sizeof(sql_select));
-        sprintf(sql_select, "select offset from transfile_info where hash = '%s' and user_id = %d", fileinfo.md5, user_id);
-        puts(sql_select);
+        sprintf(sql_select, "select offset from transfile_info where hash = '%s' and user_id = %d", fileinfo_send.md5, user_id);
+        LOG_DEBUG("transfile", "%s", sql_select);
+
         result = excutesql(sql_select, conn);
         row = mysql_fetch_row(result);
         if (row == NULL)
@@ -136,19 +136,20 @@ void clientDownloadFile(void *arg)
         {
             offset = atol(row[0]);
         }
-        fileinfo.offset = offset;
-        sendFile(&fileinfo, client->tunnel_fd);
+        fileinfo_send.offset = offset;
+        sendFile(&fileinfo_send, client->tunnel_fd);
         // 根据file_info的标记位选择是在tranfile表中插入数据还是在files表中插入数据
-        if (fileinfo.is_complete)
+        if (fileinfo_send.is_complete)
         {
+            //完成发送
             PRINT_DEBUG("insert");
-            insertfiles(client, conn, fileinfo.file_name, 2, fileinfo.file_size, fileinfo.md5);
+            
         }
         else
         {
             // 在tranfiles表中保留数据
             sprintf(sql_insert, "insert into transfile_info (status, offset, total_size, hash) values(%d, %ld, %ld, '%s')",
-                    2, fileinfo.offset, fileinfo.file_size, fileinfo.md5);
+                    2, fileinfo_send.offset, fileinfo_send.file_size, fileinfo_send.md5);
             excutesql(sql_insert, conn);
         }
     }
