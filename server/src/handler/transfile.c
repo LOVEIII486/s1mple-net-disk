@@ -38,7 +38,7 @@ void clientUploadFile(void *arg)
     int user_id = atoi(row[0]);
     mysql_free_result(result);
 
-    sprintf(sql_select, "select user_id, file_name, hash, is_del from files where hash = '%s'", file_info.md5);
+    sprintf(sql_select, "select user_id, file_name, file_path, hash, is_del from files where hash = '%s'", file_info.md5);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
@@ -48,13 +48,15 @@ void clientUploadFile(void *arg)
     }
     else
     {
+        char file_path[512] = {0};
+        sprintf(file_path, "%s%s", client->cur_path, file_info.file_name);
         while (row != NULL)
         {
-            if (atoi(row[0]) == user_id && atoi(row[3]) == 0)
+            if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[3], file_path) == 0)
             {
                 break;
             }
-            if (atoi(row[0]) == user_id && atoi(row[3]) == 1)
+            if (atoi(row[0]) == user_id && atoi(row[4]) == 1 && strcmp(row[3], file_path) == 0)
             {
                 // 修改对应is_del
                 char sql_update[1024] = {0};
@@ -63,6 +65,10 @@ void clientUploadFile(void *arg)
                 sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, path);
                 mysql_free_result(result);
                 result = excutesql(sql_select, conn);
+            }
+            if(atoi(row[0]) == user_id && strcmp(row[3], file_path) != 0)
+            {
+                insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
             }
             row = mysql_fetch_row(result);
         }

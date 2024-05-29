@@ -24,37 +24,6 @@ static void prependString(char *original, const char *toPrepend)
     memcpy(original, toPrepend, toPrepend_len);
 }
 
-static char *file_type_to_str(mode_t mode, char *filename, char *str)
-{
-    switch (mode & __S_IFMT)
-    {
-    case __S_IFDIR:
-        snprintf(str, 1024, "%s/", filename);
-        break; // 目录
-    case __S_IFLNK:
-        snprintf(str, 1024, "%s@", filename);
-        break; // 符号链接
-    case __S_IFREG:
-        if (mode & S_IXUSR)
-            snprintf(str, 1024, "%s*", filename);
-        else
-            snprintf(str, 1024, "%s", filename);
-        break; // 常规文件
-    default:
-        snprintf(str, 1024, "%s", filename);
-        break;
-    }
-    return str;
-}
-
-static char *time_to_str(time_t mtime, char str[12])
-{
-    const char *month[] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
-    struct tm *time = localtime(&mtime);
-    sprintf(str, "%s %02d %02d:%02d", month[time->tm_mon], time->tm_mday, time->tm_hour, time->tm_min);
-    return str;
-}
-
 int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 {
     char cur_path[256] = {0};
@@ -84,6 +53,9 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_id from files where file_path = '%s'", cur_path);
+
+    PRINT_DEBUG("sql = %s", sql_select);
+
     result = excutesql(sql_select, conn);
 
     row = mysql_fetch_row(result);
@@ -98,7 +70,8 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     if (row == NULL)
     {
-        exitError(conn);
+        return -1;
+        // exitError(conn);
     }
 
     // 后期记得改成用row进行判空处理
@@ -166,7 +139,8 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     if (row == NULL)
     {
-        exitError(conn);
+        return -1;
+        // exitError(conn);
     }
 
     while (row != NULL)

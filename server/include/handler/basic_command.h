@@ -41,7 +41,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
  *  @retval 0 成功
  *  @return -1 失败
  */
-int llCmd(Response_t *resp, Client_t *cli);
+int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
 
 /**
  * @brief cd命令
