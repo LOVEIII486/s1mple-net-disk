@@ -1,21 +1,17 @@
 #include "handler/handler.h"
 #include "logger.h"
 
-#include <sys/socket.h>
+#include "handler/epoll.h"
+#include "handler/command.h"
+#include "handler/basic_command.h"
+#include "handler/transfile.h"
+
+#include "db/user.h"
+#include "ds/loop_queue.h"
+
 #include <sys/time.h>
 
-static void set_socket_timeout(int sockfd, int timeout_sec, int timeout_usec)
-{
-    struct timeval timeout;
-    timeout.tv_sec = timeout_sec;
-    timeout.tv_usec = timeout_usec;
-
-    if (setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) < 0)
-    {
-        perror("setsockopt failed");
-        exit(EXIT_FAILURE);
-    }
-}
+#define TIME_OUT 30
 
 int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
 {
@@ -120,6 +116,7 @@ int handleUser(Client_t *client, MYSQL *conn)
 
     // 创建用户
     UserInfo_t user;
+    memset(&user, 0, sizeof(UserInfo_t));
 
     // 超时断开
     if (recvuser(&user, client) == -1)
@@ -173,10 +170,40 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
         epollAdd(tunnel_epoll_fd, cluster->tunnel->socket_fd);
     }
 
+    LoopQueue_t *time_queue = createLoopQueue(TIME_OUT);
+    for (int i = 0; i < TIME_OUT; i++)
+    {
+        int *time = CALLOC(int, (server->max_connections)); // time表示时间轮盘上的一个时间点 0-29s
+        // 把time_queue->array[i]初始化为-1
+        for (int j = 0; j < server->max_connections; j++)
+        {
+            time[j] = -1;
+        }
+        enqueueLoop(time_queue, time);
+    }
+
     while (1)
     {
         struct epoll_event events[5];
-        int event_num = epoll_wait(epoll_fd, events, 5, 10);
+        int event_num = epoll_wait(epoll_fd, events, 5, 1000);
+
+        // 检测时间轮盘中是否有客户端超时
+        time_t current_time = time(NULL);
+        int time_seconds = (int)current_time % 30;
+        for (int i = 0; i < server->max_connections; i++)
+        {
+            if (time_queue->array[time_seconds][i] != -1)
+            {
+                // 超时断开
+                // PRINT_INFO("close %d:%d", time_seconds, time_queue->array[time_seconds][i]);
+                PRINT_INFO("Client-%d 超时断开", i);
+                LOG_INFO("Handler", "Client-%d 超时断开", i);
+                closeConnection(&client_list->clients[i]);
+                // 从时间轮盘中移除该客户端
+                time_queue->array[time_seconds][i] = -1;
+            }
+        }
+
         for (int i = 0; i < event_num; i++)
         {
             int cfd = events[i].data.fd;  // 就绪fd
@@ -189,8 +216,6 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     {
                         // 接收新连接
                         acceptConnection(server, &client_list->clients[n]);
-                        // 设置超时时间为15s
-                        set_socket_timeout(client_list->clients[n].socket_fd, 15, 0);
 
                         if (handleUser(&client_list->clients[n], conn) == 0)
                         {
@@ -198,6 +223,13 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                             sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(Tunnel_t), 0);
                             // 接收隧道连接
                             acceptTunnelConnection(&cluster->tunnel[0], &client_list->clients[n]);
+
+                            time_t current_time = time(NULL);
+                            int time_seconds = (int)current_time % 30;
+                            // 将该客户端socket_fd放入时间轮盘对应的时间点
+                            time_queue->array[time_seconds][n] = client_list->clients[n].socket_fd;
+                            // PRINT_INFO("login %d:%d", time_seconds, time_queue->array[time_seconds][n]);
+
                             epollAdd(epoll_fd, client_list->clients[n].socket_fd);
                         }
                         else
@@ -225,6 +257,7 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     {
                         PRINT_INFO("Server shutting down...");
                         LOG_INFO("Handler", "Server shutting down...");
+                        destroyLoopQueue(time_queue);
                         return;
                     }
                     else
@@ -244,10 +277,43 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     // 找到对应的客户端信息结构体
                     if (cfd == client_list->clients[n].socket_fd)
                     {
+                        // 更新时间轮盘中该客户端所在的时间点
+
                         if (handleCommand(pool, &client_list->clients[n], conn) != 0)
                         {
+                            // 从时间轮盘中移除该客户端
+                            for (int i = 0; i < TIME_OUT; i++)
+                            {
+                                for (int j = 0; j < server->max_connections; j++)
+                                {
+                                    if (time_queue->array[i][j] == cfd)
+                                    {
+                                        time_queue->array[i][j] = -1;
+                                    }
+                                }
+                            }
+
                             epollDel(epoll_fd, cfd);
                             closeConnection(&client_list->clients[n]);
+                        }
+                        else
+                        {
+                            // 从时间轮盘中移除该客户端之前所在的位置
+                            for (int i = 0; i < TIME_OUT; i++)
+                            {
+                                for (int j = 0; j < server->max_connections; j++)
+                                {
+                                    if (time_queue->array[i][j] == cfd)
+                                    {
+                                        time_queue->array[i][j] = -1;
+                                        // PRINT_INFO("old %d:%d", i, time_queue->array[i][j]);
+                                    }
+                                }
+                            }
+                            time_t current_time = time(NULL);
+                            int time_seconds = (int)current_time % 30;
+                            time_queue->array[time_seconds][n] = cfd;
+                            // PRINT_INFO("new %d:%d", time_seconds, time_queue->array[time_seconds][n]);
                         }
                         break;
                     }

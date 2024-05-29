@@ -1,5 +1,6 @@
 #include "config.h"
 #include "utils.h"
+
 #include "yyjson/yyjson.h"
 
 int loadServerConfig(const char *file_path, ServerConfig_t *config)

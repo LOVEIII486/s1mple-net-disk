@@ -1,4 +1,5 @@
 #include "db/user.h"
+
 #include <sys/stat.h>
 #include <sys/random.h>
 #include <crypt.h>
@@ -6,7 +7,7 @@
 int recvuser(UserInfo_t *user, Client_t *cli)
 {
     int ret = recvAll(cli->socket_fd, user, sizeof(UserInfo_t), 0);
-    PRINT_INFO("username = %s userpass = %s", user->name, user->password);
+    PRINT_DEBUG("username = %s userpass = %s", user->name, user->password);
     // 更新当前路径并创建对应目录
     strcpy(cli->cur_path, "/");
     return ret;

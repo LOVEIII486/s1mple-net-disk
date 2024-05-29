@@ -46,7 +46,7 @@ void submitTask(ThreadPool_t *pool, void (*function)(void *), void *arg);
 
 /**
  * @brief 子线程入口函数
- *
+ *  子线程工作函数内部只释放任务结构体，不释放其中对应的参数所申请的空间
  * @param args 固定格式参数
  * @return void* 固定返回 NULL
  */

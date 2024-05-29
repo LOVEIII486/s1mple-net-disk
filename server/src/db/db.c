@@ -84,7 +84,7 @@ void exitError(MYSQL *conn)
 
 void selectUsers(MYSQL *conn)
 {
-    if (mysql_query(conn, "SELECT user_id, username, email, created_time FROM users"))
+    if (mysql_query(conn, "SELECT user_id, username, created_time FROM users"))
     {
         exitError(conn);
     }

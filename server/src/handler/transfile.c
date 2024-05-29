@@ -1,16 +1,14 @@
-#include "db/file.h"
 #include "handler/transfile.h"
 #include "logger.h"
-#include "handler/command.h"
 #include "network.h"
 #include "db/db.h"
+#include "db/file.h"
 
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/sendfile.h>
 #include <sys/mman.h>
 #include <fcntl.h>
-#include "db/file.h"
 
 void clientUploadFile(void *arg)
 {
