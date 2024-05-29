@@ -12,12 +12,16 @@
 #include <time.h>
 #include <unistd.h>
 
-#define ARR_LEN(arr) (sizeof(arr) / sizeof((arr)[0])) /// 求数组长度
+#define ARR_LEN(arr) (sizeof(arr) / sizeof((arr)[0])) ///< 求数组长度
 
-#define MALLOC(type, count) ((type *)malloc(sizeof(type) * (count)))             /// malloc宏函数
-#define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))                /// calloc宏函数
-#define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count))) /// realloc宏函数
+#define MALLOC(type, count) ((type *)malloc(sizeof(type) * (count)))             ///< malloc宏函数
+#define CALLOC(type, count) ((type *)calloc(count, sizeof(type)))                ///< calloc宏函数
+#define REALLOC(ptr, type, count) ((type *)realloc(ptr, sizeof(type) * (count))) ///< realloc宏函数
 
+/**
+ * @brief 打印信息到终端，末尾自动加换行
+ *
+ */
 #define PRINT_INFO(fmt, ...) fprintf(stderr, "[INFO] " fmt "\n", ##__VA_ARGS__)
 
 #ifdef DEBUG
