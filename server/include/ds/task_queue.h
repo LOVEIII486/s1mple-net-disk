@@ -21,9 +21,9 @@ typedef struct task_s
  */
 typedef struct task_queue_s
 {
-    Task_t *front;
-    Task_t *rear;
-    int size;
+    Task_t *front; /**< 队头 */
+    Task_t *rear;  /**< 队尾 */
+    int size;      /**< 任务队列大小 */
 } TaskQueue_t;
 
 /**
@@ -32,21 +32,26 @@ typedef struct task_queue_s
  * @return TaskQueue_t* 返回任务队列结构体指针
  */
 TaskQueue_t *createTaskQueue();
+
 /**
  * @brief 销毁任务队列结构体
  *
  * @param queue 任务队列结构体
  */
 void destroyTaskQueue(TaskQueue_t *queue);
+
 /**
  * @brief 任务队列入队
  * @todo 阻塞队列
  *
  * @param queue 任务队列结构体
  * @param task 任务结构体
- * @return int 返回 -1 队列已满
+ * @return int 返回是否入队成功
+ *  @retval 0 成功
+ *  @retval -1 失败
  */
 int enqueue(TaskQueue_t *queue, Task_t *task);
+
 /**
  * @brief 任务队列出队
  *

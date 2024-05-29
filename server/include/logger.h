@@ -3,16 +3,20 @@
 
 #include "config.h"
 
-#ifndef MAX_LOG_FILES
-#define MAX_LOG_FILES 5
+#ifndef MAX_LOG_FILES   /// 如果未定义最大日志文件数则默认为5
+#define MAX_LOG_FILES 5 ///< 最大日志文件数
 #endif
 
-typedef enum // 日志级别
+/**
+ * @brief 日志级别
+ *
+ */
+typedef enum
 {
-    LOG_LEVEL_INFO,
-    LOG_LEVEL_WARNING,
-    LOG_LEVEL_ERROR,
-    LOG_LEVEL_DEBUG
+    LOG_LEVEL_INFO,    ///< 信息
+    LOG_LEVEL_WARNING, ///< 警告
+    LOG_LEVEL_ERROR,   ///< 错误
+    LOG_LEVEL_DEBUG    ///< 调试
 } LogLevel_t;
 
 /**
@@ -34,7 +38,7 @@ void logMessage(LogLevel_t level, const char *func, const char *module, const ch
 
 /**
  * @brief 关闭日志系统
- *
+ *  关闭日志系统，释放资源。
  */
 void closeLog();
 
@@ -42,7 +46,7 @@ void closeLog();
 #define LOG_WARNING(module, format, ...) logMessage(LOG_LEVEL_WARNING, __func__, module, format, ##__VA_ARGS__)
 #define LOG_ERROR(module, format, ...) logMessage(LOG_LEVEL_ERROR, __func__, module, format, ##__VA_ARGS__)
 
-#ifdef DEBUG
+#ifdef DEBUG /// 显示DEBUG信息
 #define LOG_DEBUG(module, format, ...) logMessage(LOG_LEVEL_DEBUG, __func__, module, format, ##__VA_ARGS__)
 #else
 #define LOG_DEBUG(module, format, ...)
