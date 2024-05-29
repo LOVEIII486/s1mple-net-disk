@@ -12,7 +12,7 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
         char input[512];
         printf("\033[1m\033[32m%s: \033[0m", user->name);
         printf("\033[1m\033[34m%.*s\033[0m", len, cmd_line);
-        printf("\033[1m\033[31m $ \033[0m");
+        printf("\033[1m\033[38;5;208m $ \033[0m");
         fgets(input, sizeof(input), stdin);
         input[strcspn(input, "\n")] = '\0'; // 移除换行符
 

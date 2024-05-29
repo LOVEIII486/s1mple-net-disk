@@ -75,9 +75,9 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
     PRINT_DEBUG("sql = %s", sql_select);
 
-    //PRINT_DEBUG("before sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
+    // PRINT_DEBUG("before sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
     result = excutesql(sql_select, conn);
-    //PRINT_DEBUG("after sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
+    // PRINT_DEBUG("after sql cur_path = %s; len: %ld ", cli->cur_path, sizeof(cli->cur_path));
 
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
@@ -94,7 +94,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
-    sprintf(sql_select, "select file_name from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
+    sprintf(sql_select, "select file_name, file_type from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
     result = excutesql(sql_select, conn);
     if (result == NULL)
     {
@@ -105,8 +105,18 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     //  判空处理
     while ((row = mysql_fetch_row(result)))
     {
-        strcat(resp->resp, row[0]);
-        strcat(resp->resp, "\t");
+        if (strcmp(row[1], "dir") == 0)
+        {
+            strcat(resp->resp, "\033[1m\033[34m");
+            strcat(resp->resp, row[0]);
+            strcat(resp->resp, "/\t\033[0m");
+        }
+        else if (strcmp(row[1], "file") == 0)
+        {
+            strcat(resp->resp, "\033[37m");
+            strcat(resp->resp, row[0]);
+            strcat(resp->resp, "\t\033[0m");
+        }
     }
 
     mysql_free_result(result);
@@ -114,7 +124,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     resp->resp_len = strlen(resp->resp); // 重新计算长度
 
     strcpy(cli->cur_path, cur_path);
-    //PRINT_INFO("clipath = %s", cli->cur_path);
+    // PRINT_INFO("clipath = %s", cli->cur_path);
 
     return 0;
 }
