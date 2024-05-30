@@ -27,20 +27,14 @@ int main(int argc, char *argv[])
 
     int socket_fd = initClientTcp(server_ip, server_port);
 
-    UserInfo_t user;
     Tunnel_t tunnel;
-    int tunnel_fd = -1;
-    if (authMenu(socket_fd, &user) == 0)
-    {
-        tunnel_fd = connectTunnel(socket_fd, &tunnel);
-        handleCommand(&user, socket_fd, tunnel_fd);
-    }
+    int tunnel_fd = connectTunnel(socket_fd, &tunnel);
+
+    UserInfo_t user;
+    handleCommand(&user, socket_fd, tunnel_fd);
 
     closeClientTcp(socket_fd);
-    if (tunnel_fd != -1)
-    {
-        closeClientTcp(tunnel_fd);
-    }
+    closeClientTcp(tunnel_fd);
     PRINT_INFO("Bye!");
 
     return 0;

@@ -10,18 +10,19 @@
  */
 typedef enum
 {
-    CMD_LOGIN,    /**< 登录命令 */
-    CMD_QUIT,     /**< 退出命令 */
-    CMD_LS,       /**< 列出文件列表命令 */
-    CMD_LL,       /**< 列出详细文件列表命令 */
-    CMD_CD,       /**< 切换目录命令 */
-    CMD_PWD,      /**< 显示当前目录命令 */
-    CMD_REMOVE,   /**< 删除文件命令 */
-    CMD_MV,       /**< 移动文件命令 */
-    CMD_MKDIR,    /**< 创建目录命令 */
-    CMD_DOWNLOAD, /**< 下载文件命令 */
-    CMD_UPLOAD,   /**< 上传文件命令 */
-    CMD_INVALID,  /**< 无效命令 */
+    CMD_LOGIN,    ///< 登录
+    CMD_SIGNUP,   ///< 注册
+    CMD_QUIT,     ///< 退出
+    CMD_LS,       ///< 列出文件列表
+    CMD_LL,       ///< 列出详细文件列表
+    CMD_CD,       ///< 切换当前目录
+    CMD_PWD,      ///< 显示当前目录路径
+    CMD_REMOVE,   ///< 删除文件或目录
+    CMD_MV,       ///< 移动文件或目录
+    CMD_MKDIR,    ///< 创建目录
+    CMD_DOWNLOAD, ///< 下载文件
+    CMD_UPLOAD,   ///< 上传文件
+    CMD_INVALID,  ///< 无效命令
 } CommandType_t;
 
 /**

@@ -1,5 +1,6 @@
 #include "cli_handler.h"
 #include "cli_network.h"
+#include "cli_auth.h"
 #include "thread.h"
 #include "color.h"
 
@@ -8,6 +9,9 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
     char cmd_line[512] = {0};
     strcpy(cmd_line, "/");
     int len = sizeof(cmd_line);
+
+    bool is_login = false;
+
     while (1)
     {
         char line[512] = {0};
@@ -28,8 +32,34 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
             continue;
         }
 
-        sendAll(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
+        if (command.type == CMD_QUIT)
+        {
+            printf("Executing quit command.\n"); // 直接返回
+            return;
+        }
 
+        if (!is_login && command.type == CMD_LOGIN)
+        {
+            if (login(&command, user, socket_fd) == 0)
+            {
+                is_login = true;
+            }
+            continue;
+        }
+        else if (!is_login && command.type == CMD_SIGNUP)
+        {
+            signUp(&command, user, socket_fd);
+            continue;
+        }
+
+        if (!is_login)
+        {
+            PRINT_INFO("Please login!");
+            continue;
+        }
+
+        // 确定登录后再发送命令
+        sendAll(socket_fd, &command, sizeof(Command_t), 0); // 先发送命令结构体
         if (command.type == CMD_DOWNLOAD)
         {
             command.client_fd = tunnel_fd;
@@ -87,9 +117,6 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
             }
             switch (command.type)
             {
-            case CMD_QUIT:
-                printf("Executing quit command.\n"); // 直接返回
-                return;
             case CMD_LS:
                 if (resp.resp != NULL)
                 {

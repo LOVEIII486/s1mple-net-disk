@@ -17,6 +17,10 @@ Command_t parseCommand(const char *input)
     {
         command.type = CMD_LOGIN;
     }
+    else if (strcmp(cmd, "signup") == 0)
+    {
+        command.type = CMD_SIGNUP;
+    }
     else if (strcmp(cmd, "quit") == 0)
     {
         command.type = CMD_QUIT;
@@ -70,7 +74,8 @@ bool isValidCommand(CommandType_t cmd_type)
 {
     switch (cmd_type)
     {
-    case CMD_LOGIN:    
+    case CMD_LOGIN:
+    case CMD_SIGNUP:
     case CMD_QUIT:
     case CMD_LS:
     case CMD_LL:
