@@ -2,37 +2,10 @@
 #include "cli_network.h"
 #include "cli_handler.h"
 
-int signup(UserInfo_t *new_user)
+int login(Command_t *command, UserInfo_t *user, int socket_fd)
 {
-    new_user->if_login = false;
-    while (1)
-    {
-        printf("请输入用户名：\n");
-        scanf("%50s", new_user->name);
-        char pass1[51] = {0};
-        printf("请输入密码： \n");
-        scanf("%50s", pass1);
-        char pass2[51] = {0};
-        printf("请再次输入密码：\n");
-        scanf("%50s", pass2);
-        if (strcmp(pass1, pass2) == 0)
-        {
-            strcpy(new_user->password, pass1);
-            printf("正在验证身份请稍后...\n");
-            char c;
-            while ((c = getchar()) != '\n')
-                ;
-            return 0;
-        }
-        else
-        {
-            printf("两次输入的密码不一致，请重新注册！\n");
-        }
-    }
-}
+    sendAll(socket_fd, command, sizeof(Command_t), 0); // 先发送命令结构体
 
-int login(UserInfo_t *user)
-{
     user->if_login = true;
     printf("请输入用户名：\n");
     scanf("%50s", user->name);
@@ -43,60 +16,128 @@ int login(UserInfo_t *user)
     char c;
     while ((c = getchar()) != '\n')
         ;
+
+    sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
+
+    Response_t resp;
+    memset(&resp, 0, sizeof(Response_t));
+
+    if (recvAll(socket_fd, &resp, sizeof(resp) - sizeof(char *), 0) == 0)
+    {
+        PRINT_ERROR("Server closed connection while receiving response");
+        return -1;
+    }
+    // 接收可变大小的 resp 部分
+    if (resp.resp_len > 0)
+    {
+        resp.resp = (char *)malloc(resp.resp_len + 1);
+        if (resp.resp == NULL)
+        {
+            PRINT_ERROR("failed to malloc resp.resp");
+            return -1;
+        }
+
+        if (recvAll(socket_fd, resp.resp, resp.resp_len, 0) == 0)
+        {
+            PRINT_ERROR("Server closed connection while receiving response");
+            free(resp.resp);
+            return -1;
+        }
+        resp.resp[resp.resp_len] = '\0'; // 确保字符串以 '\0' 结尾
+    }
+    else
+    {
+        resp.resp = NULL;
+    }
+
+    if (!resp.if_success)
+    {
+        PRINT_INFO("Login failed!");
+        if (resp.resp != NULL)
+        {
+            puts(resp.resp);
+            free(resp.resp);
+        }
+        return -1;
+    }
+
+    printf("Login success!\n");
     return 0;
 }
 
-int authMenu(int socket_fd, UserInfo_t *user)
+int signUp(Command_t *command, UserInfo_t *user, int socket_fd)
 {
+    sendAll(socket_fd, command, sizeof(Command_t), 0); // 先发送命令结构体
+
+    user->if_login = false;
     while (1)
     {
-        printf("请输入(1或者2) 1.登录 , 2.注册\n");
-        int choice;
-        scanf("%d", &choice);
-        if (choice == 1)
+        printf("请输入用户名：\n");
+        scanf("%50s", user->name);
+        char pass1[51] = {0};
+        printf("请输入密码： \n");
+        scanf("%50s", pass1);
+        char pass2[51] = {0};
+        printf("请再次输入密码：\n");
+        scanf("%50s", pass2);
+        if (strcmp(pass1, pass2) == 0)
         {
-            login(user);
-
-            sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
-            Response_t resp;
-            recvAll(socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
-            if (resp.if_success)
-            {
-                printf("登录成功！\n");
-                break;
-            }
-            else
-            {
-                printf("登录失败！\n");
-                return -1;
-            }
-        }
-        else if (choice == 2)
-        {
-            signup(user);
-
-            sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
-            Response_t resp;
-            recvAll(socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
-            if (resp.if_success)
-            {
-                printf("注册成功！\n");
-                break;
-            }
-            else
-            {
-                printf("注册失败！\n");
-                return -2;
-            }
-        }
-        else
-        {
-            printf("输入错误，请重新输入\n");
+            strcpy(user->password, pass1);
             char c;
             while ((c = getchar()) != '\n')
                 ;
-            continue;
+            break;
+        }
+        else
+        {
+            printf("两次输入的密码不一致，请重新注册！\n");
         }
     }
+
+    sendAll(socket_fd, user, sizeof(UserInfo_t), 0);
+
+    Response_t resp;
+    memset(&resp, 0, sizeof(Response_t));
+
+    if (recvAll(socket_fd, &resp, sizeof(resp) - sizeof(char *), 0) == 0)
+    {
+        PRINT_ERROR("Server closed connection while receiving response");
+        return -1;
+    }
+    // 接收可变大小的 resp 部分
+    if (resp.resp_len > 0)
+    {
+        resp.resp = (char *)malloc(resp.resp_len + 1);
+        if (resp.resp == NULL)
+        {
+            PRINT_ERROR("failed to malloc resp.resp");
+            return -1;
+        }
+
+        if (recvAll(socket_fd, resp.resp, resp.resp_len, 0) == 0)
+        {
+            PRINT_ERROR("Server closed connection while receiving response");
+            free(resp.resp);
+            return -1;
+        }
+        resp.resp[resp.resp_len] = '\0'; // 确保字符串以 '\0' 结尾
+    }
+    else
+    {
+        resp.resp = NULL;
+    }
+
+    if (!resp.if_success)
+    {
+        PRINT_INFO("Sign up failed!");
+        if (resp.resp != NULL)
+        {
+            puts(resp.resp);
+            free(resp.resp);
+        }
+        return -1;
+    }
+
+    printf("Sign up success!\n");
     return 0;
 }

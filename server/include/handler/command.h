@@ -12,6 +12,7 @@
 typedef enum
 {
     CMD_LOGIN,    ///< 登录
+    CMD_SIGNUP,   ///< 注册
     CMD_QUIT,     ///< 退出
     CMD_LS,       ///< 列出文件列表
     CMD_LL,       ///< 列出详细文件列表

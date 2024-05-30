@@ -18,6 +18,10 @@
  */
 int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn);
 
+int handleLogin(Client_t *client, MYSQL *conn);
+int handleSignUp(Client_t *client, MYSQL *conn);
+
+
 /**
  * @brief 处理客户端请求
  *

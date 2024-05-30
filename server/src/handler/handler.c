@@ -43,6 +43,17 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     LOG_DEBUG("Handler", "Received command from client: %s %s %s",
               cmd->name, cmd->arg1, cmd->arg2);
 
+    if(cmd->type == CMD_LOGIN)
+    {
+        handleLogin(client, conn);
+        return 0;
+    }
+    else if (cmd->type ==CMD_SIGNUP)
+    {
+        handleSignUp(client, conn);
+        return 0;
+    }
+
     if (cmd->type == CMD_DOWNLOAD)
     {
         PRINT_INFO("sendfile to client");
@@ -109,7 +120,37 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     return 0;
 }
 
-int handleUser(Client_t *client, MYSQL *conn)
+int handleLogin(Client_t *client, MYSQL *conn)
+{
+    Response_t resp;
+    memset(&resp, 0, sizeof(Response_t));
+    // 创建用户
+    UserInfo_t user;
+    memset(&user, 0, sizeof(UserInfo_t));
+    // 超时断开
+    if (recvuser(&user, client) == -1)
+    {
+        resp.if_success = false;
+        sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+        return -1;
+    }
+
+    int ret_auth = authUser(conn, &user);
+    // -1 验证失败：找不到对应用户、密码错误
+    if (ret_auth == -1 || ret_auth == -2)
+    {
+        resp.if_success = false;
+        sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+        return -1;
+    }
+    memcpy(&client->user_info, &user, sizeof(UserInfo_t));
+    resp.if_success = true;
+    sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+
+    return 0;
+}
+
+int handleSignUp(Client_t *client, MYSQL *conn)
 {
     Response_t resp;
     memset(&resp, 0, sizeof(Response_t));
@@ -126,31 +167,16 @@ int handleUser(Client_t *client, MYSQL *conn)
         return -1;
     }
 
-    if (user.if_login)
+    int ret_insert = insertUsers(conn, &user);
+    // -2 注册失败
+    if (ret_insert != 0)
     {
-        int ret_auth = authUser(conn, &user);
-        // -1 验证失败：找不到对应用户、密码错误
-        if (ret_auth == -1 || ret_auth == -2)
-        {
-            resp.if_success = false;
-            sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
-            return -1;
-        }
-        memcpy(&client->user_info, &user, sizeof(UserInfo_t));
+        resp.if_success = false;
+        sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+        return -2;
     }
-    else
-    {
-        int ret_insert = insertUsers(conn, &user);
-        // -2 注册失败
-        if (ret_insert != 0)
-        {
-            resp.if_success = false;
-            sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
-            return -2;
-        }
-        memcpy(&client->user_info, &user, sizeof(UserInfo_t));
-        inserthome(conn, client);
-    }
+    memcpy(&client->user_info, &user, sizeof(UserInfo_t));
+    inserthome(conn, client);
 
     resp.if_success = true;
     sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
@@ -216,26 +242,17 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                     {
                         // 接收新连接
                         acceptConnection(server, &client_list->clients[n]);
-
-                        if (handleUser(&client_list->clients[n], conn) == 0)
-                        {
-                            // 发送新的隧道连接，现在默认发送第一个隧道
-                            sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(Tunnel_t), 0);
-                            // 接收隧道连接
-                            acceptTunnelConnection(&cluster->tunnel[0], &client_list->clients[n]);
-
-                            time_t current_time = time(NULL);
-                            int time_seconds = (int)current_time % 30;
-                            // 将该客户端socket_fd放入时间轮盘对应的时间点
-                            time_queue->array[time_seconds][n] = client_list->clients[n].socket_fd;
-                            // PRINT_INFO("login %d:%d", time_seconds, time_queue->array[time_seconds][n]);
-
-                            epollAdd(epoll_fd, client_list->clients[n].socket_fd);
-                        }
-                        else
-                        {
-                            // closeConnection(&client_list->clients[n]);
-                        }
+                        // 发送新的隧道连接，现在默认发送第一个隧道
+                        sendAll(client_list->clients[n].socket_fd, &cluster->tunnel[0], sizeof(Tunnel_t), 0);
+                        // 接收隧道连接
+                        acceptTunnelConnection(&cluster->tunnel[0], &client_list->clients[n]);
+                        time_t current_time = time(NULL);
+                        int time_seconds = (int)current_time % 30;
+                        // 将该客户端socket_fd放入时间轮盘对应的时间点
+                        time_queue->array[time_seconds][n] = client_list->clients[n].socket_fd;
+                        // PRINT_INFO("login %d:%d", time_seconds, time_queue->array[time_seconds][n]);
+                        // 放入监听
+                        epollAdd(epoll_fd, client_list->clients[n].socket_fd);
 
                         break;
                     }
