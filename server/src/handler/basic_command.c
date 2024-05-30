@@ -185,7 +185,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     char size_str[64]; // 用于存储格式化后的文件大小字符串
     while (row != NULL)
     {
-        formatFileSize(size_str, sizeof(size_str), atoi(row[1]));
+        formatFileSize(size_str, sizeof(size_str), atol(row[1]));
 
         strcat(resp->resp, row[0]); // 文件类型
         strcat(resp->resp, "\t");
@@ -225,12 +225,28 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
 
 int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
 {
-    char *p_curr_path;
-    char *p_cli_path;
+    char *p_curr_path = NULL;
+    char *p_cli_path = NULL;
     char str_cpy[256] = {0};
-    strcpy(str_cpy, dir_path);
+    if (strlen(dir_path) != 0)
+    {
+        strcpy(str_cpy, dir_path);
+    }
+    else
+    {
+        strcpy(str_cpy, "./");
+    }
+
     p_cli_path = strtok(str_cpy, "/");
-    if (!strcmp(p_cli_path, ".."))
+    if (p_cli_path == NULL)
+    {
+        strcpy(cli->cur_path, "/");
+        strcpy(resp->pwd, cli->cur_path);
+        resp->if_success = true;
+        return 0;
+    }
+
+    if (!strcmp(p_cli_path, "..")) // 如果输入 cd ..
     {
         Stack *stack = stack_create();
         p_curr_path = strtok(cli->cur_path, "/");
@@ -268,14 +284,8 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         strcpy(cli->cur_path, dest);
         strcpy(resp->pwd, dest);
     }
-    else if (!strcmp(p_cli_path, "."))
+    else if (!strcmp(p_cli_path, ".")) // 如果输入 cd .
     {
-        while (p_cli_path)
-        {
-            strcat(cli->cur_path, "/");
-            p_cli_path = strtok(NULL, "/");
-            strcat(cli->cur_path, p_cli_path);
-        }
         strcpy(resp->pwd, cli->cur_path);
     }
     else
@@ -290,6 +300,7 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         row = mysql_fetch_row(result);
         int user_id = atoi(row[0]);
 
+        PRINT_DEBUG("dir_path = %s", dir_path);
         char sql[512] = {0};
         sprintf(sql, "select is_del from files where file_path = '%s%s/' and file_type = 1 and user_id = %d", cli->cur_path, dir_path, user_id);
         puts(sql);
@@ -300,6 +311,7 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         {
             char *res = (char *)calloc(128, 1);
             strcpy(res, "path is not exit!");
+            resp->resp_len = 128;
             resp->resp = res;
             return -1;
         }
@@ -354,6 +366,19 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
 
 int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
 {
+    if (strlen(dir_name) == 0)
+    {
+        resp->if_success = false;
+
+        char *res = CALLOC(char, 50);
+        strcpy(res, "failed to mkdir: missing operand");
+        PRINT_DEBUG("failed to mkdir: missing operand");
+        resp->resp = res;
+        resp->resp_len = 50;
+
+        return -1;
+    }
+
     insertfiles(cli, conn, dir_name, 1, 0, NULL);
     resp->if_success = true;
     return 0;
