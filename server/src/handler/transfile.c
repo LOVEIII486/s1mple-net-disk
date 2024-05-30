@@ -65,10 +65,12 @@ void clientUploadFile(void *arg)
                 sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, path);
                 mysql_free_result(result);
                 result = excutesql(sql_select, conn);
+                break;
             }
             if(atoi(row[0]) == user_id && strcmp(row[3], file_path) != 0)
             {
                 insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+                break;
             }
             row = mysql_fetch_row(result);
         }
