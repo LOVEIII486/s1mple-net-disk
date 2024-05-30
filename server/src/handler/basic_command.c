@@ -1,6 +1,7 @@
 #include "handler/basic_command.h"
 #include "ds/path_stack.h"
 #include "db/file.h"
+#include "logger.h"
 #include "color.h"
 
 #include <sys/mman.h>
@@ -65,7 +66,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     MYSQL_ROW row;
     // 获取用户id
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
-    PRINT_DEBUG("sql = %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "获取用户id = %s", sql_select);
 
     result = excutesql(sql_select, conn);
 
@@ -76,7 +77,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_id from files where file_path = '%s' and user_id = %d", cur_path, user_id);
-    PRINT_DEBUG("pid sql = %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "获取父目录id = %s", sql_select);
 
     result = excutesql(sql_select, conn);
 
@@ -87,7 +88,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_name, file_type from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
-    PRINT_DEBUG("sql = %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "查询当前目录的所有文件 = %s", sql_select);
     result = excutesql(sql_select, conn);
 
     row = mysql_fetch_row(result);
@@ -149,7 +150,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     MYSQL_ROW row;
     // 获取用户id
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
-    PRINT_DEBUG("sql = %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "获取用户id = %s", sql_select);
 
     result = excutesql(sql_select, conn);
 
@@ -160,7 +161,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 获取父目录id
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_id from files where file_path = '%s' and user_id = %d", cur_path, user_id);
-    PRINT_DEBUG("sql = %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "获取父目录id = %s", sql_select);
     result = excutesql(sql_select, conn);
 
     row = mysql_fetch_row(result);
@@ -170,7 +171,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     // 查询当前目录的所有文件
     memset(sql_select, 0, sizeof(sql_select));
     sprintf(sql_select, "select file_type, file_size, created_time, file_name, created_time from files where parent_id = %d and is_del = 0 and user_id = %d", parent_id, user_id);
-    PRINT_DEBUG("sql: %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "查询当前目录的所有文件 = %s", sql_select);
 
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
@@ -300,10 +301,11 @@ int cdCmd(Response_t *resp, char *dir_path, Client_t *cli, MYSQL *conn)
         row = mysql_fetch_row(result);
         int user_id = atoi(row[0]);
 
-        PRINT_DEBUG("dir_path = %s", dir_path);
+        // PRINT_DEBUG("dir_path = %s", dir_path);
         char sql[512] = {0};
         sprintf(sql, "select is_del from files where file_path = '%s%s/' and file_type = 1 and user_id = %d", cli->cur_path, dir_path, user_id);
-        puts(sql);
+        LOG_DEBUG("Basic Cmd", "查找路径 = %s", sql);
+
         result = excutesql(sql, conn);
         memset(&row, 0, sizeof(MYSQL_ROW));
         row = mysql_fetch_row(result);
@@ -333,6 +335,7 @@ int pwdCmd(Response_t *resp, Client_t *cli)
 {
     strcpy(resp->pwd, cli->cur_path);
     resp->if_success = true;
+    LOG_DEBUG("Basic Cmd", "pwd = %s", resp->pwd);
     return 0;
 }
 
@@ -344,7 +347,7 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     MYSQL_ROW row;
 
     sprintf(sql_select, "select file_id from files where file_name = '%s'", cmd->arg1);
-    puts(sql_select);
+
     result = excutesql(sql_select, conn);
     memset(&row, 0, sizeof(MYSQL_ROW));
     row = mysql_fetch_row(result);
@@ -359,6 +362,7 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     }
 
     sprintf(sql_update, "update files set is_del = 1 where file_name = '%s'", cmd->arg1);
+    LOG_DEBUG("Basic Cmd", "删除文件 = %s", sql_select);
     excutesql(sql_update, conn);
     resp->if_success = true;
     return 0;

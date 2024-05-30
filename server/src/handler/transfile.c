@@ -13,16 +13,18 @@
 
 void clientUploadFile(void *arg)
 {
-    Client_t *client = (Client_t *)arg;
+    // 这里要建立一个临时变量存储好客户端的当前状态，否则用户可能切换工作目录
+    Client_t client = *(Client_t *)arg;
+
     FileInfo_t file_info;
     ssize_t bytes_received;
-    bytes_received = recv(client->tunnel_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
+    bytes_received = recv(client.tunnel_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
     if (bytes_received != sizeof(FileInfo_t))
     {
         PRINT_ERROR("recv file_info");
         return;
     }
-    LOG_INFO("recvFile", "Client-%d uploading file...", client->tunnel_fd);
+    LOG_INFO("recvFile", "Client-%d uploading file...", client.tunnel_fd);
     LOG_INFO("recvFile", "FileName: %s FileSize: %lu",
              file_info.file_name, file_info.file_size);
 
@@ -33,7 +35,7 @@ void clientUploadFile(void *arg)
     MYSQL *conn = threadConnectDB();
 
     // 获取用户id
-    sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
+    sprintf(sql_select, "select user_id from users where username = '%s'", client.user_info.name);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
@@ -45,14 +47,14 @@ void clientUploadFile(void *arg)
     if (row == NULL)
     {
         // 发一个file_info结构体标记偏移值
-        send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
-        recvFile(&file_info, client->tunnel_fd);
-        insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+        send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+        recvFile(&file_info, client.tunnel_fd);
+        insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
     }
     else
     {
         char file_path[512] = {0};
-        sprintf(file_path, "%s%s", client->cur_path, file_info.file_name);
+        sprintf(file_path, "%s%s", client.cur_path, file_info.file_name);
         while (row != NULL)
         {
             if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[2], file_path) == 0)
@@ -65,7 +67,7 @@ void clientUploadFile(void *arg)
                     struct stat fileStat;
                     stat(file_info.md5, &fileStat);
                     file_info.offset = fileStat.st_size;
-                    send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+                    send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
                     break;
                 }
                 else
@@ -74,8 +76,8 @@ void clientUploadFile(void *arg)
                     struct stat fileStat;
                     stat(file_info.md5, &fileStat);
                     file_info.offset = fileStat.st_size;
-                    send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
-                    recvFile(&file_info, client->tunnel_fd);
+                    send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+                    recvFile(&file_info, client.tunnel_fd);
                     char sql_update[1024] = {0};
                     sprintf(sql_update, "update files set file_size = %ld where user_id = %d and file_path = '%s'", file_info.file_size, user_id, file_path);
                     puts(sql_update);
@@ -94,7 +96,7 @@ void clientUploadFile(void *arg)
             }
             if (atoi(row[0]) == user_id && strcmp(row[2], file_path) != 0)
             {
-                insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+                insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
                 break;
             }
             row = mysql_fetch_row(result);
@@ -102,7 +104,7 @@ void clientUploadFile(void *arg)
         mysql_free_result(result);
         if (row == NULL)
         {
-            insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+            insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
         }
     }
     closeDB(conn);
@@ -111,9 +113,9 @@ void clientUploadFile(void *arg)
 
 void clientDownloadFile(void *arg)
 {
-    Client_t *client = (Client_t *)arg;
+    Client_t client = *(Client_t *)arg;
     FileInfo_t fileinfo;
-    recv(client->tunnel_fd, &fileinfo, sizeof(fileinfo), MSG_WAITALL);
+    recv(client.tunnel_fd, &fileinfo, sizeof(fileinfo), MSG_WAITALL);
 
     // 查询文件表里是否有该实际文件
     char sql_select[1024] = {0};
@@ -122,21 +124,21 @@ void clientDownloadFile(void *arg)
     MYSQL_ROW row;
 
     // 获取用户id
-    sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
+    sprintf(sql_select, "select user_id from users where username = '%s'", client.user_info.name);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     int user_id = atoi(row[0]);
     mysql_free_result(result);
 
     char file_path[512] = {0};
-    sprintf(file_path, "%s%s", client->cur_path, fileinfo.file_name);
+    sprintf(file_path, "%s%s", client.cur_path, fileinfo.file_name);
     sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s' and user_id = %d and is_del = 0", file_path, user_id);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
     {
         // 没有该文件，下载信息错误
-        send(client->tunnel_fd, &fileinfo, sizeof(fileinfo), 0);
+        send(client.tunnel_fd, &fileinfo, sizeof(fileinfo), 0);
         return;
     }
     else
@@ -147,10 +149,10 @@ void clientDownloadFile(void *arg)
 
         printf("file_size: %ld\n", fileinfo.file_size);
 
-        send(client->tunnel_fd, &fileinfo, sizeof(FileInfo_t), 0);
+        send(client.tunnel_fd, &fileinfo, sizeof(FileInfo_t), 0);
         if (file_size != fileinfo.offset)
         {
-            sendFile(&fileinfo, client->tunnel_fd);
+            sendFile(&fileinfo, client.tunnel_fd);
         }
     }
 }

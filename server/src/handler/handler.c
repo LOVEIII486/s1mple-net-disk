@@ -11,7 +11,8 @@
 
 #include <sys/time.h>
 
-#define TIME_OUT 60
+//#define CHECK_TIME_OUT
+#define TIME_OUT 180
 
 int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
 {
@@ -43,12 +44,12 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
     LOG_DEBUG("Handler", "Received command from client: %s %s %s",
               cmd->name, cmd->arg1, cmd->arg2);
 
-    if(cmd->type == CMD_LOGIN)
+    if (cmd->type == CMD_LOGIN)
     {
         handleLogin(client, conn);
         return 0;
     }
-    else if (cmd->type ==CMD_SIGNUP)
+    else if (cmd->type == CMD_SIGNUP)
     {
         handleSignUp(client, conn);
         return 0;
@@ -213,6 +214,7 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
         struct epoll_event events[5];
         int event_num = epoll_wait(epoll_fd, events, 5, 1000);
 
+#ifdef CHECK_TIME_OUT
         // 检测时间轮盘中是否有客户端超时
         time_t current_time = time(NULL);
         int time_seconds = (int)current_time % 30;
@@ -229,6 +231,7 @@ void handleEpollEvent(ServerCluster_t *cluster, Server_t *server, ClientList_t *
                 time_queue->array[time_seconds][i] = -1;
             }
         }
+#endif
 
         for (int i = 0; i < event_num; i++)
         {
