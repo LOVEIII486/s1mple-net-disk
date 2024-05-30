@@ -3,6 +3,7 @@
 #include "network.h"
 #include "db/db.h"
 #include "db/file.h"
+#include "get_hash.h"
 
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -43,6 +44,8 @@ void clientUploadFile(void *arg)
     row = mysql_fetch_row(result);
     if (row == NULL)
     {
+        // 发一个file_info结构体标记偏移值
+        send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
         recvFile(&file_info, client->tunnel_fd);
         insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
     }
@@ -52,22 +55,36 @@ void clientUploadFile(void *arg)
         sprintf(file_path, "%s%s", client->cur_path, file_info.file_name);
         while (row != NULL)
         {
-            if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[3], file_path) == 0)
+            if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[2], file_path) == 0)
             {
-                break;
+                //有该文件且已经传输完
+                char MD5[33] = {0};
+                getHashMD5(row[3], MD5);
+                if (strcmp(row[3], MD5) == 0)
+                {
+                    break;
+                }
+                else
+                {
+                    // 有该文件但是没传输完
+                    struct stat fileStat;
+                    stat(file_info.md5, &fileStat);
+                    file_info.offset = fileStat.st_size;
+                    send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+                    recvFile(&file_info, client->tunnel_fd);
+                    break;
+                }
             }
-            if (atoi(row[0]) == user_id && atoi(row[4]) == 1 && strcmp(row[3], file_path) == 0)
+            if (atoi(row[0]) == user_id && atoi(row[4]) == 1 && strcmp(row[2], file_path) == 0)
             {
                 // 修改对应is_del
                 char sql_update[1024] = {0};
-                char path[512] = {0};
-                sprintf(path, "%s%s", client->cur_path, file_info.file_name);
-                sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, path);
+                sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, file_path);
                 mysql_free_result(result);
                 result = excutesql(sql_select, conn);
                 break;
             }
-            if(atoi(row[0]) == user_id && strcmp(row[3], file_path) != 0)
+            if (atoi(row[0]) == user_id && strcmp(row[2], file_path) != 0)
             {
                 insertfiles(client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
                 break;
@@ -96,7 +113,7 @@ void clientDownloadFile(void *arg)
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
 
-    //获取用户id
+    // 获取用户id
     sprintf(sql_select, "select user_id from users where username = '%s'", client->user_info.name);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
@@ -105,7 +122,7 @@ void clientDownloadFile(void *arg)
 
     char file_path[512] = {0};
     sprintf(file_path, "%s%s", client->cur_path, fileinfo.file_name);
-    sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s' and user_id = %d", file_path, user_id);
+    sprintf(sql_select, "select file_id, file_size, hash from files where file_path = '%s' and user_id = %d and is_del = 0", file_path, user_id);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
     if (row == NULL)
@@ -133,15 +150,15 @@ void clientDownloadFile(void *arg)
 void recvFile(FileInfo_t *file_info, int tunnel_fd)
 {
     ssize_t bytes_received, bytes_written;
-    int file_fd = open(file_info->md5, O_WRONLY | O_CREAT | O_TRUNC, 0666);
-    if (file_fd == -1)
-    {
-        PRINT_ERROR("open file");
-        return;
-    }
+    int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_APPEND, 0666);
+    // if (file_fd == -1)
+    // {
+    //     PRINT_ERROR("open file");
+    //     return;
+    // }
 
     char buffer[BUFFER_SIZE];
-    off_t remaining_bytes = file_info->file_size;
+    long remaining_bytes = file_info->file_size - file_info->offset;
     while (remaining_bytes > 0)
     {
         bytes_received = recv(tunnel_fd, buffer, BUFFER_SIZE, 0);
@@ -183,11 +200,11 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
     struct stat stat_file;
     fstat(file_fd, &stat_file);
     long size = stat_file.st_size - file_info->offset;
-    long offset = file_info->offset + bytes_sent;
+    long offset = file_info->offset;
     while (size > 0)
     {
         bytes_sent = sendfile(tunnel_fd, file_fd, &offset, size);
-        if(bytes_sent == -1)
+        if (bytes_sent == -1)
         {
             break;
         }
