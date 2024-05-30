@@ -185,7 +185,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
     char size_str[64]; // 用于存储格式化后的文件大小字符串
     while (row != NULL)
     {
-        formatFileSize(size_str, sizeof(size_str), atoi(row[1]));
+        formatFileSize(size_str, sizeof(size_str), atol(row[1]));
 
         strcat(resp->resp, row[0]); // 文件类型
         strcat(resp->resp, "\t");

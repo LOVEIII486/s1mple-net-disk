@@ -191,7 +191,6 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
         {
             break;
         }
-        sleep(1);
         size = size - bytes_sent;
         offset = offset + bytes_sent;
     }
