@@ -347,21 +347,7 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
 
-    sprintf(sql_select, "select file_id from files where file_name = '%s'", cmd->arg1);
-
-    result = excutesql(sql_select, conn);
-    memset(&row, 0, sizeof(MYSQL_ROW));
-    row = mysql_fetch_row(result);
-    if (row == NULL)
-    {
-        char *res = (char *)calloc(128, 1);
-        strcpy(res, "path is not exit!");
-        puts(res);
-        resp->resp = res;
-        return 0;
-    }
-
-     // 获取用户id
+    // 获取用户id
     sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
     result = excutesql(sql_select, conn);
     row = mysql_fetch_row(result);
@@ -371,6 +357,23 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     //获取目标路径
     strcpy(dest_path, cli->cur_path);
     strcat(dest_path, cmd->arg1);
+
+    sprintf(sql_select, "select file_id from files where file_path = '%s' and user_id = %d", dest_path, user_id);
+
+    puts(sql_select);
+
+    result = excutesql(sql_select, conn);
+    memset(&row, 0, sizeof(MYSQL_ROW));
+    row = mysql_fetch_row(result);
+    if (row == NULL)
+    {
+        char *res = (char *)calloc(128, 1);
+        strcpy(res, "dest path is not exit!");
+        puts(res);
+        resp->resp = res;
+        return 0;
+    }
+
     sprintf(sql_update, "update files set is_del = 1 where file_path = '%s' and user_id = %d", dest_path, user_id);
     LOG_DEBUG("Basic Cmd", "删除文件 = %s", sql_select);
     excutesql(sql_update, conn);
