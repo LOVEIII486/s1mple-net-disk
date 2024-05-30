@@ -9,8 +9,27 @@
   "mysql": {
     "host": "127.0.0.1",
     "port": 3306,
-    "db": "simple_netdisk",
-    "user": "netdisk",
-    "password": "netdiskwangdao"
+    "db": "test",
+    "user": "root",
+    "password": "password"
+  },
+  "tunnel_count": 1,
+  "tunnel_list": {
+    "tunnel_1": {
+      "ip": "0.0.0.0",
+      "port": 8081
+    },
+    "tunnel_2": {
+      "ip": "0.0.0.0",
+      "port": 8082
+    },
+    "tunnel_3": {
+      "ip": "0.0.0.0",
+      "port": 8083
+    },
+    "tunnel_4": {
+      "ip": "0.0.0.0",
+      "port": 8084
+    }
   }
 }
