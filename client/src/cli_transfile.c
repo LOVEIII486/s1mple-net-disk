@@ -191,5 +191,5 @@ void downloadFile(void *arg)
         PRINT_DEBUG("file_info.md5: %s\nsave_file.md5: %s", file_info.md5, md5);
         return;
     }
-    PRINT_INFO("download file success");
+    printf("download file success\n");
 }

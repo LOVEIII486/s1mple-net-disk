@@ -57,11 +57,15 @@ void clientUploadFile(void *arg)
         {
             if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[2], file_path) == 0)
             {
-                //有该文件且已经传输完
+                // 有该文件且已经传输完
                 char MD5[33] = {0};
                 getHashMD5(row[3], MD5);
                 if (strcmp(row[3], MD5) == 0)
                 {
+                    struct stat fileStat;
+                    stat(file_info.md5, &fileStat);
+                    file_info.offset = fileStat.st_size;
+                    send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
                     break;
                 }
                 else
@@ -72,6 +76,10 @@ void clientUploadFile(void *arg)
                     file_info.offset = fileStat.st_size;
                     send(client->tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
                     recvFile(&file_info, client->tunnel_fd);
+                    char sql_update[1024] = {0};
+                    sprintf(sql_update, "update files set file_size = %ld where user_id = %d and file_path = '%s'", file_info.file_size, user_id, file_path);
+                    puts(sql_update);
+                    excutesql(sql_update, conn);
                     break;
                 }
             }
@@ -164,6 +172,7 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
         bytes_received = recv(tunnel_fd, buffer, BUFFER_SIZE, 0);
         if (bytes_received <= 0)
         {
+            file_info->file_size = file_info->file_size - remaining_bytes;
             PRINT_ERROR("recv file buffer");
             close(file_fd);
             return;
