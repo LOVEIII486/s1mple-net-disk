@@ -387,3 +387,73 @@ int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn)
     resp->if_success = true;
     return 0;
 }
+
+int mvCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
+{
+    char sql_select[1024] = {0};
+    char sql_update[1024] = {0};
+    char dest_path[256] = {0};
+    char file_path[512] = {0};
+    MYSQL_RES *result = NULL;
+    MYSQL_ROW row;
+
+    // 获取用户id
+    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+    mysql_free_result(result);
+
+    //获取目标路径的parent_id
+    if(cmd->arg2[0] == '/')
+    {
+        strcpy(dest_path, cmd->arg2);
+    }
+    else
+    {
+        strcpy(dest_path, cli->cur_path);
+        strcat(dest_path, cmd->arg2);
+    }
+    sprintf(sql_select, "select file_id from files where user_id = %d and file_path = '%s'", user_id, dest_path);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    if(row == NULL)
+    {
+        //路径不存在
+        resp->resp = (char *)calloc(128, 1);
+        strcpy(resp->resp, "dest path is not exit!\n");
+        resp->resp_len = 128;
+        resp->if_success = false; 
+        return -1;
+    }
+
+    int parent_id = atoi(row[0]);
+    mysql_free_result(result);
+
+    //获取源路径的file_id
+    sprintf(file_path, "%s%s", cli->cur_path, cmd->arg1);
+    sprintf(sql_select, "select file_id, file_name from files where user_id = %d and file_path = '%s'", user_id, file_path);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    if(row == NULL)
+    {
+        //路径不存在
+        resp->resp = (char *)calloc(128, 1);
+        strcpy(resp->resp, "src path is not exit!\n");
+        resp->resp_len = 128;
+        resp->if_success = false; 
+        return -1;
+    }
+
+    int file_id = atoi(row[0]);
+    mysql_free_result(result);
+
+    //拼出新路径
+    strcat(dest_path, row[1]);
+
+    sprintf(sql_update, "update files set parent_id = %d, file_path = '%s' where file_id = %d", parent_id, dest_path, file_id);
+    result = excutesql(sql_update, conn);
+    mysql_free_result(result);
+    resp->if_success = true;
+    return 0;
+}

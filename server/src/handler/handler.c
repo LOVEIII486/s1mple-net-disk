@@ -95,7 +95,7 @@ int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
             removeCmd(&resp, cmd, client, conn);
             break;
         case CMD_MV:
-            printf("Executing mv command with argument: %s\n", cmd->arg1);
+            mvCmd(&resp, cmd, client, conn);
             break;
         case CMD_MKDIR:
             mkdirCmd(&resp, cmd->arg1, client, conn);

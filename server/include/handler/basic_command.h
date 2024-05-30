@@ -96,4 +96,6 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn);
  */
 int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn);
 
+int mvCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn);
+
 #endif /* __BASIC_COMMAND_H */
