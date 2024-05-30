@@ -41,7 +41,6 @@ void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, long 
     {
         sprintf(path, "%s%s", client->cur_path, file_name);
         printf("cur_path: %s\n", client->cur_path);
-        printf("path: %s\n", path);
         sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type, file_size, hash) values(%d, %d, '%s', '%s', %d, %ld, '%s')",
                 user_id, parent_id, file_name, path, type, size, hash);
         result = excutesql(sql_insert, conn);

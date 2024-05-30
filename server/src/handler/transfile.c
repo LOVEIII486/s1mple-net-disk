@@ -17,8 +17,11 @@ void clientUploadFile(void *arg)
     Client_t client = *(Client_t *)arg;
 
     FileInfo_t file_info;
+    bzero(&file_info, sizeof(FileInfo_t));
     ssize_t bytes_received;
+
     bytes_received = recv(client.tunnel_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
+    printf("@@@@@@file_path: %s   @@@@@\n", file_info.file_name);
     if (bytes_received != sizeof(FileInfo_t))
     {
         PRINT_ERROR("recv file_info");
@@ -83,11 +86,13 @@ void clientUploadFile(void *arg)
         }
         mysql_free_result(result);
 
+        struct stat fileStat;
+        stat(file_info.md5, &fileStat);
+
         // 有该文件且已经传输完
         if (flag[0] == 1)
         {
-            struct stat fileStat;
-            stat(file_info.md5, &fileStat);
+
             file_info.offset = fileStat.st_size;
             send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
         }
@@ -105,18 +110,20 @@ void clientUploadFile(void *arg)
             puts(sql_update);
             excutesql(sql_update, conn);
         }
-        //路径相同但已经被删除
+        // 路径相同但已经被删除
         else if (flag[2] == 1)
         {
             LOG_INFO("transfile", "路径相同但已经被删除！");
+            file_info.offset = fileStat.st_size;
             send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
             char sql_update[1024] = {0};
             sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, file_path);
             excutesql(sql_update, conn);
         }
-        //路径不同但有源文件！
+        // 路径不同但有源文件！
         else if (flag[3] == 1)
         {
+            file_info.offset = fileStat.st_size;
             send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
             LOG_INFO("transfile", "路径不同但有源文件！");
             puts(file_info.file_name);
@@ -183,11 +190,6 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
 {
     ssize_t bytes_received, bytes_written;
     int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_APPEND, 0666);
-    // if (file_fd == -1)
-    // {
-    //     PRINT_ERROR("open file");
-    //     return;
-    // }
 
     char buffer[BUFFER_SIZE];
     long remaining_bytes = file_info->file_size - file_info->offset;
@@ -213,6 +215,28 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
         remaining_bytes -= bytes_written;
     }
 
+    close(file_fd);
+    return;
+}
+
+void recvFile_mmap(FileInfo_t *file_info, int tunnel_fd)
+{
+    int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_APPEND, 0666);
+
+    int ret = ftruncate(file_fd, file_info->file_size);
+    if (ret == -1)
+    {
+        perror("ftruncate");
+    }
+    long remaining_bytes = file_info->file_size - file_info->offset;
+    char *p = (char *)mmap(NULL, remaining_bytes, PROT_READ | PROT_WRITE, MAP_SHARED, file_fd, file_info->offset);
+
+    if (p == MAP_FAILED)
+    {
+        perror("mmap");
+    }
+
+    recv(tunnel_fd, p, remaining_bytes, MSG_WAITALL);
     close(file_fd);
     return;
 }

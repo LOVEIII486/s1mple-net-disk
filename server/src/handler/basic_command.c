@@ -120,7 +120,7 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn)
         row = mysql_fetch_row(result);
     }
     strcat(resp->resp, "\n");
-
+    puts(resp->resp);
     mysql_free_result(result);
     resp->if_success = true;
     resp->resp_len = strlen(resp->resp); // 重新计算长度
