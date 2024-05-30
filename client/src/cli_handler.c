@@ -59,7 +59,6 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
                 if (resp.resp == NULL)
                 {
                     PRINT_ERROR("failed to malloc resp.resp");
-                    PRINT_INFO("failed to malloc resp.resp");
                     continue;
                 }
 
@@ -94,13 +93,13 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
             case CMD_LS:
                 if (resp.resp != NULL)
                 {
-                    printf("%s", resp.resp);
+                    puts(resp.resp);
                 }
                 break;
             case CMD_LL:
                 if (resp.resp != NULL)
                 {
-                    printf("%s", resp.resp);
+                    puts(resp.resp);
                 }
                 break;
             case CMD_CD:
