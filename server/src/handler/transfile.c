@@ -53,60 +53,82 @@ void clientUploadFile(void *arg)
     }
     else
     {
+        int flag[4] = {0};
         char file_path[512] = {0};
         sprintf(file_path, "%s%s", client.cur_path, file_info.file_name);
         while (row != NULL)
         {
             if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[2], file_path) == 0)
             {
-                // 有该文件且已经传输完
                 char MD5[33] = {0};
                 getHashMD5(row[3], MD5);
                 if (strcmp(row[3], MD5) == 0)
                 {
-                    struct stat fileStat;
-                    stat(file_info.md5, &fileStat);
-                    file_info.offset = fileStat.st_size;
-                    send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
-                    break;
+                    flag[0] = 1;
                 }
                 else
                 {
-                    // 有该文件但是没传输完
-                    struct stat fileStat;
-                    stat(file_info.md5, &fileStat);
-                    file_info.offset = fileStat.st_size;
-                    send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
-                    recvFile(&file_info, client.tunnel_fd);
-                    char sql_update[1024] = {0};
-                    sprintf(sql_update, "update files set file_size = %ld where user_id = %d and file_path = '%s'", file_info.file_size, user_id, file_path);
-                    puts(sql_update);
-                    excutesql(sql_update, conn);
-                    break;
+                    flag[1] = 1;
                 }
             }
             if (atoi(row[0]) == user_id && atoi(row[4]) == 1 && strcmp(row[2], file_path) == 0)
             {
-                // 修改对应is_del
-                char sql_update[1024] = {0};
-                sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, file_path);
-                mysql_free_result(result);
-                result = excutesql(sql_select, conn);
-                break;
+                flag[2] = 1;
             }
             if (atoi(row[0]) == user_id && strcmp(row[2], file_path) != 0)
             {
-                insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
-                break;
+                flag[3] = 1;
             }
             row = mysql_fetch_row(result);
         }
         mysql_free_result(result);
-        if (row == NULL)
+
+        // 有该文件且已经传输完
+        if (flag[0] == 1)
         {
+            struct stat fileStat;
+            stat(file_info.md5, &fileStat);
+            file_info.offset = fileStat.st_size;
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+        }
+        // 有该文件但未传输完
+        else if (flag[1] == 1)
+        {
+            LOG_INFO("transfile", "路径相同但未传输完");
+            struct stat fileStat;
+            stat(file_info.md5, &fileStat);
+            file_info.offset = fileStat.st_size;
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+            recvFile(&file_info, client.tunnel_fd);
+            char sql_update[1024] = {0};
+            sprintf(sql_update, "update files set file_size = %ld where user_id = %d and file_path = '%s'", file_info.file_size, user_id, file_path);
+            puts(sql_update);
+            excutesql(sql_update, conn);
+        }
+        //路径相同但已经被删除
+        else if (flag[2] == 1)
+        {
+            LOG_INFO("transfile", "路径相同但已经被删除！");
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+            char sql_update[1024] = {0};
+            sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, file_path);
+            excutesql(sql_update, conn);
+        }
+        //路径不同但有源文件！
+        else if (flag[3] == 1)
+        {
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+            LOG_INFO("transfile", "路径不同但有源文件！");
+            puts(file_info.file_name);
+            insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+        }
+        else
+        {
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
             insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
         }
     }
+
     closeDB(conn);
     return;
 }

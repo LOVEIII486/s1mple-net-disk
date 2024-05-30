@@ -341,8 +341,9 @@ int pwdCmd(Response_t *resp, Client_t *cli)
 
 int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
 {
-    char sql_select[512] = {0};
-    char sql_update[512] = {0};
+    char sql_select[1024] = {0};
+    char sql_update[1024] = {0};
+    char dest_path[512] = {0};
     MYSQL_RES *result = NULL;
     MYSQL_ROW row;
 
@@ -353,7 +354,6 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     row = mysql_fetch_row(result);
     if (row == NULL)
     {
-
         char *res = (char *)calloc(128, 1);
         strcpy(res, "path is not exit!");
         puts(res);
@@ -361,7 +361,17 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
         return 0;
     }
 
-    sprintf(sql_update, "update files set is_del = 1 where file_name = '%s'", cmd->arg1);
+     // 获取用户id
+    sprintf(sql_select, "select user_id from users where username = '%s'", cli->user_info.name);
+    result = excutesql(sql_select, conn);
+    row = mysql_fetch_row(result);
+    int user_id = atoi(row[0]);
+    mysql_free_result(result);
+
+    //获取目标路径
+    strcpy(dest_path, cli->cur_path);
+    strcat(dest_path, cmd->arg1);
+    sprintf(sql_update, "update files set is_del = 1 where file_path = '%s' and user_id = %d", dest_path, user_id);
     LOG_DEBUG("Basic Cmd", "删除文件 = %s", sql_select);
     excutesql(sql_update, conn);
     resp->if_success = true;
