@@ -4,6 +4,7 @@
 #include "cli_transfile.h"
 #include "cli_handler.h"
 #include "cli_auth.h"
+#include "beautify.h"
 
 #define TEST
 
@@ -25,6 +26,8 @@ int main(int argc, char *argv[])
 
     chdir("./storage");
 
+    showWelcome();
+
     int socket_fd = initClientTcp(server_ip, server_port);
 
     Tunnel_t tunnel;
@@ -35,6 +38,8 @@ int main(int argc, char *argv[])
 
     closeClientTcp(socket_fd);
     closeClientTcp(tunnel_fd);
+
+    showCat();
     PRINT_INFO("Bye!");
 
     return 0;
