@@ -51,6 +51,11 @@ void uploadFile(void *arg)
     strcpy(file_path, command->arg1);
     strcpy(dest_path, command->arg2);
 
+    if (strlen(dest_path) == 0)
+    {
+        strcpy(dest_path, file_path);
+    }
+
     PRINT_INFO("uploading file: %s -> %s", file_path, dest_path);
 
     int fd = open(file_path, O_RDONLY);
@@ -71,15 +76,23 @@ void uploadFile(void *arg)
         return;
     }
 
-    // 使用 sendfile 发送文件数据
-    off_t offset = 0;
-    ssize_t sent_bytes;
-    while ((sent_bytes = sendfile(socket_fd, fd, &offset, file_info.file_size)) > 0)
+    long bytes_received = recv(socket_fd, &file_info, sizeof(FileInfo_t), 0);
+    if (bytes_received != sizeof(FileInfo_t))
     {
-        file_info.file_size -= sent_bytes;
+        PRINT_ERROR("failed to recv file_info");
+        return;
+    }
+    // 使用 sendfile 发送文件数据
+    long offset = file_info.offset;
+    long size = file_info.file_size - file_info.offset;
+    ssize_t sent_bytes;
+    while (size > 0)
+    {
+        sent_bytes = sendfile(socket_fd, fd, &offset, file_info.file_size);
+        size -= sent_bytes;
     }
 
-    if (sent_bytes == -1)
+    if (sent_bytes == -1 || size > 0)
     {
         PRINT_ERROR("failed to send file");
         close(fd);
@@ -165,7 +178,6 @@ void downloadFile(void *arg)
             close(file_fd);
             return;
         }
-
         remaining_bytes -= bytes_written;
     }
 
