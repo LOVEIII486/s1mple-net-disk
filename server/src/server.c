@@ -7,7 +7,6 @@
 
 #define CONFIG_FILE_PATH "./config/server_config.json"
 
-
 int main(int argc, char *argv[])
 {
     ServerConfig_t config; // 加载服务器配置文件

@@ -61,6 +61,10 @@ int login(Command_t *command, UserInfo_t *user, int socket_fd)
         return -1;
     }
 
+    recvAll(socket_fd, user, sizeof(UserInfo_t), 0);
+
+    // PRINT_DEBUG("user->jwt_token: %s", user->jwt_token);
+
     printf("Login success!\n");
     return 0;
 }

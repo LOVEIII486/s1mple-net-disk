@@ -11,7 +11,7 @@
 
 #include <sys/time.h>
 
-//#define CHECK_TIME_OUT
+// #define CHECK_TIME_OUT
 #define TIME_OUT 180
 
 int handleCommand(ThreadPool_t *pool, Client_t *client, MYSQL *conn)
@@ -145,8 +145,12 @@ int handleLogin(Client_t *client, MYSQL *conn)
         return -1;
     }
     memcpy(&client->user_info, &user, sizeof(UserInfo_t));
+
     resp.if_success = true;
     sendAll(client->socket_fd, &resp, sizeof(Response_t) - sizeof(char *), 0);
+
+    sendAll(client->socket_fd, &user, sizeof(UserInfo_t), 0);
+    LOG_DEBUG("Handler", "user: %s jwt: %s", user.name, user.jwt_token);
 
     return 0;
 }

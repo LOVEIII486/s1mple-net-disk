@@ -16,6 +16,7 @@ typedef struct
     char pwd[MAX_PATH_LEN]; /**< 用户当前工作目录 */
     char name[256];         /**< 用户名 */
     char password[256];     /**< 密码 */
+    char jwt_token[1024];   /**< JWT token */
     bool if_login;          /**< 是否是请求登录 */
 } UserInfo_t;
 

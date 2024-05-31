@@ -34,6 +34,7 @@ int main(int argc, char *argv[])
     int tunnel_fd = connectTunnel(socket_fd, &tunnel);
 
     UserInfo_t user;
+    memset(&user, 0, sizeof(UserInfo_t));
     handleCommand(&user, socket_fd, tunnel_fd);
 
     closeClientTcp(socket_fd);

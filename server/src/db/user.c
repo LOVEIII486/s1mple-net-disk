@@ -1,4 +1,5 @@
 #include "db/user.h"
+#include "jwt.h"
 
 #include <sys/stat.h>
 #include <sys/random.h>
@@ -109,6 +110,15 @@ int authUser(MYSQL *conn, UserInfo_t *user)
     else
     {
         PRINT_DEBUG("登录成功！");
+
+        char *jwt = encodeJWT(user->name);
+        // PRINT_DEBUG("jwt: %s\n", jwt);
+        strcpy(user->jwt_token, jwt);
+        // char aud[256] = {0};
+        // strcpy(aud, user->name);
+        // decodeJWT(jwt, secret_key, aud);
+        free(jwt);
+
         return 0;
     }
 }
