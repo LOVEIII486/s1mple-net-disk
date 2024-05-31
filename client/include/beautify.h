@@ -3,5 +3,6 @@
 
 void showWelcome();
 void showCat();
+void showGod();
 
 #endif /* __BEAUTIFY_H */

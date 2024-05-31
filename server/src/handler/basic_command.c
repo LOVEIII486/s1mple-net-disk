@@ -362,7 +362,7 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn)
     }
 
     sprintf(sql_update, "update files set is_del = 1 where file_name = '%s'", cmd->arg1);
-    LOG_DEBUG("Basic Cmd", "删除文件 = %s", sql_select);
+    LOG_DEBUG("Basic Cmd", "删除文件 = %s", sql_update);
     excutesql(sql_update, conn);
     resp->if_success = true;
     return 0;

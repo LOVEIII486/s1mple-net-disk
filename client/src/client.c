@@ -41,6 +41,7 @@ int main(int argc, char *argv[])
 
     showCat();
     PRINT_INFO("Bye!");
+    // showGod();
 
     return 0;
 }
