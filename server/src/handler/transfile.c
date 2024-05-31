@@ -221,22 +221,53 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
 
 void recvFile_mmap(FileInfo_t *file_info, int tunnel_fd)
 {
-    int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_APPEND, 0666);
+    ssize_t bytes_received;
+    int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_TRUNC, 0666);
 
-    int ret = ftruncate(file_fd, file_info->file_size);
-    if (ret == -1)
+    char buffer[8192] = {0};
+    long offset = file_info->offset;
+    long remaining_bytes = file_info->file_size - offset;
+
+    LOG_DEBUG("transfile", "before: remaining: %ld", remaining_bytes);
+
+    while (remaining_bytes > 0)
     {
-        perror("ftruncate");
-    }
-    long remaining_bytes = file_info->file_size - file_info->offset;
-    char *p = (char *)mmap(NULL, remaining_bytes, PROT_READ | PROT_WRITE, MAP_SHARED, file_fd, file_info->offset);
+        if (remaining_bytes < 8192)
+        {
+            memset(buffer, 0, sizeof(buffer));
+            bytes_received = recv(tunnel_fd, buffer, remaining_bytes, MSG_WAITALL);
+        }
+        else
+        {
+            memset(buffer, 0, sizeof(buffer));
+            bytes_received = recv(tunnel_fd, buffer, 8192, MSG_WAITALL);
+        }
 
-    if (p == MAP_FAILED)
-    {
-        perror("mmap");
+        if (bytes_received <= 0)
+        {
+            LOG_DEBUG("transfile", "end: remaining: %ld", remaining_bytes);
+            file_info->file_size = file_info->file_size - remaining_bytes;
+            PRINT_ERROR("recv file buffer");
+            close(file_fd);
+            return;
+        }
+        int ret = ftruncate(file_fd, offset + bytes_received);
+        if (ret == -1)
+        {
+            perror("ftruncate");
+        }
+        // printf("rec: %ld, file_fd: %d, offset: %ld", bytes_received, file_fd, offset);
+        char *p = (char *)mmap(NULL, bytes_received, PROT_READ | PROT_WRITE, MAP_SHARED, file_fd, offset);
+        if (p == MAP_FAILED)
+        {
+            perror("mmap");
+        }
+        remaining_bytes = remaining_bytes - bytes_received;
+        memcpy(p, buffer, bytes_received);
+        offset += bytes_received;
+        munmap(p, bytes_received);
     }
 
-    recv(tunnel_fd, p, remaining_bytes, MSG_WAITALL);
     close(file_fd);
     return;
 }
