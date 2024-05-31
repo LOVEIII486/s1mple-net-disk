@@ -23,6 +23,7 @@ typedef enum
     CMD_DOWNLOAD, ///< 下载文件
     CMD_UPLOAD,   ///< 上传文件
     CMD_INVALID,  ///< 无效命令
+    CMD_HELP      ///< 新增 help 指令
 } CommandType_t;
 
 /**
@@ -55,5 +56,12 @@ Command_t parseCommand(const char *input);
  *  @retval -1 失败
  */
 bool isValidCommand(CommandType_t cmd_type);
+
+/**
+ * @brief 处理 help 指令
+ *
+ * @param command 命令
+ */
+void handleHelpCommand(const char *command);
 
 #endif /* __COMMAND_H */

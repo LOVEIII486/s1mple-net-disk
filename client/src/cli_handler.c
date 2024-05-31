@@ -3,6 +3,7 @@
 #include "cli_auth.h"
 #include "thread.h"
 #include "color.h"
+#include "beautify.h"
 
 void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
 {
@@ -11,6 +12,8 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
     int len = sizeof(cmd_line);
 
     bool is_login = false;
+    CAT_MSG("欢迎来到一个简单的喵喵云盘~ 请先登录或注册喵!");
+    CAT_MSG("输入login登录, 输入signup注册, 输入quit退出~");
 
     while (1)
     {
@@ -38,8 +41,15 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
             return;
         }
 
+        if (command.type == CMD_HELP)
+        {
+            handleHelpCommand(command.arg1); // 处理 help 指令
+            continue;
+        }
+
         if (!is_login && command.type == CMD_LOGIN)
         {
+            CAT_MSG("喵~ 请输入你的用户名和密码，开始使用吧！");
             if (login(&command, user, socket_fd) == 0)
             {
                 is_login = true;
@@ -48,13 +58,14 @@ void handleCommand(UserInfo_t *user, int socket_fd, int tunnel_fd)
         }
         else if (!is_login && command.type == CMD_SIGNUP)
         {
+            CAT_MSG("喵喵~ 还不是我们的用户吗？快来注册一个吧！");
             signUp(&command, user, socket_fd);
             continue;
         }
 
         if (!is_login)
         {
-            PRINT_INFO("Please login!");
+            CAT_MSG("喵~ 请先登录再进行操作哦 (๑•̀ㅂ•́)و✧");
             continue;
         }
 

@@ -3,6 +3,21 @@
 #include <string.h>
 #include <stdio.h>
 
+const char *help_messages[] = {
+    "login: 用于登录到系统。使用方法: login",
+    "signup: 用于注册新用户。使用方法: signup",
+    "quit: 退出程序。使用方法: quit",
+    "ls: 列出当前目录下的文件和文件夹。使用方法: ls",
+    "ll: 列出当前目录下的文件和文件夹的详细信息。使用方法: ll",
+    "cd: 切换目录。使用方法: cd <目录路径>",
+    "pwd: 显示当前所在目录。使用方法: pwd",
+    "remove: 删除文件或文件夹。使用方法: remove <文件或文件夹路径>",
+    "mv: 移动文件或文件夹。使用方法: mv <源路径> <目标路径>",
+    "mkdir: 创建新目录。使用方法: mkdir <目录路径>",
+    "upload: 上传文件。使用方法: upload <本地文件路径> <远程保存路径>",
+    "download: 下载文件。使用方法: download <远程文件路径> <本地保存路径>",
+    "help: 显示帮助信息。使用方法: help <命令>"};
+
 Command_t parseCommand(const char *input)
 {
     Command_t command;
@@ -61,6 +76,10 @@ Command_t parseCommand(const char *input)
     {
         command.type = CMD_UPLOAD;
     }
+    else if (strcmp(cmd, "help") == 0)
+    {
+        command.type = CMD_HELP;
+    }
     else
     {
         command.type = CMD_INVALID;
@@ -86,8 +105,34 @@ bool isValidCommand(CommandType_t cmd_type)
     case CMD_MKDIR:
     case CMD_DOWNLOAD:
     case CMD_UPLOAD:
+    case CMD_HELP:
         return true;
     default:
         return false;
+    }
+}
+
+void handleHelpCommand(const char *command)
+{
+    if (command == NULL || strlen(command) == 0)
+    {
+        // 如果没有提供具体命令，列出所有命令
+        for (size_t i = 0; i < sizeof(help_messages) / sizeof(help_messages[0]); i++)
+        {
+            printf("%s\n", help_messages[i]);
+        }
+    }
+    else
+    {
+        // 查找并显示特定命令的帮助信息
+        for (size_t i = 0; i < sizeof(help_messages) / sizeof(help_messages[0]); i++)
+        {
+            if (strstr(help_messages[i], command) == help_messages[i])
+            {
+                printf("%s\n", help_messages[i]);
+                return;
+            }
+        }
+        printf("未知命令: %s\n", command);
     }
 }

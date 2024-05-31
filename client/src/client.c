@@ -41,7 +41,7 @@ int main(int argc, char *argv[])
     closeClientTcp(tunnel_fd);
 
     showCat();
-    PRINT_INFO("Bye!");
+    CAT_MSG("Bye bye 喵!");
     // showGod();
 
     return 0;

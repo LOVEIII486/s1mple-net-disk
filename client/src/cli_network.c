@@ -97,6 +97,6 @@ int connectTunnel(int socket_fd, Tunnel_t *tunnel)
 {
     recvAll(socket_fd, tunnel, sizeof(Tunnel_t), 0);
     int tunnel_fd = initClientTcp(tunnel->ip, tunnel->port);
-    PRINT_INFO("连接到服务器隧道 %s:%d", tunnel->ip, tunnel->port);
+    PRINT_INFO("连接到服务器隧道-1 %s:%d", tunnel->ip, tunnel->port);
     return tunnel_fd;
 }

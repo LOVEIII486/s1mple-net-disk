@@ -3,7 +3,7 @@
 
 void showCat()
 {
-    printf("<!--\n\
+    printf("\n\
            ◢＼   ☆     ／◣\n\
           ∕    ﹨  ╰╮ ∕    ﹨\n\
          ▏    ～～′′～～   ｜\n\
