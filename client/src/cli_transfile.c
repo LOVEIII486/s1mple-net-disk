@@ -40,6 +40,26 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     return 0;
 }
 
+static void printProgressBar(long current_size, long total_size)
+{
+    int barWidth = 50;
+    float progress = (float)current_size / total_size;
+    int pos = barWidth * progress;
+
+    printf("[");
+    for (int i = 0; i < barWidth; ++i)
+    {
+        if (i < pos)
+            printf("=");
+        else if (i == pos)
+            printf(">");
+        else
+            printf(" ");
+    }
+    printf("] %d%%\r", (int)(progress * 100));
+    fflush(stdout);
+}
+
 void uploadFile(void *arg)
 {
     // command在外面是一个局部变量，这里单独保存信息
@@ -66,11 +86,11 @@ void uploadFile(void *arg)
     }
 
     FileInfo_t file_info;
-    bzero(&file_info,  sizeof(FileInfo_t));
+    bzero(&file_info, sizeof(FileInfo_t));
     getFileInfo(fd, file_path, dest_path, &file_info);
 
     // 发送文件信息结构体
-   
+
     if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(file_info))
     {
         PRINT_ERROR("failed to send file info");
@@ -161,6 +181,8 @@ void downloadFile(void *arg)
     }
     // 接收文件内容并写入目标文件
     long remaining_bytes = file_info.file_size - file_info.offset;
+    long total_bytes = file_info.file_size;
+    long downloaded_bytes = total_bytes - remaining_bytes;
     PRINT_DEBUG("remain size: %ld\n", remaining_bytes);
 
     char buffer[BUFFER_SIZE];
@@ -182,6 +204,10 @@ void downloadFile(void *arg)
             return;
         }
         remaining_bytes -= bytes_written;
+        downloaded_bytes += bytes_written;
+
+        // 更新进度条
+        printProgressBar(downloaded_bytes, total_bytes);
     }
 
     close(file_fd);
