@@ -242,5 +242,5 @@ void downloadFile(void *arg)
         return;
     }
 
-    PRINT_INFO("\n\nndownload file success");
+    PRINT_INFO("download file success");
 }

@@ -131,6 +131,7 @@ void clientUploadFile(void *arg)
         }
         else
         {
+            file_info.offset = fileStat.st_size;
             send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
             insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
         }
