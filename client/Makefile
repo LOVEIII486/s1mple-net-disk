@@ -13,6 +13,7 @@
 
 # 分别为头文件路径, 静态库路径，源文件路径, 目标文件路径
 INCLUDE_DIR := ./include
+LIB_DIR := ./lib
 SRC_DIR := ./src
 OBJ_DIR := ./obj
 
@@ -23,8 +24,11 @@ OBJS := $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
 
 # CC:指定C编译器 CFLAGS:C编译器选项
 CC := gcc
-CFLAGS := -Wall -g -pthread -I$(INCLUDE_DIR) 
+CFLAGS := -Wall -g -I$(INCLUDE_DIR) 
 DEFINES :=
+
+# 链接选项，添加mysql和yyjson库
+LIBS := -L$(LIB_DIR) -pthread -lcrypto -lcrypt -ll8w8jwt
 
 # 最终目标
 all: $(TARGET)
@@ -33,7 +37,7 @@ all: $(TARGET)
 # $@ 表示此规则目标文件
 # $^ 表示所有依赖文件
 $(TARGET) : $(OBJS)
-	$(CC) $(CFLAGS) $(DEFINES) $^ -o $@ -lcrypto -lcrypt
+	$(CC) $(CFLAGS) $(DEFINES) $^ -o $@ $(LIBS)
 
 $(OBJ_DIR)/%.o : $(SRC_DIR)/%.c | $(OBJ_DIR)
 	mkdir -p $(dir $@)
