@@ -40,9 +40,9 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     return 0;
 }
 
-static void printProgressBar(long current_size, long total_size)
+static void printProgressBar(long current_size, long total_size, double speed, double remaining_time)
 {
-    int barWidth = 50;
+    int barWidth = 25; // Width of the progress bar
     float progress = (float)current_size / total_size;
     int pos = barWidth * progress;
 
@@ -56,7 +56,7 @@ static void printProgressBar(long current_size, long total_size)
         else
             printf(" ");
     }
-    printf("] %d%%\r", (int)(progress * 100));
+    printf("] %d%% | %.2f MB/s | ETA: %.2f s\r", (int)(progress * 100), speed, remaining_time);
     fflush(stdout);
 }
 
@@ -165,6 +165,7 @@ void downloadFile(void *arg)
     if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(FileInfo_t))
     {
         PRINT_ERROR("failed to send file info");
+        close(file_fd);
         return;
     }
 
@@ -172,11 +173,13 @@ void downloadFile(void *arg)
     if (bytes_received != sizeof(FileInfo_t))
     {
         PRINT_ERROR("failed to recv file_info");
+        close(file_fd);
         return;
     }
     if (file_info.file_size == 0)
     {
         PRINT_ERROR("download failed!");
+        close(file_fd);
         return;
     }
     // 接收文件内容并写入目标文件
@@ -186,6 +189,12 @@ void downloadFile(void *arg)
     PRINT_DEBUG("remain size: %ld\n", remaining_bytes);
 
     char buffer[BUFFER_SIZE];
+    time_t start_time = time(NULL);
+    time_t current_time;
+    double elapsed_time;
+    double speed;
+    double remaining_time;
+
     while (remaining_bytes > 0)
     {
         bytes_received = recv(socket_fd, buffer, BUFFER_SIZE, 0);
@@ -206,8 +215,16 @@ void downloadFile(void *arg)
         remaining_bytes -= bytes_written;
         downloaded_bytes += bytes_written;
 
+        // 计算下载速度和剩余时间
+        current_time = time(NULL);
+        elapsed_time = difftime(current_time, start_time);
+        speed = (downloaded_bytes / 1024.0 / 1024.0) / elapsed_time; // MB/s
+        remaining_time = (remaining_bytes / 1024.0 / 1024) / speed;  // seconds
+
+#ifdef SHOW_PROGRESS_BAR
         // 更新进度条
-        printProgressBar(downloaded_bytes, total_bytes);
+        printProgressBar(downloaded_bytes, total_bytes, speed, remaining_time);
+#endif
     }
 
     close(file_fd);
@@ -220,5 +237,6 @@ void downloadFile(void *arg)
         PRINT_DEBUG("file_info.md5: %s\nsave_file.md5: %s", file_info.md5, md5);
         return;
     }
-    printf("download file success\n");
+
+    PRINT_INFO("\n\nndownload file success");
 }
