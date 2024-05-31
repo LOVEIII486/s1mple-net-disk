@@ -40,6 +40,7 @@ static int getFileInfo(int file_fd, const char *file_path, const char *dest_path
     return 0;
 }
 
+#ifdef SHOW_PROGRESS_BAR
 static void printProgressBar(long current_size, long total_size, double speed, double remaining_time)
 {
     int barWidth = 25; // Width of the progress bar
@@ -59,6 +60,7 @@ static void printProgressBar(long current_size, long total_size, double speed, d
     printf("] %d%% | %.2f MB/s | ETA: %.2f s\r", (int)(progress * 100), speed, remaining_time);
     fflush(stdout);
 }
+#endif
 
 void uploadFile(void *arg)
 {
@@ -186,14 +188,17 @@ void downloadFile(void *arg)
     long remaining_bytes = file_info.file_size - file_info.offset;
     long total_bytes = file_info.file_size;
     long downloaded_bytes = total_bytes - remaining_bytes;
-    PRINT_DEBUG("remain size: %ld\n", remaining_bytes);
+    // PRINT_DEBUG("remain size: %ld\n", remaining_bytes);
 
     char buffer[BUFFER_SIZE];
+
+#ifdef SHOW_PROGRESS_BAR
     time_t start_time = time(NULL);
     time_t current_time;
     double elapsed_time;
     double speed;
     double remaining_time;
+#endif
 
     while (remaining_bytes > 0)
     {
@@ -215,13 +220,12 @@ void downloadFile(void *arg)
         remaining_bytes -= bytes_written;
         downloaded_bytes += bytes_written;
 
+#ifdef SHOW_PROGRESS_BAR
         // 计算下载速度和剩余时间
         current_time = time(NULL);
         elapsed_time = difftime(current_time, start_time);
         speed = (downloaded_bytes / 1024.0 / 1024.0) / elapsed_time; // MB/s
         remaining_time = (remaining_bytes / 1024.0 / 1024) / speed;  // seconds
-
-#ifdef SHOW_PROGRESS_BAR
         // 更新进度条
         printProgressBar(downloaded_bytes, total_bytes, speed, remaining_time);
 #endif

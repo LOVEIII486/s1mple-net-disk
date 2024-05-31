@@ -268,7 +268,7 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
             break;
         }
         size = size - bytes_sent;
-        offset = offset + bytes_sent;
+        // offset = offset + bytes_sent; sendfile已经对offset做了修改
     }
 
     if (size > 0)
