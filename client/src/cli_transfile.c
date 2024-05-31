@@ -56,7 +56,7 @@ void uploadFile(void *arg)
         strcpy(dest_path, file_path);
     }
 
-    PRINT_INFO("uploading file: %s -> %s", file_path, dest_path);
+    // PRINT_INFO("uploading file: %s -> %s", file_path, dest_path);
 
     int fd = open(file_path, O_RDONLY);
     if (fd == -1)
@@ -66,10 +66,12 @@ void uploadFile(void *arg)
     }
 
     FileInfo_t file_info;
+    bzero(&file_info,  sizeof(FileInfo_t));
     getFileInfo(fd, file_path, dest_path, &file_info);
 
     // 发送文件信息结构体
-    if (send(socket_fd, &file_info, sizeof(file_info), 0) != sizeof(file_info))
+   
+    if (send(socket_fd, &file_info, sizeof(FileInfo_t), 0) != sizeof(file_info))
     {
         PRINT_ERROR("failed to send file info");
         close(fd);
@@ -85,6 +87,7 @@ void uploadFile(void *arg)
     // 使用 sendfile 发送文件数据
     long offset = file_info.offset;
     long size = file_info.file_size - file_info.offset;
+    PRINT_INFO("start at %ld", file_info.offset);
     ssize_t sent_bytes;
     while (size > 0)
     {

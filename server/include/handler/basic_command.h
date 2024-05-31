@@ -33,7 +33,6 @@ int lsCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
 
 /**
  * @brief ll命令
- * @todo 未实现ll指令
  * 显示当前目录下的文件详细信息
  * @param resp 响应结构体
  * @param cli 客户端信息结构体
@@ -46,7 +45,7 @@ int llCmd(Response_t *resp, Client_t *cli, MYSQL *conn);
 
 /**
  * @brief cd命令
- * @todo 解决cd后无参数会导致服务端崩溃的问题，至少是报错而不是直接服务端崩溃
+ * @todo cd ~ 时切换到用户家目录
  *
  * @param resp 响应结构体
  * @param dir_path 路径
@@ -71,8 +70,8 @@ int pwdCmd(Response_t *resp, Client_t *cli);
 
 /**
  * @brief remove命令
- * @todo 分离rmdir和rm 文件？还是在remove内部去做判断
- *
+ * @todo 删除非空目录时，需要递归删除目录下所有文件
+ * 删除文件或空目录
  * @param resp 响应结构体
  * @param cmd 命令结构体
  * @param cli 客户端信息结构体
@@ -96,6 +95,17 @@ int removeCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn);
  */
 int mkdirCmd(Response_t *resp, char *dir_name, Client_t *cli, MYSQL *conn);
 
+/**
+ * @brief mv命令
+ * 移动文件或目录
+ * @param resp 响应结构体
+ * @param cmd 命令结构体
+ * @param cli 客户端信息结构体
+ * @param conn 数据库连接
+ * @return int 执行结果
+ *  @retval 0 成功
+ *  @return -1 失败
+ */
 int mvCmd(Response_t *resp, Command_t *cmd, Client_t *cli, MYSQL *conn);
 
 #endif /* __BASIC_COMMAND_H */

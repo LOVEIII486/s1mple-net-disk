@@ -17,8 +17,11 @@ void clientUploadFile(void *arg)
     Client_t client = *(Client_t *)arg;
 
     FileInfo_t file_info;
+    bzero(&file_info, sizeof(FileInfo_t));
     ssize_t bytes_received;
+
     bytes_received = recv(client.tunnel_fd, &file_info, sizeof(FileInfo_t), MSG_WAITALL);
+    // printf("@@@@@@file_path: %s   @@@@@\n", file_info.file_name);
     if (bytes_received != sizeof(FileInfo_t))
     {
         PRINT_ERROR("recv file_info");
@@ -53,60 +56,86 @@ void clientUploadFile(void *arg)
     }
     else
     {
+        int flag[4] = {0};
         char file_path[512] = {0};
         sprintf(file_path, "%s%s", client.cur_path, file_info.file_name);
         while (row != NULL)
         {
             if (atoi(row[0]) == user_id && atoi(row[4]) == 0 && strcmp(row[2], file_path) == 0)
             {
-                // 有该文件且已经传输完
                 char MD5[33] = {0};
                 getHashMD5(row[3], MD5);
                 if (strcmp(row[3], MD5) == 0)
                 {
-                    struct stat fileStat;
-                    stat(file_info.md5, &fileStat);
-                    file_info.offset = fileStat.st_size;
-                    send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
-                    break;
+                    flag[0] = 1;
                 }
                 else
                 {
-                    // 有该文件但是没传输完
-                    struct stat fileStat;
-                    stat(file_info.md5, &fileStat);
-                    file_info.offset = fileStat.st_size;
-                    send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
-                    recvFile(&file_info, client.tunnel_fd);
-                    char sql_update[1024] = {0};
-                    sprintf(sql_update, "update files set file_size = %ld where user_id = %d and file_path = '%s'", file_info.file_size, user_id, file_path);
-                    puts(sql_update);
-                    excutesql(sql_update, conn);
-                    break;
+                    flag[1] = 1;
                 }
             }
             if (atoi(row[0]) == user_id && atoi(row[4]) == 1 && strcmp(row[2], file_path) == 0)
             {
-                // 修改对应is_del
-                char sql_update[1024] = {0};
-                sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, file_path);
-                mysql_free_result(result);
-                result = excutesql(sql_select, conn);
-                break;
+                flag[2] = 1;
             }
             if (atoi(row[0]) == user_id && strcmp(row[2], file_path) != 0)
             {
-                insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
-                break;
+                flag[3] = 1;
             }
             row = mysql_fetch_row(result);
         }
         mysql_free_result(result);
-        if (row == NULL)
+
+        struct stat fileStat;
+        stat(file_info.md5, &fileStat);
+
+        // 有该文件且已经传输完
+        if (flag[0] == 1)
         {
+
+            file_info.offset = fileStat.st_size;
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+        }
+        // 有该文件但未传输完
+        else if (flag[1] == 1)
+        {
+            LOG_INFO("transfile", "路径相同但未传输完");
+            struct stat fileStat;
+            stat(file_info.md5, &fileStat);
+            file_info.offset = fileStat.st_size;
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+            recvFile(&file_info, client.tunnel_fd);
+            char sql_update[1024] = {0};
+            sprintf(sql_update, "update files set file_size = %ld where user_id = %d and file_path = '%s'", file_info.file_size, user_id, file_path);
+            puts(sql_update);
+            excutesql(sql_update, conn);
+        }
+        // 路径相同但已经被删除
+        else if (flag[2] == 1)
+        {
+            LOG_INFO("transfile", "路径相同但已经被删除！");
+            file_info.offset = fileStat.st_size;
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+            char sql_update[1024] = {0};
+            sprintf(sql_update, "update files set is_del = 0 where user_id = %d and file_path = '%s'", user_id, file_path);
+            excutesql(sql_update, conn);
+        }
+        // 路径不同但有源文件！
+        else if (flag[3] == 1)
+        {
+            file_info.offset = fileStat.st_size;
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
+            LOG_INFO("transfile", "路径不同但有源文件！");
+            puts(file_info.file_name);
+            insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
+        }
+        else
+        {
+            send(client.tunnel_fd, &file_info, sizeof(FileInfo_t), 0);
             insertfiles(&client, conn, file_info.file_name, 2, file_info.file_size, file_info.md5);
         }
     }
+
     closeDB(conn);
     return;
 }
@@ -161,11 +190,6 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
 {
     ssize_t bytes_received, bytes_written;
     int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_APPEND, 0666);
-    // if (file_fd == -1)
-    // {
-    //     PRINT_ERROR("open file");
-    //     return;
-    // }
 
     char buffer[BUFFER_SIZE];
     long remaining_bytes = file_info->file_size - file_info->offset;
@@ -195,6 +219,28 @@ void recvFile(FileInfo_t *file_info, int tunnel_fd)
     return;
 }
 
+void recvFile_mmap(FileInfo_t *file_info, int tunnel_fd)
+{
+    int file_fd = open(file_info->md5, O_RDWR | O_CREAT | O_APPEND, 0666);
+
+    int ret = ftruncate(file_fd, file_info->file_size);
+    if (ret == -1)
+    {
+        perror("ftruncate");
+    }
+    long remaining_bytes = file_info->file_size - file_info->offset;
+    char *p = (char *)mmap(NULL, remaining_bytes, PROT_READ | PROT_WRITE, MAP_SHARED, file_fd, file_info->offset);
+
+    if (p == MAP_FAILED)
+    {
+        perror("mmap");
+    }
+
+    recv(tunnel_fd, p, remaining_bytes, MSG_WAITALL);
+    close(file_fd);
+    return;
+}
+
 void sendFile(FileInfo_t *file_info, int tunnel_fd)
 {
     long bytes_sent = 0;
@@ -212,6 +258,8 @@ void sendFile(FileInfo_t *file_info, int tunnel_fd)
     fstat(file_fd, &stat_file);
     long size = stat_file.st_size - file_info->offset;
     long offset = file_info->offset;
+
+    PRINT_DEBUG("sendfile start at: %ld", offset);
     while (size > 0)
     {
         bytes_sent = sendfile(tunnel_fd, file_fd, &offset, size);

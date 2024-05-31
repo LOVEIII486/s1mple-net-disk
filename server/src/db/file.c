@@ -24,7 +24,7 @@ void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, long 
     int parent_id = atoi(row[0]);
     mysql_free_result(result);
 
-    printf("parent_id: %d\n", parent_id);
+    // printf("parent_id: %d\n", parent_id);
 
     // 获取文件的虚拟路径
     char path[512] = {0};
@@ -40,11 +40,11 @@ void insertfiles(Client_t *client, MYSQL *conn, char *file_name, int type, long 
     else
     {
         sprintf(path, "%s%s", client->cur_path, file_name);
-        printf("cur_path: %s\n", client->cur_path);
-        printf("path: %s\n", path);
+        // printf("cur_path: %s\n", client->cur_path);
         sprintf(sql_insert, "insert into files (user_id, parent_id, file_name, file_path, file_type, file_size, hash) values(%d, %d, '%s', '%s', %d, %ld, '%s')",
                 user_id, parent_id, file_name, path, type, size, hash);
         result = excutesql(sql_insert, conn);
+        PRINT_DEBUG("insert file: %s\n", sql_insert);
         mysql_free_result(result);
     }
 
