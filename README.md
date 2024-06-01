@@ -63,13 +63,13 @@
 - 使用了自定义主题 **doxygen-awesome-css**  
   🥰 https://github.com/jothepro/doxygen-awesome-css
 - 生成引用关系图、函数调用关系图等需要额外安装 **graphviz**  
-  ```shell
+  ```bash
   sudo apt-get install doxygen graphviz
   ```
 - 分别生成Client和Server的文档
-  ```shell
+  ```bash
   doxygen Doxyfile.client
-  doxygen Doxyfile.client
+  doxygen Doxyfile.server
   ```
 - 生成的文档在项目根目录下的`docs`目录中
 
