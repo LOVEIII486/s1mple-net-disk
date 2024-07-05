@@ -1,7 +1,7 @@
 # S1mpleNetDisk —— 一个简单的喵喵网盘
 
 ## 介绍
-一个Linux平台下使用C语言实现的简单网盘项目🥳🥳🥳
+一个Linux平台下使用C语言实现的简单网盘项目🥳🥳🥳  
 王道57期百度网盘项目仓库
 
 <div align=center><img src="https://imgbed.setekh.fun/i/2024/05/31/S1mpleNetDisk-Show.png" width="  "></div>
