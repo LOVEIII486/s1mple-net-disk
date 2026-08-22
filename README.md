@@ -3,8 +3,6 @@
 ## 介绍
 一个Linux平台下使用C语言实现的简单网盘项目🥳🥳🥳  
 
-<div align=center><img src="https://imgbed.setekh.fun/i/2024/05/31/S1mpleNetDisk-Show.png" width="  "></div>
-
 ## 使用说明
 ### 运行前需要安装的库
 - `yyjson` 静态库已经放置在项目的 `lib` 文件夹内
